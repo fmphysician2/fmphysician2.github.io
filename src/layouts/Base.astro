@@ -1,5 +1,6 @@
 ---
 import { SITE, LINKS, SAME_AS, DOCTORS } from '../consts';
+import { MEDIA } from '../data/media';
 import '../styles/global.css';
 
 interface Props {
@@ -10,11 +11,25 @@ interface Props {
   schema?: object[];
   noindex?: boolean;
   author?: string;
+  withMedia?: boolean;
 }
 const {
   title, description = SITE.description, ogImage = '/images/og-default.jpg',
-  ogType = 'website', schema = [], noindex = false, author,
+  ogType = 'website', schema = [], noindex = false, author, withMedia = false,
 } = Astro.props;
+
+// 只有「關於我們」與「媒體報導」兩頁傳 withMedia，讓醫師與診所用 subjectOf 指向報導；
+// 其他頁不帶，避免每頁都多出整份新聞清單。@id 用報導網址，與 /media/ 頁的 NewsArticle 對應。
+const newsRef = (m: (typeof MEDIA)[number]) => ({
+  '@type': 'NewsArticle',
+  '@id': m.url,
+  headline: m.title,
+  url: m.url,
+  datePublished: m.date,
+});
+const orgSubjectOf = withMedia ? { subjectOf: MEDIA.map(newsRef) } : {};
+const docSubjectOf = (name: string) =>
+  withMedia ? { subjectOf: MEDIA.filter((m) => (m.doctors as string[]).includes(name)).map(newsRef) } : {};
 
 // 文章頁傳入該篇作者；其餘頁面（首頁、分類、關於）沒有單一作者，列出兩位。
 const authorMeta = author ?? `${DOCTORS.余貴華.entityLine}、${DOCTORS.陳爰邑.entityLine}`;
@@ -42,6 +57,7 @@ const baseSchema = [
     ],
     medicalSpecialty: 'PrimaryCare',
     member: Object.values(DOCTORS).map((d) => ({ '@id': `${SITE.url}/about/#${encodeURIComponent(d.name)}` })),
+    ...orgSubjectOf,
   },
   ...Object.values(DOCTORS).map((d) => ({
     '@type': 'Physician',
@@ -63,6 +79,7 @@ const baseSchema = [
     url: `${SITE.url}/about/`,
     sameAs: SAME_AS,
     worksFor: { '@id': orgId },
+    ...docSubjectOf(d.name),
   })),
   {
     '@type': 'WebSite',
@@ -119,6 +136,7 @@ const graph = { '@context': 'https://schema.org', '@graph': [...baseSchema, ...s
     <div style="display:flex;gap:14px;flex-wrap:wrap">
       <a href="/archive/">全部文章</a>
       <a href="/about/">關於我們</a>
+      <a href="/media/">媒體報導</a>
       <a href={LINKS.facebook} rel="me noopener" target="_blank">Facebook</a>
       <a href={LINKS.instagram} rel="me noopener" target="_blank">Instagram</a>
       <a href={LINKS.threads} rel="me noopener" target="_blank">Threads</a>

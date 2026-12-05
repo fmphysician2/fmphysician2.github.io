@@ -19,7 +19,7 @@ const schema = [{
   mainEntity: { '@id': `${SITE.url}/#organization` },
 }];
 ---
-<Base title="關於我們" description={desc} schema={schema}>
+<Base title="關於我們" description={desc} schema={schema} withMedia={true}>
   <Hero slot="hero" compact={true} />
   <div class="wrap" style="padding:24px 0 56px;max-width:820px">
     <article class="article">
@@ -52,6 +52,9 @@ const schema = [{
             </p>
           </section>
         ))}
+
+        <h2>媒體報導</h2>
+        <p>我們的衛教內容曾獲自由時報健康網等媒體引用，完整清單請見<a href="/media/">媒體報導</a>。</p>
 
         <h2>在其他地方找到我們</h2>
         <ul>

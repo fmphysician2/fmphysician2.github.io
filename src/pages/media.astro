@@ -1,0 +1,87 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import { SITE } from '../consts';
+import { MEDIA } from '../data/media';
+
+const posts = await getCollection('posts', ({ data }) => !data.draft);
+const postBySlug = new Map(posts.map((p) => [p.data.slug ?? p.id, p]));
+
+// 對應文章的 slug 打錯時直接讓建置失敗，避免上線後出現死連結。
+for (const m of MEDIA) {
+  if (m.post && !postBySlug.has(m.post)) {
+    throw new Error(`media.ts：找不到對應文章「${m.post}」（${m.title}）`);
+  }
+}
+
+const items = [...MEDIA].sort((a, b) => b.date.localeCompare(a.date));
+const fmt = (d: string) => d.replaceAll('-', '/');
+const physicianId = (name: string) => `${SITE.url}/about/#${encodeURIComponent(name)}`;
+
+const desc = `${SITE.name}余貴華醫師與陳爰邑醫師的衛教內容，獲自由時報健康網等媒體引用報導的清單，共 ${items.length} 篇。`;
+const schema = [{
+  '@type': 'CollectionPage',
+  name: `媒體報導｜${SITE.name}`,
+  description: desc,
+  url: `${SITE.url}/media/`,
+  isPartOf: { '@id': `${SITE.url}/#website` },
+  about: { '@id': `${SITE.url}/#organization` },
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: items.length,
+    itemListElement: items.map((m, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'NewsArticle',
+        '@id': m.url,
+        headline: m.title,
+        url: m.url,
+        datePublished: m.date,
+        publisher: { '@type': 'NewsMediaOrganization', name: '自由時報', url: 'https://www.ltn.com.tw/' },
+        mentions: m.doctors.map((d) => ({ '@id': physicianId(d) })),
+      },
+    })),
+  },
+}];
+---
+<Base title="媒體報導" description={desc} schema={schema} withMedia={true}>
+  <Hero slot="hero" compact={true} />
+  <div class="wrap" style="padding:24px 0 56px;max-width:820px">
+    <article class="article">
+      <h1>媒體報導</h1>
+      <div class="prose">
+        <p>以下是媒體引用余貴華醫師、陳爰邑醫師衛教內容的報導，依日期由新到舊排列。標題為媒體原標題；若網站上有對應的完整文章，也一併附上。</p>
+      </div>
+      <ol class="media-list">
+        {items.map((m) => {
+          const p = m.post ? postBySlug.get(m.post) : undefined;
+          return (
+            <li>
+              <div class="media-meta">
+                <time datetime={m.date}>{fmt(m.date)}</time>
+                <span>{m.outlet}</span>
+                <span>{m.doctors.map((d) => `${d} 醫師`).join('、')}</span>
+              </div>
+              <a class="media-title" href={m.url} rel="noopener" target="_blank">{m.title}</a>
+              {p && (
+                <div class="media-post">網站文章：<a href={`/${p.data.slug ?? p.id}/`}>{p.data.title}</a></div>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .media-list{list-style:none;padding:0;margin:20px 0 0}
+  .media-list li{padding:16px 0;border-top:1px solid var(--line)}
+  .media-meta{display:flex;gap:10px;flex-wrap:wrap;color:var(--ink-3);font-size:.82rem;margin-bottom:4px}
+  .media-title{font-weight:600;line-height:1.6;color:var(--ink)}
+  .media-title:hover{color:var(--accent-dark)}
+  .media-post{font-size:.88rem;color:var(--ink-2);margin-top:4px}
+  .media-post a{color:var(--accent-dark)}
+</style>

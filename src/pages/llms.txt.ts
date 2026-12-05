@@ -33,6 +33,7 @@ export const GET: APIRoute = async () => {
 
   lines.push('## 其他', '');
   lines.push(`- [關於我們與兩位醫師的完整介紹](${SITE.url}/about/)`);
+  lines.push(`- [媒體報導：兩位醫師衛教內容獲媒體引用的清單](${SITE.url}/media/)`);
   lines.push(`- [全文索引 llms-full.txt](${SITE.url}/llms-full.txt)`);
   lines.push(`- [RSS](${SITE.url}/rss.xml)`, '');
 
