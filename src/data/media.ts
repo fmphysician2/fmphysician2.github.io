@@ -14,6 +14,7 @@ export type MediaItem = {
 const LTN = '自由時報 自由健康網';
 
 export const MEDIA: MediaItem[] = [
+  { date: '2026-12-06', outlet: LTN, title: '健康網》喉嚨痛別只靠鹽水漱口！ 醫教4招緩解不適', url: 'https://health.ltn.com.tw/article/breakingnews/5664530', doctors: ['陳爰邑'], post: '喉嚨痛鹽水漱口有效嗎' },
   { date: '2026-11-25', outlet: LTN, title: '健康網》喝綠拿鐵「排毒」釀腎結石？醫3建議：天天換菜', url: 'https://health.ltn.com.tw/article/breakingnews/5651936', doctors: ['陳爰邑'], post: '綠拿鐵草酸腎結石' },
   { date: '2026-11-23', outlet: LTN, title: '健康網》抗生素別當萬靈丹！ 醫警：感冒亂吃「這些器官」恐遭殃', url: 'https://health.ltn.com.tw/article/breakingnews/5650620', doctors: ['陳爰邑'], post: '感冒抗生素四不一要' },
   { date: '2026-11-19', outlet: LTN, title: '健康網》喝茶恐吞入塑膠微粒傷大腦！ 醫揭喝茶反而要提防它', url: 'https://health.ltn.com.tw/article/breakingnews/5645035', doctors: ['陳爰邑'], post: '茶包微粒失智與燙茶' },
