@@ -12,8 +12,23 @@ export type MediaItem = {
 };
 
 const LTN = '自由時報 自由健康網';
+const TVBS = 'TVBS';
+const SETN = '三立新聞網';
+const ETT = 'ETtoday 健康雲';
 
 export const MEDIA: MediaItem[] = [
+  { date: '2026-12-08', outlet: TVBS, title: '吃補鐵軟糖能治經痛？有效靠這2招！補鐵隨餐喝「2飲料」最雷', url: 'https://health.tvbs.com.tw/regimen/368002', doctors: ['陳爰邑'], post: '補鐵軟糖經痛缺鐵' },
+  { date: '2026-10-05', outlet: TVBS, title: '她喝「日本神湯」瘦8公斤！醫揭腸活3大關鍵，這類人喝多恐傷身', url: 'https://health.tvbs.com.tw/nutrition/366467', doctors: ['陳爰邑'], post: '日本腸活料理減重迷思' },
+  { date: '2026-02-24', outlet: TVBS, title: '超多人衝急診！諾羅病毒中鏢4症狀　「酒精殺不死」改用1物', url: 'https://news.tvbs.com.tw/health/3134851', doctors: ['余貴華'], post: '諾羅病毒酒精無效' },
+  { date: '2026-09-13', outlet: ETT, title: 'HPV病毒「男女都可能感染」！醫建議接種疫苗：可預防癌症', url: 'https://health.ettoday.net/news/3236477', doctors: ['陳爰邑'], post: 'HPV疫苗男生也要打' },
+  { date: '2026-07-29', outlet: ETT, title: '先洗頭還是身體？　醫揭「背痘狂冒」真相', url: 'https://health.ettoday.net/news/3209752', doctors: ['陳爰邑'], post: '' },
+  { date: '2026-02-24', outlet: ETT, title: '連假放完腸胃考驗來了！「諾羅病毒中鏢」4症狀　醫：酒精無效', url: 'https://health.ettoday.net/news/3122092', doctors: ['余貴華'], post: '諾羅病毒酒精無效' },
+  { date: '2026-02-10', outlet: ETT, title: '「1萬用神藥」爆紅！網猛擦私密處、痘痘　醫搖頭：皮膚會變薄', url: 'https://health.ettoday.net/news/3114409', doctors: ['陳爰邑'], post: '美康藥膏成分風險' },
+  { date: '2026-07-29', outlet: SETN, title: '背痘狂冒！更衣、剪髮都沒用　家醫科醫師揭1意想不到元凶', url: 'https://www.setn.com/news/1880699', doctors: ['陳爰邑'], post: '' },
+  { date: '2026-07-24', outlet: SETN, title: '心臟出事前毫無預警？醫師揭4非典型症狀：斑塊一破15分鐘心肌壞死', url: 'https://www.setn.com/news/1877967', doctors: ['余貴華', '陳爰邑'], post: '心肌梗塞非典型症狀' },
+  { date: '2026-07-09', outlet: SETN, title: '巴威颱風進逼囤食材怕壞？醫師曝「保存全攻略」：顧好全家人胃', url: 'https://www.setn.com/news/1869798', doctors: ['陳爰邑'], post: '' },
+  { date: '2026-06-25', outlet: SETN, title: '吃生蠔險丟命！50歲男敗血性休克　醫示警「4類人」別生食', url: 'https://www.setn.com/news/1862392', doctors: ['陳爰邑'], post: '' },
+  { date: '2026-02-11', outlet: SETN, title: '私密處、痘痘救星？爆紅「萬用神藥」網狂擦　醫師搖頭曝下場', url: 'https://www.setn.com/news/1793745', doctors: ['陳爰邑'], post: '美康藥膏成分風險' },
   { date: '2026-12-06', outlet: LTN, title: '健康網》喉嚨痛別只靠鹽水漱口！ 醫教4招緩解不適', url: 'https://health.ltn.com.tw/article/breakingnews/5664530', doctors: ['陳爰邑'], post: '喉嚨痛鹽水漱口有效嗎' },
   { date: '2026-11-25', outlet: LTN, title: '健康網》喝綠拿鐵「排毒」釀腎結石？醫3建議：天天換菜', url: 'https://health.ltn.com.tw/article/breakingnews/5651936', doctors: ['陳爰邑'], post: '綠拿鐵草酸腎結石' },
   { date: '2026-11-23', outlet: LTN, title: '健康網》抗生素別當萬靈丹！ 醫警：感冒亂吃「這些器官」恐遭殃', url: 'https://health.ltn.com.tw/article/breakingnews/5650620', doctors: ['陳爰邑'], post: '感冒抗生素四不一要' },
