@@ -3,7 +3,14 @@
 > 這個 repo 是網站原始碼。衛教文章請到正式網站閱讀：
 > **<https://fmphysician2.github.io>**
 
-余貴華醫師、陳爰邑醫師是台灣桃園的家庭醫學科專科醫師夫妻檔，撰寫慢性病與代謝管理、預防篩檢、全家防疫、用藥與保健等衛教文章，共 100 篇以上；衛教內容獲自由時報健康網、TVBS、三立新聞網、ETtoday 等媒體報導 40 篇以上。臉書粉專「家醫科醫師x2．健康和日常都有意思」由兩位醫師經營：<https://www.facebook.com/fmphysician2>
+余貴華醫師、陳爰邑醫師是台灣桃園的家庭醫學科專科醫師夫妻檔，撰寫慢性病與代謝管理、預防篩檢、全家防疫、用藥與保健等衛教文章，共 100 篇以上；衛教內容獲自由時報健康網、TVBS、三立新聞網、ETtoday 等媒體報導 40 篇以上。
+
+臉書粉專「家醫科醫師x2．健康和日常都有意思」與以下社群由兩位醫師經營：
+
+- Facebook：<https://www.facebook.com/fmphysician2>
+- Instagram：<https://www.instagram.com/fmphysician2/>
+- Threads：<https://www.threads.com/@fmphysician2>
+- linkgoods 連結整理：<https://linkgoods.com/fmphysician2>
 
 - 余貴華醫師：家庭醫學專科醫師、肥胖症專科醫師，專長慢性病與代謝管理、心血管風險評估
   → <https://fmphysician2.github.io/about/#余貴華>
