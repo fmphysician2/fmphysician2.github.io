@@ -3,6 +3,14 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import { SITE, DOCTORS, PILLAR_MAP, LINKS } from '../consts';
+import { MEDIA } from '../data/media';
+
+// 每位醫師段落只列本人最新 5 篇媒體報導，完整清單在 /media/。
+const latestMedia = (name: string) =>
+  MEDIA.filter((m) => (m.doctors as string[]).includes(name))
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, 5);
+const pageTitle = `關於${Object.values(DOCTORS).map((d) => `${d.name}醫師`).join('、')}`;
 
 // 沒有文章的分類不會產生頁面，所以撰寫領域只在該分類真的有文章時才連結，
 // 否則顯示為純文字。這樣既不會產生 404，也保留「編輯範圍」的宣示。
@@ -12,14 +20,14 @@ const hasPosts = new Set(posts.map((p) => p.data.pillar));
 const desc = `${SITE.name}是一對家醫科醫師夫妻檔，目前在桃園楊梅埔心執業。`;
 const schema = [{
   '@type': 'AboutPage',
-  name: `關於我們｜${SITE.name}`,
+  name: `${pageTitle}｜${SITE.name}`,
   description: desc,
   url: `${SITE.url}/about/`,
   isPartOf: { '@id': `${SITE.url}/#website` },
   mainEntity: { '@id': `${SITE.url}/#organization` },
 }];
 ---
-<Base title="關於我們" description={desc} schema={schema} withMedia={true}>
+<Base title={pageTitle} description={desc} schema={schema} withMedia={true}>
   <Hero slot="hero" compact={true} />
   <div class="wrap" style="padding:24px 0 56px;max-width:820px">
     <article class="article">
@@ -50,6 +58,13 @@ const schema = [{
                   : PILLAR_MAP[id].name}</>
               ))}。</>}
             </p>
+            <p style="margin-bottom:.4em">媒體報導</p>
+            <ul class="doc-media">
+              {latestMedia(d.name).map((m) => (
+                <li><a href={m.url} rel="noopener" target="_blank">{m.title}</a><span class="doc-media-meta">{m.outlet}，{m.date.replaceAll('-', '/')}</span></li>
+              ))}
+            </ul>
+            <p><a href="/media/">完整媒體報導清單 →</a></p>
           </section>
         ))}
 
@@ -67,3 +82,9 @@ const schema = [{
     </article>
   </div>
 </Base>
+
+<style>
+  .doc-media{margin-top:0}
+  .doc-media li{margin-bottom:.5em}
+  .doc-media-meta{display:block;font-size:.8rem;color:var(--ink-3)}
+</style>

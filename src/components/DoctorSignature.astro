@@ -7,12 +7,13 @@ const d = DOCTORS[doctor as keyof typeof DOCTORS];
 <aside class="sig">
   <div class="sig-av"><img src={d.avatar} alt={`${d.entityLine}大頭照`} width="112" height="112" loading="lazy" /></div>
   <div class="sig-body">
-    <p class="sig-name">▸ {d.name} 醫師</p>
+    <p class="sig-name"><a href={`/about/#${d.name}`}>▸ {d.name} 醫師</a></p>
     <p class="sig-line">{d.entityLine}｜{d.jobTitle}</p>
     <p class="sig-exp">專長</p>
     <div class="tags" style="justify-content:center;margin-top:6px">
       {d.expertise.map((e: string) => <span class="tag">{e}</span>)}
     </div>
+    <p class="sig-more"><a href={`/about/#${d.name}`}>醫師介紹與媒體報導 →</a></p>
   </div>
 </aside>
 <p class="disclaimer">{DISCLAIMER}</p>

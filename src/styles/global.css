@@ -148,3 +148,9 @@ footer a:hover{color:var(--accent-dark)}
   .card p{-webkit-line-clamp:2}
   .card-thumb{width:72px;height:72px}
 }
+
+/* 署名連結：平常維持原本顏色，滑過才變色；只有「醫師介紹與媒體報導」平常就是主色 */
+.meta-author:hover,.sig-name a:hover{color:var(--accent-dark);text-decoration:underline;text-underline-offset:3px}
+.sig-more{margin:12px 0 0;font-size:.85rem}
+.sig-more a{color:var(--accent-dark)}
+.sig-more a:hover{text-decoration:underline;text-underline-offset:3px}

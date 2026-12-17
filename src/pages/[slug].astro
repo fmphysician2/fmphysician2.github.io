@@ -92,7 +92,7 @@ if (faqs.length > 0) {
       <h1>{d.title}</h1>
       <div class="article-meta">
         <time datetime={d.pubDate.toISOString()}>{dateStr}</time>
-        <span>{doc.entityLine}</span>
+        <a class="meta-author" href={`/about/#${doc.name}`}>{doc.entityLine}</a>
         <a href={`/pillar/${pillar.slug}/`}>{pillar.name}</a>
         {d.updatedDate && <span>更新於 {d.updatedDate.toLocaleDateString('zh-TW')}</span>}
       </div>
