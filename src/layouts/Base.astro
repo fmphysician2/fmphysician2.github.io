@@ -42,10 +42,11 @@ const fullTitle = title === SITE.name ? `${SITE.name}｜${SITE.tagline}` : `${ti
 const orgId = `${SITE.url}/#organization`;
 const baseSchema = [
   {
-    '@type': 'MedicalOrganization',
+    // 品牌（衛教內容）本身，不是醫療機構，所以用 Organization。
+    '@type': 'Organization',
     '@id': orgId,
     name: SITE.name,
-    alternateName: [`${DOCTORS.余貴華.entityLine}`, `${DOCTORS.陳爰邑.entityLine}`],
+    alternateName: ['家醫科醫師X2', 'fmphysician2'],
     url: SITE.url,
     logo: new URL('/images/avatar.jpg', SITE.url).href,
     image: new URL('/images/cover.webp', SITE.url).href,
@@ -55,30 +56,32 @@ const baseSchema = [
       { '@type': 'Country', name: '臺灣' },
       { '@type': 'AdministrativeArea', name: '桃園市' },
     ],
-    medicalSpecialty: 'PrimaryCare',
     member: Object.values(DOCTORS).map((d) => ({ '@id': `${SITE.url}/about/#${encodeURIComponent(d.name)}` })),
     ...orgSubjectOf,
   },
   ...Object.values(DOCTORS).map((d) => ({
-    '@type': 'Physician',
+    // Physician 在 schema.org 屬於組織類型，加上 Person 才能合法使用姓名、職稱、學歷等人物屬性。
+    '@type': ['Person', 'Physician'],
     '@id': `${SITE.url}/about/#${encodeURIComponent(d.name)}`,
-    name: d.entityLine,
-    alternateName: `${d.name} 醫師`,
+    name: d.name,
+    alternateName: [`${d.name}醫師`, d.entityLine],
     givenName: d.name.slice(1),
     familyName: d.name.slice(0, 1),
     jobTitle: d.jobTitle,
     image: new URL(d.avatar, SITE.url).href,
     medicalSpecialty: 'PrimaryCare',
-    alumniOf: [
-      ...d.training.map((t: string) => ({ '@type': 'MedicalOrganization', name: t })),
-      { '@type': 'CollegeOrUniversity', name: d.alumniOf },
-    ],
+    alumniOf: { '@type': 'CollegeOrUniversity', name: d.school.name, alternateName: d.school.alternateName },
+    hasCredential: d.credentials.map((c: string) => ({
+      '@type': 'EducationalOccupationalCredential',
+      name: c,
+      credentialCategory: '專科醫師證書',
+    })),
     knowsAbout: d.expertise,
     award: d.award,
     knowsLanguage: ['zh-Hant', 'en'],
     url: `${SITE.url}/about/`,
-    sameAs: SAME_AS,
-    worksFor: { '@id': orgId },
+    sameAs: d.sameAs,
+    memberOf: { '@id': orgId },
     ...docSubjectOf(d.name),
   })),
   {

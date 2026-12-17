@@ -27,7 +27,7 @@ export const LINKS = {
   linkgoods: 'https://linkgoods.com/fmphysician2',
 } as const;
 
-// sameAs：餵給 schema.org 的實體連結清單
+// sameAs：品牌（組織節點）的實體連結清單；醫師個人的 sameAs 寫在 DOCTORS 裡
 export const SAME_AS = [
   LINKS.facebook,
   LINKS.instagram,
@@ -48,8 +48,11 @@ export interface Doctor {
   specialty: string;       // schema.org medicalSpecialty
   jobTitle: string;
   expertise: string[];     // 專長
-  training: string[];      // 專科訓練醫院／專科資格，schema.org alumniOf
-  alumniOf: string;        // 畢業學校，schema.org alumniOf
+  training: string[];      // 專科訓練醫院／專科資格，只用於「關於我們」頁顯示
+  credentials: string[];   // 專科資格，schema.org hasCredential（只進結構化資料，頁面不顯示）
+  sameAs: string[];        // 醫師個人的實體連結（診所醫師頁、Google 地圖個人商家），schema.org sameAs
+  alumniOf: string;        // 畢業學校，只用於「關於我們」頁顯示
+  school: { name: string; alternateName: string[] }; // schema.org alumniOf：name 放現名，alternateName 放畢業時校名
   award: string[];         // 專業獎項，schema.org award
   avatar: string;          // 個人頭像路徑，署名區與 schema.org image 共用
   mainPillars: string[];   // 主要撰寫分類
@@ -65,7 +68,13 @@ export const DOCTORS: Record<DoctorKey, Doctor> = {
     jobTitle: '家庭醫學專科醫師',
     expertise: ['慢性病與代謝管理', '心血管風險評估', '預防醫學'],
     training: ['台北榮總家庭醫學專科醫師', '肥胖症專科醫師'],
+    credentials: ['家庭醫學專科醫師', '肥胖症專科醫師'],
+    sameAs: [
+      'https://drchiang.tongxin.com.tw/reipu/?m=37',
+      'https://www.google.com/maps?cid=17645389113858562656',
+    ],
     alumniOf: '國立陽明大學（今國立陽明交通大學）',
+    school: { name: '國立陽明交通大學', alternateName: ['國立陽明大學'] },
     award: ['糖尿病品質卓越獎醫師', '糖尿病合併初期慢性腎臟病品質獎勵'],
     avatar: '/images/doctors/余貴華.webp',
     mainPillars: ['P1', 'P5'],
@@ -79,7 +88,13 @@ export const DOCTORS: Record<DoctorKey, Doctor> = {
     jobTitle: '家庭醫學專科醫師',
     expertise: ['家庭感染防護', '兒童常見疾病', '婦女健康'],
     training: ['台北榮總家庭醫學專科醫師'],
+    credentials: ['家庭醫學專科醫師'],
+    sameAs: [
+      'https://drchiang.tongxin.com.tw/syncordia/?m=37',
+      'https://www.google.com/maps?cid=12565228459840402864',
+    ],
     alumniOf: '國立陽明大學（今國立陽明交通大學）',
+    school: { name: '國立陽明交通大學', alternateName: ['國立陽明大學'] },
     award: ['糖尿病品質卓越獎醫師', '糖尿病合併初期慢性腎臟病品質獎勵'],
     avatar: '/images/doctors/陳爰邑.webp',
     mainPillars: ['P3', 'P6'],
