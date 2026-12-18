@@ -5,7 +5,7 @@ import Hero from '../components/Hero.astro';
 import { SITE, DOCTORS, PILLAR_MAP, LINKS } from '../consts';
 import { MEDIA } from '../data/media';
 
-// 每位醫師段落只列本人最新 5 篇媒體報導，完整清單在 /media/。
+// 每位醫師段落只列本人最新 5 篇媒體引用，完整清單在 /media/。
 const latestMedia = (name: string) =>
   MEDIA.filter((m) => (m.doctors as string[]).includes(name))
     .sort((a, b) => b.date.localeCompare(a.date))
@@ -17,7 +17,7 @@ const pageTitle = `關於${Object.values(DOCTORS).map((d) => `${d.name}醫師`).
 const posts = await getCollection('posts', ({ data }) => !data.draft);
 const hasPosts = new Set(posts.map((p) => p.data.pillar));
 
-const desc = `${SITE.name}是一對家醫科醫師夫妻檔，目前在桃園楊梅埔心執業。`;
+const desc = `${SITE.name}是一對家醫科醫師夫妻檔，目前在桃園執業。`;
 const schema = [{
   '@type': 'AboutPage',
   name: `${pageTitle}｜${SITE.name}`,
@@ -34,7 +34,7 @@ const schema = [{
       <h1>關於我們</h1>
       <div class="prose">
         <p>{SITE.name}是一對家醫科醫師夫妻檔。</p>
-        <p>目前在桃園楊梅埔心執業。</p>
+        <p>目前在桃園執業。</p>
 
         {Object.values(DOCTORS).map((d) => (
           <section id={d.name} style="margin-top:2.4em">
@@ -58,7 +58,7 @@ const schema = [{
                   : PILLAR_MAP[id].name}</>
               ))}。</>}
             </p>
-            <p style="margin-bottom:.4em">媒體報導</p>
+            <p style="margin-bottom:.4em">媒體引用</p>
             <ul class="doc-media">
               {latestMedia(d.name).map((m) => (
                 <li><a href={m.url} rel="noopener" target="_blank">{m.title}</a><span class="doc-media-meta">{m.outlet}，{m.date.replaceAll('-', '/')}</span></li>
