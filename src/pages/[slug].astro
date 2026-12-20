@@ -3,7 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import DoctorSignature from '../components/DoctorSignature.astro';
-import { SITE, DOCTORS, PILLAR_MAP, DISCLAIMER, otherDoctor } from '../consts';
+import { SITE, DOCTORS, PILLAR_MAP, DISCLAIMER, TOPICS, otherDoctor } from '../consts';
 import { extractFaqs, questionFaqs } from '../lib/faq';
 
 export async function getStaticPaths() {
@@ -22,7 +22,18 @@ const reviewer = otherDoctor(d.doctor);
 const pillar = PILLAR_MAP[d.pillar];
 const url = `${SITE.url}/${d.slug ?? post.id}/`;
 
-// 列出同分類的其他文章
+// 文章下方的延伸閱讀：屬於某個主題清單（consts.ts 的 TOPICS）就照清單順序列出同組文章；
+// 不屬於任何主題的文章，退回原本的「同分類最新 3 篇」。
+const slugOf = (p: any) => p.data.slug ?? p.id;
+const topic = TOPICS.find((t) => t.slugs.includes(slugOf(post)));
+const topicPosts = topic
+  ? topic.slugs
+      .filter((s) => s !== slugOf(post))
+      .map((s) => all.find((p: any) => slugOf(p) === s))
+      .filter(Boolean)
+      .slice(0, 8)
+  : [];
+
 const related = all
   .filter((p) => p.id !== post.id && p.data.pillar === d.pillar)
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
@@ -82,7 +93,7 @@ if (faqs.length > 0) {
   });
 }
 ---
-<Base title={d.title} description={d.answer} ogType="article" ogImage={d.cover ?? '/images/og-default.jpg'} schema={schema} author={doc.entityLine}>
+<Base title={d.title} description={d.answer} ogType="article" ogImage={d.cover ?? '/images/og-default.jpg'} schema={schema} author={doc.entityLine} titleSuffix={`${doc.name}醫師`}>
   <Hero slot="hero" compact={true} />
   <div class="wrap" style="padding:24px 0 56px;max-width:820px">
     <nav aria-label="麵包屑" style="font-size:.82rem;color:var(--ink-3);margin-bottom:14px">
@@ -92,7 +103,7 @@ if (faqs.length > 0) {
       <h1>{d.title}</h1>
       <div class="article-meta">
         <time datetime={d.pubDate.toISOString()}>{dateStr}</time>
-        <a class="meta-author" href={`/about/#${doc.name}`}>{doc.entityLine}</a>
+        <span>撰文：<a class="meta-author" href={`/about/#${doc.name}`}>{doc.name}醫師</a>｜審閱：<a class="meta-author" href={`/about/#${reviewer.name}`}>{reviewer.name}醫師</a></span>
         <a href={`/pillar/${pillar.slug}/`}>{pillar.name}</a>
         {d.updatedDate && <span>更新於 {d.updatedDate.toLocaleDateString('zh-TW')}</span>}
       </div>
@@ -110,7 +121,14 @@ if (faqs.length > 0) {
         <div class="tags" style="margin-top:20px">{d.tags.map((t: string) => <span class="tag tag-o">#{t}</span>)}</div>
       )}
 
-      {related.length > 0 && (
+      {topicPosts.length > 0 ? (
+        <section class="related">
+          <h2>{topic!.title}</h2>
+          <ul>{topicPosts.map((r: any) => (
+            <li><a href={`/${slugOf(r)}/`}>{r.data.title}</a></li>
+          ))}</ul>
+        </section>
+      ) : related.length > 0 && (
         <section class="related">
           <h2>同主題延伸閱讀・{pillar.name}</h2>
           <ul>{related.map((r) => (

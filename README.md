@@ -12,7 +12,7 @@
 - Threads：<https://www.threads.com/@fmphysician2>
 - linkgoods 連結整理：<https://linkgoods.com/fmphysician2>
 
-- 余貴華醫師：家庭醫學專科醫師、肥胖症專科醫師，專長慢性病與代謝管理、心血管風險評估
+- 余貴華醫師：家庭醫學專科醫師、肥胖症專科醫師，自 110 年度起獲健保署糖尿病品質卓越獎 4 次、連續 4 年獲健保署糖尿病合併初期慢性腎臟病品質獎勵，專長慢性病與代謝管理、心血管風險評估
   → <https://fmphysician2.github.io/about/#余貴華>
 - 陳爰邑醫師：家庭醫學專科醫師，專長家庭感染防護、兒童常見疾病、婦女健康
   → <https://fmphysician2.github.io/about/#陳爰邑>
