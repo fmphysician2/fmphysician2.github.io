@@ -10,6 +10,23 @@ const latestMedia = (name: string) =>
   MEDIA.filter((m) => (m.doctors as string[]).includes(name))
     .sort((a, b) => b.date.localeCompare(a.date))
     .slice(0, 5);
+// 每位醫師一句「本人名字＋媒體引用篇數」，讓搜尋引擎與 AI 摘要能把報導歸到正確的醫師。
+// 篇數與媒體名稱都從 media.ts 自動算出，新增報導後會自動更新。
+const OUTLET_LABEL: Record<string, string> = {
+  '自由時報 自由健康網': '自由時報健康網',
+  'TVBS': 'TVBS',
+  '三立新聞網': '三立新聞網',
+  'ETtoday 健康雲': 'ETtoday',
+};
+const mediaSummary = (name: string) => {
+  const list = MEDIA.filter((m) => (m.doctors as string[]).includes(name));
+  const outlets = Object.keys(OUTLET_LABEL)
+    .filter((o) => list.some((m) => m.outlet === o))
+    .map((o) => OUTLET_LABEL[o]);
+  const joined = outlets.join('、');
+  const gap = /[A-Za-z]$/.test(joined) ? ' ' : ''; // 英文媒體名結尾時空一格，例如「ETtoday 引用」
+  return `${name}醫師的衛教內容曾獲${joined}${gap}引用 ${list.length} 篇，以下為最新 5 篇：`;
+};
 const pageTitle = `關於${Object.values(DOCTORS).map((d) => `${d.name}醫師`).join('、')}`;
 
 // 沒有文章的分類不會產生頁面，所以撰寫領域只在該分類真的有文章時才連結，
@@ -58,7 +75,8 @@ const schema = [{
                   : PILLAR_MAP[id].name}</>
               ))}。</>}
             </p>
-            <p style="margin-bottom:.4em">媒體引用</p>
+            <p style="margin-bottom:.2em">媒體引用</p>
+            <p style="margin-bottom:.4em">{mediaSummary(d.name)}</p>
             <ul class="doc-media">
               {latestMedia(d.name).map((m) => (
                 <li><a href={m.url} rel="noopener" target="_blank">{m.title}</a><span class="doc-media-meta">{m.outlet}，{m.date.replaceAll('-', '/')}</span></li>
