@@ -37,7 +37,7 @@ const authorMeta = author ?? `${DOCTORS.余貴華.entityLine}、${DOCTORS.陳爰
 
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const ogUrl = new URL(ogImage, SITE.url).href;
-const fullTitle = title === SITE.name ? `${SITE.name}｜${SITE.tagline}` : `${title}｜${titleSuffix ?? SITE.name}`;
+const fullTitle = title === SITE.name ? `${SITE.name}｜${Object.values(DOCTORS).map((d) => `${d.name}醫師`).join('·')}` : `${title}｜${titleSuffix ?? SITE.name}`;
 
 // 全站共用的組織與人物結構化資料
 const orgId = `${SITE.url}/#organization`;

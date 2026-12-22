@@ -85,6 +85,24 @@ function buildLastmodMap() {
   return map;
 }
 
+// -------------------------------------------------------------
+// 站內連結檢查：文章內文連到不存在或已下架的文章時，讓建置失敗，避免上線後出現死連結。
+// -------------------------------------------------------------
+function checkInternalLinks() {
+  const slugs = new Set(readPosts().map((p) => p.slug));
+  const fixed = /^(about|media|archive|pillar|images)(\/|$)/;
+  const bad = [];
+  for (const file of readdirSync(POSTS_DIR).filter((f) => f.endsWith('.md') && !f.startsWith('_'))) {
+    const raw = readFileSync(join(POSTS_DIR, file), 'utf8');
+    for (const m of raw.matchAll(/\]\((?:https:\/\/fmphysician2\.github\.io)?\/([^)\s]*)\)/g)) {
+      const path = decodeURI(m[1].split('#')[0]).replace(/\/$/, '');
+      if (path && !fixed.test(path) && !slugs.has(path)) bad.push(`${file} → /${path}/`);
+    }
+  }
+  if (bad.length) throw new Error(`文章內有失效的站內連結：\n${bad.join('\n')}`);
+}
+checkInternalLinks();
+
 const LASTMOD = buildLastmodMap();
 
 export default defineConfig({
