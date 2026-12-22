@@ -76,8 +76,8 @@ export const DOCTORS: Record<DoctorKey, Doctor> = {
     alumniOf: '國立陽明大學（今國立陽明交通大學）',
     school: { name: '國立陽明交通大學', alternateName: ['國立陽明大學'] },
     award: [
-      '自 110 年度起獲健保署糖尿病品質卓越獎 4 次',
-      '連續 4 年獲健保署糖尿病合併初期慢性腎臟病品質獎勵',
+      '獲健保署糖尿病品質卓越獎 4 次',
+      '自 111 年度起連續 4 年獲健保署糖尿病合併初期慢性腎臟病品質獎勵',
     ],
     avatar: '/images/doctors/余貴華.webp',
     mainPillars: ['P1', 'P5'],
