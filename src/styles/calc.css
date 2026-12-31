@@ -1,0 +1,42 @@
+/* 計算器（BMI／腰高比、血脂標準）與健檢紅字頁專用樣式，只有這兩頁載入 */
+.calc{margin:1.4em 0;padding:20px 22px;border:1px solid var(--accent-line);border-radius:var(--radius);background:var(--bg);font-size:.95rem;line-height:1.7}
+.calc .calc-title{margin:0 0 10px;font-weight:600}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:18px}
+.calc fieldset{border:0;padding:0;margin:0;min-width:0}
+.calc legend{padding:0;font-size:.86rem;color:var(--ink-2)}
+.calc-grid>label{font-size:.86rem;color:var(--ink-2)}
+.calc-grid fieldset label{display:inline-flex;align-items:center;gap:6px;margin:8px 14px 0 0}
+.calc input[type=number]{display:block;width:100%;margin-top:4px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:16px;color:var(--ink);background:var(--card)}
+.calc input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.calc input[type=radio],.calc input[type=checkbox]{width:18px;height:18px;flex:none;margin:0;accent-color:var(--accent)}
+.calc fieldset.calc-checks{margin-bottom:14px}
+.calc-checks legend{font-weight:600;margin-bottom:2px}
+.calc-checks label{display:flex;gap:9px;align-items:flex-start;padding:5px 0}
+.calc .calc-checks input{margin-top:4px}
+.calc-out{margin-top:16px;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.calc .calc-out p{margin:0}
+.calc .calc-hint,.calc .calc-out .calc-why{color:var(--ink-2);font-size:.88rem}
+.calc .calc-out .calc-why{margin:4px 0}
+.calc .calc-level{font-size:1.2rem;font-weight:600;color:var(--accent-dark)}
+.calc-row{display:grid;grid-template-columns:8.5em 6.5em 1fr;gap:4px 12px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line)}
+.calc-row:first-child{border-top:0}
+.calc-row strong{font-size:1.1rem;font-variant-numeric:tabular-nums}
+.calc-row em{font-style:normal;font-size:.88rem;color:var(--ink-2)}
+.calc .calc-note{margin:12px 0 0;font-size:.82rem;color:var(--ink-2)}
+.calc-foot{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.calc-foot button{font:inherit;font-size:.85rem;cursor:pointer}
+.table-wrap{overflow-x:auto}
+.nowrap{white-space:nowrap}
+.prose .short{padding:12px 16px;background:var(--accent-bg);border-radius:8px}
+.toc{margin:22px 0 0;padding:16px 20px;border:1px solid var(--line);border-radius:var(--radius)}
+.toc p{margin:0 0 4px;font-weight:600;font-size:.92rem}
+.toc ul{margin:0 0 12px;padding-left:1.3em}
+.toc ul:last-child{margin-bottom:0}
+.toc a{color:var(--accent-dark)}
+@media (max-width:860px){
+  .calc{padding:16px}
+  .calc-row{grid-template-columns:1fr auto}
+  .calc-row em{grid-column:1/-1}
+  .calc-row em:empty{display:none}
+  .prose .table-wrap th,.prose .table-wrap td{padding:8px}
+}

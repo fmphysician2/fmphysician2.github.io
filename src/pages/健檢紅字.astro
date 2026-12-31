@@ -1,0 +1,167 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import BodyCalc from '../components/BodyCalc.astro';
+import DoctorSignature from '../components/DoctorSignature.astro';
+import { SITE, DOCTORS } from '../consts';
+import { LEVELS, RULE_VERSION } from '../lib/lipid';
+import { CHECKUP, CHECKUP_UPDATED } from '../data/checkup';
+import '../styles/calc.css';
+
+const slugs = new Set((await getCollection('posts', ({ data }) => !data.draft)).map((p) => p.data.slug ?? p.id));
+// 連到不存在的文章時讓建置失敗，避免死連結
+const to = (s: string) => {
+  if (!slugs.has(s)) throw new Error(`健檢紅字頁：找不到文章「${s}」`);
+  return `/${s}/`;
+};
+const item = (id: string) => {
+  const x = CHECKUP.find((c) => c.id === id);
+  if (!x) throw new Error(`健檢紅字頁：找不到題目「${id}」`);
+  return x;
+};
+
+const title = '健檢報告紅字怎麼辦？血糖、膽固醇、肝腎指數的下一步';
+const desc = '家醫科醫師整理健檢報告常見紅字：血糖、膽固醇、肝指數、腎功能、尿酸的判讀標準與下一步，以及成人健檢和公費癌篩的年齡。';
+const url = `${SITE.url}/健檢紅字/`;
+const pid = (n: string) => ({ '@id': `${SITE.url}/about/#${encodeURIComponent(n)}` });
+const schema = [
+  {
+    '@type': 'MedicalWebPage', '@id': `${url}#page`, name: title, description: desc, url, inLanguage: SITE.lang,
+    dateModified: CHECKUP_UPDATED, lastReviewed: CHECKUP_UPDATED, author: pid('余貴華'), reviewedBy: pid('陳爰邑'),
+    publisher: { '@id': `${SITE.url}/#organization` }, isPartOf: { '@id': `${SITE.url}/#website` },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首頁', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: '健檢紅字', item: url },
+    ],
+  },
+  {
+    '@type': 'FAQPage', '@id': `${url}#faq`,
+    mainEntity: CHECKUP.map((c) => ({ '@type': 'Question', name: c.q, acceptedAnswer: { '@type': 'Answer', text: c.a } })),
+  },
+];
+const groups = [{ k: 'red', t: '報告有紅字' }, { k: 'todo', t: '還沒檢查' }];
+---
+<Base title={title} description={desc} schema={schema} author={DOCTORS.余貴華.entityLine} titleSuffix="余貴華醫師">
+  <Hero slot="hero" compact={true} />
+  <div class="wrap" style="padding:24px 0 56px;max-width:820px">
+    <nav aria-label="麵包屑" style="font-size:.82rem;color:var(--ink-3);margin-bottom:14px"><a href="/">首頁</a> ／ 健檢紅字</nav>
+    <article class="article">
+      <h1>{title}</h1>
+      <div class="article-meta">
+        <span>撰文：<a class="meta-author" href="/about/#余貴華">余貴華醫師</a>｜審閱：<a class="meta-author" href="/about/#陳爰邑">陳爰邑醫師</a></span>
+        <span>更新於 <time datetime={CHECKUP_UPDATED}>{CHECKUP_UPDATED.replaceAll('-', '/')}</time></span>
+      </div>
+      <nav class="toc" aria-label="本頁題目">
+        {groups.map((g) => (
+          <>
+            <p>{g.t}</p>
+            <ul>{CHECKUP.filter((c) => c.group === g.k).map((c) => <li><a href={`#${c.id}`}>{c.q}</a></li>)}</ul>
+          </>
+        ))}
+      </nav>
+
+      <div class="prose">
+        <h2 id="血糖">{item('血糖').q}</h2>
+        <p class="short">{item('血糖').a}</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>分類</th><th>空腹血糖（mg/dL）</th><th>糖化血色素 HbA1c</th></tr></thead>
+          <tbody>
+            <tr><td>正常</td><td>低於 100</td><td>低於 5.7%</td></tr>
+            <tr><td>糖尿病前期</td><td>100–125</td><td>5.7–6.4%</td></tr>
+            <tr><td>糖尿病</td><td>126 以上</td><td>6.5% 以上</td></tr>
+          </tbody>
+        </table></div>
+        <p>糖尿病前期是<a href={to('糖尿病前期生活型態多病共存')}>調整飲食與運動</a>的好時機。達到糖尿病標準，請帶報告就醫確認；<a href={to('糖尿病沒有症狀定期驗血糖')}>沒有症狀</a>不代表沒事。</p>
+
+        <h2 id="膽固醇">{item('膽固醇').q}</h2>
+        <p class="short">{item('膽固醇').a}</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>風險等級</th><th>LDL-C 標準（mg/dL）</th></tr></thead>
+          <tbody>{LEVELS.map((l) => <tr><td>{l.name}</td><td>低於 {l.ldl}</td></tr>)}</tbody>
+        </table></div>
+        <p>不知道自己是哪一級，可以用<a href="/膽固醇標準試算/">膽固醇標準試算</a>查。</p>
+        <p>LDL-C 正常，還想更了解心血管風險，可以認識 <a href={to('ApoB載脂蛋白心血管風險評估')}>ApoB</a> 和 <a href={to('亞洲人Lpa脂蛋白標準')}>Lp(a)</a>。這兩項不在成人預防保健的檢查項目裡。</p>
+
+        <h2 id="肝指數">{item('肝指數').q}</h2>
+        <p class="short">{item('肝指數').a}</p>
+        <ul>
+          <li>先確認有沒有 B、C 型肝炎：民國 75 年以前出生到 79 歲，有<a href={to('C型肝炎傳染與免費篩檢')}>終身一次的免費篩檢</a>。</li>
+          <li>有脂肪肝時，可以用 <a href={to('FIB4指數評估肝纖維化')}>FIB-4 指數</a>初步評估纖維化風險。計算需要血小板數值，成人預防保健沒有這一項，要另外抽血。</li>
+          <li><a href={to('脂肪肝會變成肝癌嗎')}>脂肪肝是可逆的</a>，飲食、運動和體重管理是基礎。</li>
+        </ul>
+
+        <h2 id="腎功能">{item('腎功能').q}</h2>
+        <p class="short">{item('腎功能').a}</p>
+        <p>複驗時帶著過去的報告，可以比較 eGFR 是一直偏低，還是最近才下降。如果紅字是尿液潛血，請看<a href={to('健檢尿液潛血血尿風險分級')}>血尿風險分級</a>。</p>
+        <p>有糖尿病或高血壓的人，可以接著看：</p>
+        <ul>
+          <li><a href={to('控糖保腎四大支柱')}>糖尿病腎臟保護的四大關鍵藥物</a></li>
+          <li><a href={to('排糖藥糖心腎脂肪肝保護')}>排糖藥對心臟、腎臟有幫助嗎？</a></li>
+          <li><a href={to('血壓藥傷腎積極降壓')}>吃血壓藥會不會傷腎？</a></li>
+        </ul>
+
+        <h2 id="尿酸">{item('尿酸').q}</h2>
+        <p class="short">{item('尿酸').a}</p>
+        <p>關節曾經突然紅腫熱痛的人，請告訴醫師。已經有痛風的人，可以看<a href={to('痛風尿酸控制目標心血管保護')}>尿酸控制目標與心血管保護</a>。</p>
+
+        <h2 id="身體質量">{item('身體質量').q}</h2>
+        <p class="short">{item('身體質量').a}</p>
+        <BodyCalc />
+        <p>腰圍怎麼量才準，請看<a href={to('腰高比量腰圍肥胖指引')}>在家算腰高比</a>。</p>
+
+        <h2 id="健檢年齡">{item('健檢年齡').q}</h2>
+        <p class="short">{item('健檢年齡').a}</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>對象</th><th>次數</th></tr></thead>
+          <tbody>
+            <tr><td>30–39 歲</td><td>每 5 年 1 次</td></tr>
+            <tr><td>40–64 歲</td><td>每 3 年 1 次</td></tr>
+            <tr><td>65 歲以上</td><td>每年 1 次</td></tr>
+            <tr><td>55 歲以上原住民</td><td>每年 1 次</td></tr>
+            <tr><td>35 歲以上、罹患小兒麻痺者</td><td>每年 1 次</td></tr>
+          </tbody>
+        </table></div>
+        <p>檢查內容包括血壓、BMI、腰圍、尿蛋白、腎功能、肝指數、血糖、血脂和尿酸。</p>
+
+        <h2 id="癌篩年齡">{item('癌篩年齡').q}</h2>
+        <p class="short">{item('癌篩年齡').a}</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>項目</th><th>對象</th><th>檢查與次數</th></tr></thead>
+          <tbody>
+            <tr><td rowspan="3" class="nowrap">子宮頸癌</td><td>25–29 歲女性</td><td>抹片，每 3 年 1 次</td></tr>
+            <tr><td>30 歲以上女性</td><td>抹片，每年補助 1 次，建議至少每 3 年做 1 次</td></tr>
+            <tr><td>35、45、65 歲女性</td><td>HPV 檢測，當年齡 1 次</td></tr>
+            <tr><td>乳癌</td><td>40–74 歲女性</td><td>乳房 X 光攝影，每 2 年 1 次</td></tr>
+            <tr><td rowspan="2">大腸癌</td><td>45–74 歲</td><td rowspan="2">糞便潛血檢查，每 2 年 1 次</td></tr>
+            <tr><td>40–44 歲，且父母、子女或兄弟姊妹曾患大腸癌</td></tr>
+            <tr><td>胃癌</td><td>45–74 歲</td><td><a href={to('幽門桿菌篩檢補助與胃癌風險')}>幽門桿菌糞便抗原檢測</a>，終身 1 次</td></tr>
+            <tr><td rowspan="2">肺癌</td><td>45–74 歲男性、40–74 歲女性，且父母、子女或兄弟姊妹曾患肺癌</td><td rowspan="2">低劑量電腦斷層，每 2 年 1 次</td></tr>
+            <tr><td>50–74 歲，吸菸史 20 包-年以上，且願意戒菸或戒菸 15 年內</td></tr>
+            <tr><td rowspan="2">口腔癌</td><td>30 歲以上，嚼檳榔（含已戒）或吸菸</td><td rowspan="2">口腔黏膜檢查，每 2 年 1 次</td></tr>
+            <tr><td>18 歲以上原住民，嚼檳榔（含已戒）</td></tr>
+          </tbody>
+        </table></div>
+        <p>篩檢是給沒有症狀的人做的。已經有血便、乳房硬塊、不正常出血等症狀，請直接就醫，不要等篩檢。</p>
+
+        <p>參考資料：</p>
+        <ul>
+          <li>American Diabetes Association Professional Practice Committee. 2. Diagnosis and Classification of Diabetes: Standards of Care in Diabetes—2026. <em>Diabetes Care</em>，49（Suppl 1）：S27–S49。<a href="https://doi.org/10.2337/dc26-S002" rel="noopener" target="_blank">https://doi.org/10.2337/dc26-S002</a></li>
+          <li>衛生福利部中央健康保險署。藥品給付規定第 2 節 2.6.1 降血脂藥物給付規定表，{RULE_VERSION}更新版。</li>
+          <li>Kwo PY, Cohen SM, Lim JK. ACG Clinical Guideline: Evaluation of Abnormal Liver Chemistries. <em>American Journal of Gastroenterology</em>，2017年。<a href="https://doi.org/10.1038/ajg.2016.517" rel="noopener" target="_blank">https://doi.org/10.1038/ajg.2016.517</a></li>
+          <li>KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease. <em>Kidney International</em>，2024年；105（4S）：S117–S314。<a href="https://doi.org/10.1016/j.kint.2023.10.018" rel="noopener" target="_blank">https://doi.org/10.1016/j.kint.2023.10.018</a></li>
+          <li>FitzGerald JD, et al. 2020 American College of Rheumatology Guideline for the Management of Gout. <em>Arthritis Care &amp; Research</em>，2020年。<a href="https://doi.org/10.1002/acr.24180" rel="noopener" target="_blank">https://doi.org/10.1002/acr.24180</a></li>
+          <li>衛生福利部。肥胖是慢性疾病！調整飲食及運動生活是最佳處方（BMI 與腰圍標準）。<a href="https://www.mohw.gov.tw/fp-16-42429-1.html" rel="noopener" target="_blank">https://www.mohw.gov.tw/fp-16-42429-1.html</a></li>
+          <li>衛生福利部國民健康署。成人預防保健。<a href="https://www.hpa.gov.tw/Pages/List.aspx?nodeid=189" rel="noopener" target="_blank">https://www.hpa.gov.tw/Pages/List.aspx?nodeid=189</a></li>
+          <li>衛生福利部國民健康署。癌症篩檢介紹（乳癌、子宮頸癌、大腸癌、口腔癌、肺癌）。<a href="https://www.hpa.gov.tw/Pages/List.aspx?nodeid=211" rel="noopener" target="_blank">https://www.hpa.gov.tw/Pages/List.aspx?nodeid=211</a></li>
+          <li>衛生福利部國民健康署。胃癌防治。<a href="https://www.hpa.gov.tw/Pages/List.aspx?nodeid=5006" rel="noopener" target="_blank">https://www.hpa.gov.tw/Pages/List.aspx?nodeid=5006</a></li>
+          <li>衛生福利部國民健康署。114年起擴大癌症篩檢（HPV 檢測對象），2024年12月24日。<a href="https://mohw.gov.tw/cp-16-80948-1.html" rel="noopener" target="_blank">https://mohw.gov.tw/cp-16-80948-1.html</a></li>
+        </ul>
+      </div>
+      <DoctorSignature doctor="余貴華" />
+    </article>
+  </div>
+</Base>

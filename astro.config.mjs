@@ -90,7 +90,7 @@ function buildLastmodMap() {
 // -------------------------------------------------------------
 function checkInternalLinks() {
   const slugs = new Set(readPosts().map((p) => p.slug));
-  const fixed = /^(about|media|archive|pillar|images)(\/|$)/;
+  const fixed = /^(about|media|archive|pillar|images|健檢紅字|膽固醇標準試算)(\/|$)/;
   const bad = [];
   for (const file of readdirSync(POSTS_DIR).filter((f) => f.endsWith('.md') && !f.startsWith('_'))) {
     const raw = readFileSync(join(POSTS_DIR, file), 'utf8');

@@ -3,15 +3,16 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Sidebar from '../components/Sidebar.astro';
+import CheckupCards from '../components/CheckupCards.astro';
 import PostCard from '../components/PostCard.astro';
 import { SITE } from '../consts';
 
 const posts = (await getCollection('posts', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
-// 首頁只列最新 20 篇，其餘走 /archive/。
+// 首頁只列最新 5 篇，其餘走 /archive/。
 // 不做分頁子頁：那會把舊文推到第二層，也會產生一批薄內容頁面。
-const LATEST = 20;
+const LATEST = 5;
 const latest = posts.slice(0, LATEST);
 const hasMore = posts.length > LATEST;
 
@@ -46,4 +47,5 @@ const itemList = {
     </div>
     <Sidebar counts={counts} />
   </div>
+  <CheckupCards />
 </Base>
