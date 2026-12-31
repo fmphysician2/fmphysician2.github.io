@@ -1,6 +1,6 @@
 ---
 // 血脂標準試算。判斷規則在 src/lib/lipid.ts。只在讀者的瀏覽器計算，不儲存、不上傳。
-const groups = [
+const groups: { t: string; note?: string; items: string[][] }[] = [
   { t: '心臟與血管疾病', items: [
     ['mi1y', '一年內發生過心肌梗塞'],
     ['mi2', '心肌梗塞兩次以上'],
@@ -22,7 +22,7 @@ const groups = [
     ['smoke', '抽菸'],
     ['family', '早發性冠心病家族史（男性親屬 55 歲以下、女性親屬 65 歲以下發病）'],
   ] },
-  { t: '代謝症候群項目', items: [
+  { t: '代謝症候群項目（五項符合三項以上）', note: 'HDL-C 偏低（男性低於 40、女性低於 50）和 TG 150 以上這兩項，會依上面填的數值自動計入，不用勾選。', items: [
     ['waist', '腰圍：男性 90 公分以上、女性 80 公分以上'],
     ['bp', '血壓 130/85 mmHg 以上，或正在服用高血壓藥'],
     ['glucose', '空腹血糖 100 mg/dL 以上，或正在服用糖尿病藥'],
@@ -45,6 +45,7 @@ const groups = [
   <p class="calc-title">2. 有的請打勾，沒有就留白</p>
   {groups.map((g) => (
     <fieldset class="calc-checks"><legend>{g.t}</legend>
+      {g.note && <p class="calc-hint" style="margin:2px 0 4px">{g.note}</p>}
       {g.items.map(([n, t]) => <label><input type="checkbox" name={n} /> <span>{t}</span></label>)}
     </fieldset>
   ))}
