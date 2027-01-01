@@ -135,17 +135,26 @@ const graph = { '@context': 'https://schema.org', '@graph': [...baseSchema, ...s
 <slot name="hero" />
 <main id="main"><slot /></main>
 <footer>
-  <div class="wrap">
-    <div>© {new Date().getFullYear()} {SITE.name}．{SITE.byline}</div>
-    <div style="display:flex;gap:14px;flex-wrap:wrap">
+  <div class="wrap foot">
+    <nav class="foot-nav" aria-label="頁尾選單">
       <a href="/archive/">全部文章</a>
-      <a href="/about/">關於我們</a>
+      <a href="/健檢紅字/">健檢紅字</a>
+      <a href="/健康試算/">健康試算</a>
       <a href="/media/">媒體報導</a>
+      <a href="/about/">關於我們</a>
+      <a href={LINKS.linkgoods} rel="noopener" target="_blank">聯絡合作</a>
+    </nav>
+    <nav class="foot-nav" aria-label="社群">
       <a href={LINKS.facebook} rel="me noopener" target="_blank">Facebook</a>
       <a href={LINKS.instagram} rel="me noopener" target="_blank">Instagram</a>
       <a href={LINKS.threads} rel="me noopener" target="_blank">Threads</a>
-      <a href={LINKS.linkgoods} rel="noopener" target="_blank">linkgoods</a>
-    </div>
+    </nav>
+    <dl class="foot-notes">
+      <div><dt>醫療聲明</dt><dd>本站內容為衛教分享，不能取代醫師診斷與治療。</dd></div>
+      <div><dt>引用與轉載</dt><dd>歡迎引用，請註明醫師姓名並附上原文連結。全文轉載請先與我們聯絡。</dd></div>
+      <div><dt>隱私說明</dt><dd>本站不使用追蹤程式，也不蒐集個人資料。試算工具的數字只在你的瀏覽器計算，不會上傳。</dd></div>
+    </dl>
+    <p class="foot-copy">© {new Date().getFullYear()} {SITE.name}．{SITE.byline}</p>
   </div>
 </footer>
 </body>

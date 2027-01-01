@@ -130,8 +130,14 @@ a{color:inherit;text-decoration:none}
 .page-head h1{margin:0 0 6px;font-size:1.5rem;color:var(--deep)}
 .page-head p{margin:0;color:var(--ink-2);font-size:.94rem}
 .empty{padding:40px;text-align:center;color:var(--ink-3);background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
-footer{border-top:1px solid var(--line);background:var(--card);padding:28px 0;font-size:.85rem;color:var(--ink-3)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+footer{border-top:1px solid var(--line);background:var(--card);padding:36px 0 28px;font-size:.85rem;color:var(--ink-3)}
+.foot{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+.foot-nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+.foot-nav:first-child{font-size:.92rem;font-weight:600}
+.foot-notes{width:100%;margin:12px 0 4px;padding:22px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px;line-height:1.75}
+.foot-notes dt{font-weight:700;color:var(--ink-2)}
+.foot-notes dd{margin:2px 0 0}
+.foot-copy{width:100%;margin:8px 0 0}
 footer a{color:var(--ink-2)}
 footer a:hover{color:var(--accent-dark)}
 
@@ -158,6 +164,7 @@ footer a:hover{color:var(--accent-dark)}
 @media (max-width:860px){
   .layout{grid-template-columns:1fr;gap:20px;padding:18px 16px 40px}
   .side{order:-1}
+  .foot-notes{grid-template-columns:1fr;gap:12px}
   /* 首頁先看到文章，搜尋與分類排在後面；其他頁面維持側欄在上方，方便搜尋 */
   .layout-home .side{order:0}
   .article{padding:24px 20px 32px;border-radius:0;border-left:0;border-right:0}

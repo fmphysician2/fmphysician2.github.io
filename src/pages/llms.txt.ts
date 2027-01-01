@@ -32,6 +32,9 @@ export const GET: APIRoute = async () => {
   }
 
   lines.push('## 其他', '');
+  lines.push(`- [健檢報告紅字怎麼辦：血糖、膽固醇、肝腎指數、代謝症候群的判讀](${SITE.url}/健檢紅字/)`);
+  lines.push(`- [健康試算：BMI、腰高比、代謝症候群](${SITE.url}/健康試算/)`);
+  lines.push(`- [膽固醇標準試算](${SITE.url}/膽固醇標準試算/)`);
   lines.push(`- [關於我們與兩位醫師的完整介紹](${SITE.url}/about/)`);
   lines.push(`- [媒體報導：兩位醫師衛教內容獲媒體引用的清單](${SITE.url}/media/)`);
   lines.push(`- [全文索引 llms-full.txt](${SITE.url}/llms-full.txt)`);
