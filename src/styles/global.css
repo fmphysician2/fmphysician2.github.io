@@ -27,7 +27,16 @@ a{color:inherit;text-decoration:none}
 .hero-text{padding-bottom:4px;min-width:0}
 .hero-text h1{margin:0 0 4px;font-size:1.65rem;font-weight:800;line-height:1.3;letter-spacing:.02em;color:var(--deep)}
 .hero-sub{margin:0;color:var(--ink-2);font-size:.95rem}
-.hero-links{max-width:var(--maxw);margin:0 auto;padding:0 16px 18px;display:flex;flex-wrap:wrap;gap:8px}
+.hero-links{max-width:var(--maxw);margin:0 auto;padding:0 16px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+/* 兩位醫師的手寫字「追蹤我們」 */
+.hero-links img{width:auto;height:42px;margin-right:12px;transform:rotate(-4deg)}
+/* 各平台用相近的色系，只用文字不用商標圖示；彩度壓低一點，才不會搶走封面 */
+.hero-links .chip{border:0;color:#fff;font-weight:600}
+.hero-links .chip:hover{color:#fff;filter:brightness(.88)}
+.hero-links .s-fb{background:#3b6ea5}
+.hero-links .s-ig{background:#b8486a}
+.hero-links .s-th{background:#2b2f33}
+.hero-links .s-lg{background:#4f7563}
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;padding:7px 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2);background:var(--card);transition:.15s}
 .chip:hover{border-color:var(--accent);color:var(--accent-dark)}
 .chip-solid{background:var(--deep);border-color:var(--deep);color:#fff}
@@ -201,6 +210,10 @@ footer a:hover{color:var(--accent-dark)}
   /* 依螢幕寬度縮放，讓名稱與副標各自維持一行，不會把最後一個字擠到下一行 */
   .hero-text h1{font-size:min(1.35rem,4.6vw)}
   .hero-sub{font-size:min(.95rem,4.2vw)}
+  /* 手機：「追蹤我們」自己一行，四顆排成一列 */
+  .hero-links{gap:7px 5px}
+  .hero-links img{height:36px;margin:0 calc(100% - 138px) 2px 0}
+  .hero-links .chip{flex:1 1 auto;justify-content:center;padding:8px 3px;font-size:min(.82rem,3.35vw)}
   .sec-title{font-size:1.28rem}
   .card{flex-direction:row;gap:12px;padding:14px}
   .card h3{font-size:1rem}
