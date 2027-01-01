@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { GUIDES } from '../data/guides';
-import { SITE, DOCTORS, PILLARS, PILLAR_MAP } from '../consts';
+import { SITE, DOCTORS, PILLARS, PILLAR_MAP, FEATURES } from '../consts';
 
 // llms.txt：給大型語言模型看的網站索引。
 export const GET: APIRoute = async () => {
@@ -11,6 +11,9 @@ export const GET: APIRoute = async () => {
   const lines: string[] = [];
   lines.push(`# ${SITE.name}｜${SITE.tagline}`, '');
   lines.push(`> ${SITE.description}`, '');
+  lines.push('## 網站有什麼', '');
+  for (const f of FEATURES) lines.push(`- [${f.name}](${SITE.url}${f.path})：${f.text}`);
+  lines.push('');
   lines.push('## 作者', '');
   for (const d of Object.values(DOCTORS)) {
     lines.push(`- **${d.entityLine}**（${d.jobTitle}）專長：${d.expertise.join('、')}`);
@@ -37,10 +40,6 @@ export const GET: APIRoute = async () => {
   lines.push('');
 
   lines.push('## 其他', '');
-  lines.push(`- [健檢報告紅字怎麼辦：血糖、膽固醇、肝腎指數、代謝症候群的判讀](${SITE.url}/健檢紅字/)`);
-  lines.push(`- [公費健檢與癌症篩檢查詢：依出生年與性別列出補助項目](${SITE.url}/公費健檢查詢/)`);
-  lines.push(`- [健康試算：BMI 計算、腰高比、代謝症候群](${SITE.url}/健康試算/)`);
-  lines.push(`- [低密度膽固醇（LDL-C）標準試算](${SITE.url}/膽固醇標準試算/)`);
   lines.push(`- [關於我們與兩位醫師的完整介紹](${SITE.url}/about/)`);
   lines.push(`- [媒體報導：兩位醫師衛教內容獲媒體引用的清單](${SITE.url}/media/)`);
   lines.push(`- [全文索引 llms-full.txt](${SITE.url}/llms-full.txt)`);

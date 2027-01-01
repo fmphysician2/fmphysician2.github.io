@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { SITE, DOCTORS, PILLAR_MAP, DISCLAIMER } from '../consts';
+import { SITE, DOCTORS, PILLAR_MAP, DISCLAIMER, FEATURES } from '../consts';
 
 // llms-full.txt：全站內容的單檔純文字版，讓模型一次取得完整脈絡。
 export const GET: APIRoute = async () => {
@@ -10,6 +10,7 @@ export const GET: APIRoute = async () => {
   const out: string[] = [];
   out.push(`# ${SITE.name}｜${SITE.tagline}`, '', `> ${SITE.description}`, '');
   out.push(`作者：${Object.values(DOCTORS).map((d) => `${d.entityLine}（${d.jobTitle}，專長：${d.expertise.join('、')}）`).join('；')}`, '');
+  out.push('網站內容：', ...FEATURES.map((f) => `- ${f.name}（${SITE.url}${f.path}）：${f.text}`), '');
   out.push('---', '');
 
   for (const p of posts) {

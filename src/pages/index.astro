@@ -9,7 +9,7 @@ import ToolCards from '../components/ToolCards.astro';
 import GuideCards from '../components/GuideCards.astro';
 import WhoWeAre from '../components/WhoWeAre.astro';
 import Press from '../components/Press.astro';
-import { SITE } from '../consts';
+import { SITE, FEATURES } from '../consts';
 
 const posts = (await getCollection('posts', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
@@ -23,6 +23,14 @@ const hasMore = posts.length > LATEST;
 const counts: Record<string, number> = {};
 for (const p of posts) counts[p.data.pillar] = (counts[p.data.pillar] ?? 0) + 1;
 
+// 告訴搜尋引擎與 AI：這個網站除了文章，還有判讀與查詢工具
+const features = {
+  '@type': 'ItemList',
+  '@id': `${SITE.url}/#features`,
+  name: '網站主要內容',
+  itemListElement: FEATURES.map((f, i) => ({ '@type': 'ListItem', position: i + 1, url: encodeURI(`${SITE.url}${f.path}`), name: f.name, description: f.text })),
+};
+
 const itemList = {
   '@type': 'ItemList',
   '@id': `${SITE.url}/#articles`,
@@ -34,7 +42,7 @@ const itemList = {
   })),
 };
 ---
-<Base title={SITE.name} description={SITE.description} schema={[itemList]}>
+<Base title={SITE.name} description={SITE.description} schema={[features, itemList]}>
   <Hero slot="hero" />
   <CheckupCards />
   <section class="calc-sec" aria-labelledby="calc-title">
