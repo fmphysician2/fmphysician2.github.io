@@ -5,6 +5,7 @@ import Hero from '../components/Hero.astro';
 import Sidebar from '../components/Sidebar.astro';
 import CheckupCards from '../components/CheckupCards.astro';
 import PostCard from '../components/PostCard.astro';
+import GuideCards from '../components/GuideCards.astro';
 import WhoWeAre from '../components/WhoWeAre.astro';
 import { SITE } from '../consts';
 
@@ -47,6 +48,8 @@ const itemList = {
                 <a class="chip" href="/archive/">查看全部文章（{posts.length} 篇）</a>
               </div>
             )}
+            <div class="sec-head" style="margin-top:52px"><h2 class="sec-title"><span class="hl">從主題開始看</span></h2></div>
+            <GuideCards />
           </>}
     </div>
     <Sidebar counts={counts} />

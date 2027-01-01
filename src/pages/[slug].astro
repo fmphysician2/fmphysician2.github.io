@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import DoctorSignature from '../components/DoctorSignature.astro';
 import { SITE, DOCTORS, PILLAR_MAP, DISCLAIMER, TOPICS, otherDoctor } from '../consts';
+import { GUIDES } from '../data/guides';
 import { extractFaqs, questionFaqs } from '../lib/faq';
 
 export async function getStaticPaths() {
@@ -25,6 +26,8 @@ const url = `${SITE.url}/${d.slug ?? post.id}/`;
 // 文章下方的延伸閱讀：屬於某個主題清單（consts.ts 的 TOPICS）就照清單順序列出同組文章；
 // 不屬於任何主題的文章，退回原本的「同分類最新 3 篇」。
 const slugOf = (p: any) => p.data.slug ?? p.id;
+// 文章所屬的主題指南，延伸閱讀下方連過去
+const guides = GUIDES.filter((g) => g.slugs.includes(slugOf(post)));
 const topic = TOPICS.find((t) => t.slugs.includes(slugOf(post)));
 const topicPosts = topic
   ? topic.slugs
@@ -135,6 +138,10 @@ if (faqs.length > 0) {
             <li><a href={`/${r.data.slug ?? r.id}/`}>{r.data.title}</a></li>
           ))}</ul>
         </section>
+      )}
+
+      {guides.length > 0 && (
+        <p class="to-guide">{guides.map((g) => <a class="chip" href={`/主題/${g.name}/`}>看「{g.name}」完整主題 →</a>)}</p>
       )}
     </article>
   </div>

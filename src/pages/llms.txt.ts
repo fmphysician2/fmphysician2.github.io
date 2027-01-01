@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import { GUIDES } from '../data/guides';
 import { SITE, DOCTORS, PILLARS, PILLAR_MAP } from '../consts';
 
 // llms.txt：給大型語言模型看的網站索引。
@@ -30,6 +31,10 @@ export const GET: APIRoute = async () => {
     }
     lines.push('');
   }
+
+  lines.push('## 主題指南', '');
+  for (const g of GUIDES) lines.push(`- [${g.title}](${SITE.url}/主題/${g.name}/)：${g.intro}`);
+  lines.push('');
 
   lines.push('## 其他', '');
   lines.push(`- [健檢報告紅字怎麼辦：血糖、膽固醇、肝腎指數、代謝症候群的判讀](${SITE.url}/健檢紅字/)`);

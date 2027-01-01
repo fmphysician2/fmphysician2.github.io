@@ -1,0 +1,98 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import GuideCards from '../../components/GuideCards.astro';
+import { SITE, DOCTORS } from '../../consts';
+import { GUIDES } from '../../data/guides';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  return GUIDES.map((g) => ({
+    params: { name: g.name },
+    props: { g, list: [...new Set(g.slugs)].map((s) => {
+      const p = posts.find((x) => (x.data.slug ?? x.id) === s);
+      if (!p) throw new Error(`主題指南「${g.name}」：找不到文章「${s}」`);
+      return { slug: s, ...p.data };
+    }) },
+  }));
+}
+const { g, list } = Astro.props;
+const first = g.start.map((s: string) => list.find((p: any) => p.slug === s)!);
+const rest = list.filter((p: any) => !g.start.includes(p.slug));
+const url = `${SITE.url}/主題/${g.name}/`;
+const schema = [
+  {
+    '@type': 'CollectionPage', '@id': `${url}#page`, name: g.title, description: g.intro, url, inLanguage: SITE.lang,
+    isPartOf: { '@id': `${SITE.url}/#website` },
+    mainEntity: {
+      '@type': 'ItemList', numberOfItems: list.length,
+      itemListElement: [...first, ...rest].map((p: any, i: number) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}/${p.slug}/`, name: p.title })),
+    },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首頁', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: g.name, item: url },
+    ],
+  },
+];
+---
+<Base title={g.title} description={g.intro} schema={schema}>
+  <Hero slot="hero" compact={true} />
+  <div class="wrap guide">
+    <nav aria-label="麵包屑" class="g-crumb"><a href="/">首頁</a> ／ 主題 ／ {g.name}</nav>
+    <h1>{g.title}</h1>
+    <p class="g-intro">{g.intro}</p>
+    {g.tool && <a class="chip chip-solid" href={g.tool.href}>{g.tool.text} →</a>}
+
+    <h2 class="sec-title"><span class="hl">先讀這 3 篇</span></h2>
+    <ol class="g-first">
+      {first.map((p: any, i: number) => (
+        <li><span class="g-no" aria-hidden="true">{i + 1}</span><h3><a href={`/${p.slug}/`}>{p.title}</a></h3><p>{p.answer}</p><small>{DOCTORS[p.doctor as keyof typeof DOCTORS].name}醫師</small></li>
+      ))}
+    </ol>
+
+    <h2 class="sec-title"><span class="hl">接著看</span></h2>
+    <ul class="g-rest">
+      {rest.map((p: any) => (
+        <li><h3><a href={`/${p.slug}/`}>{p.title}</a></h3><p>{p.answer}</p></li>
+      ))}
+    </ul>
+
+    <h2 class="sec-title"><span class="hl">其他主題</span></h2>
+    <GuideCards current={g.name} />
+  </div>
+</Base>
+
+<style>
+  .guide{padding:24px 16px 72px}
+  .g-crumb{font-size:.82rem;color:var(--ink-3);margin-bottom:18px}
+  .guide h1{margin:0 0 10px;font-size:2rem;font-weight:800;line-height:1.4;color:var(--deep)}
+  .g-intro{max-width:44em;margin:0 0 18px;font-size:1.05rem;color:var(--ink-2)}
+  .guide h2{margin:48px 0 18px}
+  .g-first,.g-rest{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+  .g-first{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g-first li,.g-rest li{position:relative;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);transition:.2s}
+  .g-first li:hover,.g-rest li:hover{box-shadow:var(--shadow-up);transform:translateY(-2px)}
+  .g-first li{display:flex;flex-direction:column;padding:24px}
+  .g-no{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--warm-bg);color:var(--warm-ink);font-weight:800}
+  .guide h3{margin:0;line-height:1.5;font-weight:700;color:var(--deep)}
+  .guide h3 a::after{content:"";position:absolute;inset:0;border-radius:var(--radius)}
+  .guide h3 a:focus-visible{outline:none}
+  .guide h3 a:focus-visible::after{outline:2px solid var(--accent)}
+  .g-first h3{margin:14px 0 8px;font-size:1.12rem}
+  .g-first p,.g-rest p{margin:0;font-size:.92rem;line-height:1.75;color:var(--ink-2)}
+  .g-first small{margin-top:auto;padding-top:12px;color:var(--ink-3)}
+  .g-rest{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .g-rest li{padding:18px 20px}
+  .g-rest h3{margin-bottom:4px;font-size:1.02rem}
+  @media (max-width:860px){
+    .guide{padding-bottom:48px}
+    .guide h1{font-size:1.45rem}
+    .guide h2{margin:34px 0 14px}
+    .g-first,.g-rest{grid-template-columns:1fr;gap:10px}
+    .g-first li{padding:18px}
+  }
+</style>

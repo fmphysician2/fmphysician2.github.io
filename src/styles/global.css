@@ -108,6 +108,7 @@ a{color:inherit;text-decoration:none}
 .related h2{font-size:1rem;margin:0 0 12px;color:var(--ink-2)}
 .related ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
 .related a{color:var(--accent-dark);font-size:.94rem;line-height:1.6}
+.to-guide{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
 .related a:hover{text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- 全部文章列表（/archive/）----------
