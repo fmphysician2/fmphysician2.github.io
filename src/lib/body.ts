@@ -7,8 +7,23 @@ export const maxWeight = (h: number) => Math.ceil(24 * (h / 100) ** 2 - EPS) - 1
 /** BMI 達 18.5 的最小整數公斤 */
 export const minWeight = (h: number) => Math.ceil(18.5 * (h / 100) ** 2 - EPS);
 
+/** 四捨五入到 d 位；進位後若會跨過標準線就改成捨去，數字才不會和判定矛盾（0.497 顯示 0.49，不顯示 0.50） */
+export function showNum(v: number, d: number, lines: number[]) {
+  const k = 10 ** d, r = Math.round(v * k + EPS) / k;
+  return (lines.some((x) => v < x - EPS && r >= x - EPS) ? Math.floor(v * k + EPS) / k : r).toFixed(d);
+}
+export const waistLimit = (sex?: 'm' | 'f') => (sex ? (sex === 'm' ? 90 : 80) : undefined);
+
+/** 肥胖或腰圍超標時，接到代謝症候群計算（兩個使用這個工具的頁面都有 #代謝症候群） */
+export function metabolicHint({ h, w, c, sex }: BodyInput): string {
+  const link = '手邊有健檢報告，可以接著算<a href="#代謝症候群">有沒有代謝症候群 →</a>';
+  if (h && w && w / (h / 100) ** 2 >= 27) return `BMI 已達肥胖標準，也要留意血壓、血糖和血脂。${link}`;
+  const limit = waistLimit(sex);
+  return limit && c && c >= limit ? `腰圍超標是代謝症候群的其中一項。${link}` : '';
+}
+
 export function bodyGoal({ h, w, c, sex }: BodyInput): string {
-  const sexLimit = sex ? (sex === 'm' ? 90 : 80) : undefined;
+  const sexLimit = waistLimit(sex);
   // 腰圍同時要符合腰高比小於 0.5，以及男性小於 90、女性小於 80，取較嚴格的
   const limit = Math.min(h ? h / 2 : Infinity, sexLimit ?? Infinity);
   const waistHigh = c === undefined || limit === Infinity ? undefined
@@ -18,7 +33,9 @@ export function bodyGoal({ h, w, c, sex }: BodyInput): string {
   const bmi = h && w ? w / (h / 100) ** 2 : undefined;
   if (bmi === undefined && waistHigh === undefined) return '';
 
-  const waistTo = `小於 ${Math.floor(limit + EPS)} 公分`;
+  const why = h && h / 2 <= (sexLimit ?? Infinity) ? '身高的一半' : sex === 'm' ? '男性標準' : '女性標準';
+  const waistTo = `小於 ${Math.floor(limit * 10 + EPS) / 10} 公分（${why}）`;
+  const waistCut = () => `腰圍還要減約 ${Math.max(1, Math.ceil(c! - limit - EPS))} 公分，目標${waistTo}。`;
   const elder = '65 歲以上請先和醫師討論。';
 
   if (bmi !== undefined && bmi < 18.5) {
@@ -33,10 +50,10 @@ export function bodyGoal({ h, w, c, sex }: BodyInput): string {
     if ((w! - to) / w! > 0.1) {
       return `先減 5%，約 ${Math.round(w! * 0.05)} 公斤，一階段一階段來，再往 ${to} 公斤以下努力。${waistHigh ? `腰圍的目標是${waistTo}。` : ''}${muscle}${elder}`;
     }
-    if (waistHigh) return `體重降到 ${to} 公斤以下、腰圍${waistTo}，就回到標準範圍。${elder}`;
-    return `${waistHigh === false ? '腰圍在標準內。' : ''}體重降到 ${to} 公斤以下，BMI 就回到標準範圍。${muscle}${elder}`;
+    const weightCut = `體重還要減約 ${Math.max(1, Math.ceil(w! - to - EPS))} 公斤，目標 ${to} 公斤以下。`;
+    return `${waistHigh === false ? '腰圍在標準內。' : ''}${weightCut}${waistHigh ? waistCut() : muscle}${elder}`;
   }
-  if (waistHigh) return `${bmi !== undefined ? '體重在標準內，但腰圍偏高。' : ''}先把腰圍減到${waistTo}。${elder}`;
+  if (waistHigh) return `${bmi !== undefined ? '體重在標準內。' : ''}${waistCut()}${elder}`;
   if (bmi !== undefined && waistHigh === false) return '體重和腰圍都在標準範圍，繼續維持。';
   return bmi !== undefined ? '體重在標準範圍，繼續維持。' : '腰圍在標準範圍，繼續維持。';
 }

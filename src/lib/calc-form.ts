@@ -11,6 +11,11 @@ export function calcForm(f: HTMLFormElement, rules: Record<string, (v: number) =
     return !(v >= +i.min && v <= +i.max) || (i.name in rules && !rules[i.name](v));
   };
   const num = (n: string) => (el(n).value === '' || bad(el(n)) ? undefined : parseFloat(el(n).value));
+  // data-inch：公分欄位填到 20–49，多半是吋，直接換算給讀者看
+  const tip = (i: HTMLInputElement) => {
+    const v = parseFloat(i.value);
+    return 'inch' in i.dataset && v >= 20 && v < +i.min ? `請輸入公分。如果是 ${v} 吋，約為 ${Math.round(v * 2.54)} 公分。` : i.dataset.tip ?? '請確認這個數字';
+  };
   const mark = (i: HTMLInputElement, on: boolean) => {
     const id = `${f.id}-${i.name}-err`;
     let p = document.getElementById(id);
@@ -18,11 +23,12 @@ export function calcForm(f: HTMLFormElement, rules: Record<string, (v: number) =
       p = document.createElement('span');
       p.id = id;
       p.className = 'calc-err';
-      p.textContent = i.dataset.tip ?? '請確認這個數字';
       i.after(p);
       i.setAttribute('aria-invalid', 'true');
       i.setAttribute('aria-describedby', id);
-    } else if (!on && p) {
+    }
+    if (on && p) p.textContent = tip(i);
+    else if (!on && p) {
       p.remove();
       i.removeAttribute('aria-invalid');
       i.removeAttribute('aria-describedby');
@@ -31,7 +37,7 @@ export function calcForm(f: HTMLFormElement, rules: Record<string, (v: number) =
   fields.forEach((i) => {
     // 離開欄位才提示，打字途中（例如 165 剛打到 1）不打擾；已經提示過的，改對就立刻消失
     i.addEventListener('blur', () => mark(i, bad(i)));
-    i.addEventListener('input', () => { if (!bad(i)) mark(i, false); });
+    i.addEventListener('input', () => { if (!bad(i) || i.hasAttribute('aria-invalid')) mark(i, bad(i)); });
   });
   f.addEventListener('reset', () => fields.forEach((i) => mark(i, false)));
   f.addEventListener('submit', (e) => e.preventDefault());
