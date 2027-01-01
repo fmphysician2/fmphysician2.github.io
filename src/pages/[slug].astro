@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
+import Icon from '../components/Icon.astro';
 import DoctorSignature from '../components/DoctorSignature.astro';
 import { SITE, DOCTORS, PILLAR_MAP, DISCLAIMER, TOPICS, otherDoctor } from '../consts';
 import { GUIDES } from '../data/guides';
@@ -17,7 +18,10 @@ export async function getStaticPaths() {
 
 const { post, all } = Astro.props;
 const d = post.data;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+// 較長的文章才放「這篇會談到」，短文一眼就能看完，放了反而擋路。
+const h2s = headings.filter((h) => h.depth === 2);
+const showToc = h2s.length >= 4 && (post.body ?? '').replace(/\s/g, '').length > 900;
 const doc = DOCTORS[d.doctor];
 const reviewer = otherDoctor(d.doctor);
 const pillar = PILLAR_MAP[d.pillar];
@@ -112,9 +116,16 @@ if (faqs.length > 0) {
       </div>
 
       <div class="answer">
-        <span class="lbl">一句話結論</span>
+        <span class="lbl"><Icon name="bulb" size={20} />一句話結論</span>
         <p>{d.answer}</p>
       </div>
+
+      {showToc && (
+        <nav class="toc" aria-label="這篇會談到">
+          <p>這篇會談到</p>
+          <ol>{h2s.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+        </nav>
+      )}
 
       <div class="prose"><Content /></div>
 

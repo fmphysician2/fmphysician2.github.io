@@ -56,7 +56,7 @@ for (const p of posts) counts[p.data.pillar] = (counts[p.data.pillar] ?? 0) + 1;
           <p>${esc(it.a)}</p>
           ${it.g.length ? `<div class="tags">${it.g.slice(0, 3).map((g) => `<span class="tag">#${esc(g)}</span>`).join('')}</div>` : ''}
         </div>
-        ${it.c ? `<a class="card-thumb" href="${esc(it.u)}" tabindex="-1" aria-hidden="true"><img src="${esc(it.c)}" alt="" loading="lazy"></a>` : ''}
+        ${it.c ? `<a class="card-thumb" href="${esc(it.u)}" tabindex="-1" aria-hidden="true" style="--img:url('${esc(encodeURI(it.c))}')"><img src="${esc(it.c)}" alt="" loading="lazy"></a>` : ''}
       </article>`).join('');
   }
 

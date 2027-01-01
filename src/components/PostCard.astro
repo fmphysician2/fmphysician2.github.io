@@ -22,8 +22,8 @@ const href = `/${d.slug ?? post.id}/`;
     )}
   </div>
   {d.cover && (
-    <a class="card-thumb" href={href} aria-hidden="true" tabindex="-1" style={feature ? `--img:url("${encodeURI(d.cover)}")` : undefined}>
-      <img src={d.cover} alt="" loading={feature ? "eager" : "lazy"} width="264" height="264" />
+    <a class="card-thumb" href={href} aria-hidden="true" tabindex="-1" style={`--img:url("${encodeURI(d.cover)}")`}>
+      <img src={d.cover} alt="" loading={feature ? "eager" : "lazy"} width="240" height="300" />
     </a>
   )}
 </article>

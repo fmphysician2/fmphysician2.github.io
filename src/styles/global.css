@@ -27,7 +27,6 @@ a{color:inherit;text-decoration:none}
 .hero-text{padding-bottom:4px;min-width:0}
 .hero-text h1{margin:0 0 4px;font-size:1.65rem;font-weight:800;line-height:1.3;letter-spacing:.02em;color:var(--deep)}
 .hero-sub{margin:0;color:var(--ink-2);font-size:.95rem}
-.hero-pitch{margin:8px 0 0;color:var(--ink-2);font-size:.9rem;line-height:1.6}
 .hero-links{max-width:var(--maxw);margin:0 auto;padding:0 16px 18px;display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;padding:7px 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2);background:var(--card);transition:.15s}
 .chip:hover{border-color:var(--accent);color:var(--accent-dark)}
@@ -56,8 +55,10 @@ a{color:inherit;text-decoration:none}
 .card-meta{font-size:.78rem;color:var(--ink-3);margin-bottom:6px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .card h3{margin:0 0 8px;font-size:1.16rem;line-height:1.5;font-weight:700;color:var(--deep);transition:color .2s}
 .card p{margin:0;color:var(--ink-2);font-size:.9rem;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card-thumb{width:132px;height:132px;flex:0 0 auto;border-radius:12px;overflow:hidden;background:var(--accent-bg)}
-.card-thumb img{width:100%;height:100%;object-fit:contain}
+/* 圖文多為 4:5 直式，框跟著用 4:5；少數方形圖的空白用同一張圖模糊後墊底，不裁到圖上的字 */
+.card-thumb{position:relative;width:124px;aspect-ratio:4/5;align-self:flex-start;flex:0 0 auto;border-radius:12px;overflow:hidden;background:var(--accent-bg)}
+.card-thumb::before{content:"";position:absolute;inset:-24px;background:var(--img) center/cover;filter:blur(20px) saturate(1.1);opacity:.55}
+.card-thumb img{position:relative;width:100%;height:100%;object-fit:contain}
 .tags{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
 .tag{font-size:.75rem;padding:3px 10px;border-radius:999px;background:var(--accent-bg);color:var(--accent-dark)}
 .tag-o{background:transparent;border:1px solid var(--line);color:var(--ink-3)}
@@ -76,13 +77,20 @@ a{color:inherit;text-decoration:none}
 
 /* ---------- 文章頁 ---------- */
 .article{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:32px 40px 40px}
-.article h1{font-size:1.85rem;line-height:1.45;margin:0 0 12px;letter-spacing:.01em}
+.article h1{font-size:1.9rem;line-height:1.45;margin:0 0 14px;letter-spacing:.01em;font-weight:800;color:var(--deep)}
 .article-meta{color:var(--ink-3);font-size:.85rem;display:flex;gap:10px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--line)}
-.answer{margin:24px 0 8px;padding:18px 22px;background:var(--accent-bg);border-left:4px solid var(--accent);border-radius:0 8px 8px 0}
-.answer .lbl{font-size:.75rem;letter-spacing:.08em;color:var(--accent-dark);font-weight:600;display:block;margin-bottom:6px}
-.answer p{margin:0;font-size:1.02rem;line-height:1.85;color:var(--ink)}
+.answer{margin:26px 0 24px;padding:22px 26px 24px;background:var(--accent-bg);border-radius:var(--radius)}
+.answer .lbl{font-size:.92rem;letter-spacing:.04em;color:var(--accent-dark);font-weight:700;display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.answer p{margin:0;font-size:1.12rem;line-height:1.85;font-weight:500;color:var(--deep)}
+.toc{margin:18px 0 28px;padding:18px 26px;border:1px solid var(--line);border-radius:var(--radius)}
+.toc p{margin:0 0 6px;font-size:.92rem;font-weight:700;color:var(--deep)}
+.toc ol{margin:0;padding-left:1.35em;font-size:.96rem;line-height:1.6}
+.toc li{padding:4px 0}
+.toc li::marker{color:var(--accent);font-weight:700}
+.toc a{color:var(--accent-dark)}
+.toc a:hover{text-decoration:underline;text-underline-offset:3px}
 .prose{font-size:1.02rem;line-height:1.95}
-.prose h2{font-size:1.28rem;line-height:1.55;margin:2.4em 0 .7em;padding-top:.2em;font-weight:600}
+.prose h2{font-size:1.36rem;line-height:1.5;margin:2.3em 0 .7em;padding-top:.2em;font-weight:700;color:var(--deep)}
 .prose h3{font-size:1.08rem;margin:1.8em 0 .5em;font-weight:600}
 .prose p{margin:0 0 1.15em}
 .prose ul,.prose ol{padding-left:1.4em;margin:0 0 1.15em}
@@ -144,10 +152,7 @@ footer a:hover{color:var(--accent-dark)}
 
 /* ---------- 首頁最新一篇：大圖加大標題 ---------- */
 .card-feature{flex-direction:row-reverse;align-items:center;gap:30px;padding:26px}
-.card-feature .card-thumb{position:relative;width:46%;height:auto;aspect-ratio:1}
-/* 封面比例不一，空白處用同一張圖模糊後墊底，不裁到圖上的字 */
-.card-feature .card-thumb::before{content:"";position:absolute;inset:-24px;background:var(--img) center/cover;filter:blur(20px) saturate(1.1);opacity:.55}
-.card-feature .card-thumb img{position:relative}
+.card-feature .card-thumb{width:42%;align-self:center}
 .card-feature h3{font-size:1.6rem;line-height:1.45;font-weight:800;margin:4px 0 12px}
 .card-feature p{font-size:1rem;line-height:1.8;-webkit-line-clamp:4}
 
@@ -169,7 +174,12 @@ footer a:hover{color:var(--accent-dark)}
   /* 首頁先看到文章，搜尋與分類排在後面；其他頁面維持側欄在上方，方便搜尋 */
   .layout-home .side{order:0}
   .article{padding:24px 20px 32px;border-radius:0;border-left:0;border-right:0}
-  .article h1{font-size:1.42rem}
+  .wrap:has(>.article)>nav{padding:0 20px}
+  .article h1{font-size:1.5rem}
+  .answer{padding:18px 18px 20px}
+  .answer p{font-size:1.05rem}
+  .toc{padding:16px 18px}
+  .prose h2{font-size:1.24rem}
   /* 手機用專屬直式封面（cover-mobile.webp，見 Hero.astro 的 <picture>），比例對得上就不用裁切技巧 */
   .hero-cover{aspect-ratio:1080/1004}
   .hero-cover img{object-position:center}
@@ -177,14 +187,14 @@ footer a:hover{color:var(--accent-dark)}
   /* 手機封面已經包含兩位醫師合照與姓名，卡通頭像會重複，直接隱藏 */
   .hero-avatar{display:none}
   /* 依螢幕寬度縮放，讓名稱與副標各自維持一行，不會把最後一個字擠到下一行 */
-  .hero-text h1{font-size:min(1.35rem,4.7vw)}
-  .hero-sub{font-size:min(.95rem,3.6vw)}
+  .hero-text h1{font-size:min(1.35rem,4.6vw)}
+  .hero-sub{font-size:min(.95rem,4.2vw)}
   .sec-title{font-size:1.28rem}
   .card{flex-direction:row;gap:12px;padding:14px}
   .card h3{font-size:1rem}
-  .card-thumb{width:88px;height:88px}
+  .card-thumb{width:84px}
   .card-feature{flex-direction:column-reverse;align-items:stretch;gap:14px;padding:14px 14px 18px}
-  .card-feature .card-thumb{width:100%;aspect-ratio:4/3}
+  .card-feature .card-thumb{width:100%}
   .card-feature h3{font-size:1.28rem}
   .prose{font-size:1rem}
   /* 手機寬度放不下三欄，分類移到標題下方那行 */
@@ -194,7 +204,7 @@ footer a:hover{color:var(--accent-dark)}
 }
 @media (max-width:420px){
   .card p{-webkit-line-clamp:2}
-  .card:not(.card-feature) .card-thumb{width:72px;height:72px}
+  .card:not(.card-feature) .card-thumb{width:76px}
 }
 
 /* 署名連結：平常維持原本顏色，滑過才變色；只有「醫師介紹與媒體報導」平常就是主色 */
