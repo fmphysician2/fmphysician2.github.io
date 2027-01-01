@@ -1,0 +1,110 @@
+---
+// 首頁「媒體報導引用」。篇數、媒體名稱與標題都取自 data/media.ts，新增報導時會自動更新。
+// 標題列會自己緩慢往左捲，滑鼠移上去、手指碰到或鍵盤選到就停，也可以自己左右滑。
+// 沒有 JavaScript 或系統關閉動畫效果時，就是一排可以左右滑的卡片。
+import { MEDIA } from '../data/media';
+const outlets = [...new Set(MEDIA.map((m) => m.outlet))]
+  .map((n) => ({ n, c: MEDIA.filter((m) => m.outlet === n).length })).sort((a, b) => b.c - a.c);
+// 每家媒體取最新 2 篇，再依日期排，才不會整排都是同一家。
+// 同一件事常有兩三家報導，對應同一篇文章的只取一則，避免標題重複。篇數少的媒體先選，才不會被擠掉。
+const seen = new Set<string>();
+const sorted = [...MEDIA].sort((a, b) => b.date.localeCompare(a.date));
+const latest = [...outlets].reverse().flatMap((o) => {
+  const pick = sorted.filter((m) => m.outlet === o.n && (!m.post || !seen.has(m.post))).slice(0, 2);
+  pick.forEach((m) => m.post && seen.add(m.post));
+  return pick;
+}).sort((a, b) => b.date.localeCompare(a.date));
+// 卡片上已經寫了媒體名稱，標題開頭的「健康網》」就不重複
+const short = (t: string) => t.replace(/^健康網》/, '');
+---
+<section class="press" aria-labelledby="press-title">
+  <div class="wrap press-head">
+    <h2 id="press-title"><strong>{MEDIA.length}</strong> 篇媒體報導引用</h2>
+    <a class="sec-more" href="/media/">看全部 →</a>
+    <p>{outlets.map((o) => <span>{o.n}</span>)}</p>
+    <button type="button" class="press-stop" aria-label="暫停捲動" hidden>
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path class="i-stop" d="M3 2h3v10H3zM8 2h3v10H8z"/><path class="i-go" d="M3.500 1.500v11l8.500-5.500z"/></svg>
+    </button>
+  </div>
+  <div class="press-run" tabindex="0" role="region" aria-label="最新報導標題，可左右捲動">
+    <ul>
+      {latest.map((m) => (
+        <li><a href={m.url} rel="noopener" target="_blank"><b>{m.outlet.split(' ')[0]}</b>{short(m.title)}</a></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  const box = document.querySelector<HTMLElement>('.press-run');
+  const btn = document.querySelector<HTMLButtonElement>('.press-stop');
+  if (box && btn && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const list = box.querySelector('ul')!;
+    // 複製一份接在後面，捲到底時接得上；複本不讓螢幕閱讀器和鍵盤讀到
+    const copy = list.cloneNode(true) as HTMLElement;
+    copy.setAttribute('aria-hidden', 'true');
+    copy.querySelectorAll('a').forEach((a) => { a.tabIndex = -1; });
+    box.append(copy);
+    const SPEED = 36; // 每秒像素
+    let stopped = false, hold = false, seen = false, until = 0, pos = 0, last = 0, raf = 0;
+    const tick = (t: number) => {
+      const dt = Math.min(t - last, 100); last = t;
+      const loop = copy.offsetLeft - list.offsetLeft;
+      if (Math.abs(box.scrollLeft - pos) > 2) pos = box.scrollLeft; // 使用者自己滑過
+      if (!stopped && !hold && t > until) {
+        pos += (SPEED * dt) / 1000;
+        if (pos >= loop) pos -= loop;
+        box.scrollLeft = pos;
+      }
+      raf = seen && !stopped ? requestAnimationFrame(tick) : 0;
+    };
+    const go = () => { if (!raf && seen && !stopped) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+    const rest = () => { until = performance.now() + 3000; };
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }).observe(box);
+    box.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hold = true; });
+    box.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hold = false; });
+    box.addEventListener('touchstart', () => { hold = true; }, { passive: true });
+    for (const n of ['touchend', 'touchcancel']) box.addEventListener(n, () => { hold = false; rest(); }, { passive: true });
+    box.addEventListener('wheel', rest, { passive: true });
+    box.addEventListener('focusin', () => { hold = true; });
+    box.addEventListener('focusout', () => { hold = false; });
+    btn.hidden = false;
+    btn.addEventListener('click', () => { stopped = !stopped; btn.classList.toggle('on', stopped); btn.setAttribute('aria-label', stopped ? '繼續捲動' : '暫停捲動'); go(); });
+  }
+</script>
+
+<style>
+  /* 中藍底：上下是白色和淺灰，醫師卡片已用掉淺藍與淺桃 */
+  .press{background:var(--accent-dark);padding:22px 0 20px;overflow:hidden}
+  .press-head{display:flex;align-items:center;gap:4px 20px}
+  .press h2{flex:none;margin:0;font-size:1.08rem;font-weight:700;line-height:1.3;color:#fff}
+  .press h2 strong{margin-right:1px;font-size:1.7rem;font-weight:800;line-height:1;color:var(--warm)}
+  .press-head p{flex:1;order:1;margin:0;font-size:.88rem;color:var(--accent-line)}
+  .press-head p span:not(:last-child)::after{content:"・"}
+  .press-head .press-stop{order:2}
+  .press-head .sec-more{order:3;color:#fff}
+  .press-stop{flex:none;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;cursor:pointer}
+  .press-stop:hover{background:rgba(255,255,255,.28)}
+  .press-stop:focus-visible,.press-head .sec-more:focus-visible{outline:2px solid var(--warm);outline-offset:2px}
+  .press-stop[hidden]{display:none}
+  .press-stop .i-go,.press-stop.on .i-stop{display:none}
+  .press-stop.on .i-go{display:inline}
+  .press-run{display:flex;gap:10px;margin-top:12px;padding:3px max(16px,calc((100% - var(--maxw))/2 + 16px));overflow-x:auto;scrollbar-width:none}
+  .press-run::-webkit-scrollbar{display:none}
+  .press-run:focus-visible{outline:2px solid var(--warm);outline-offset:-2px}
+  .press-run :global(ul){flex:none;display:flex;gap:10px;margin:0;padding:0;list-style:none}
+  .press-run a{display:block;padding:8px 16px;border-radius:999px;background:#fff;color:var(--ink);font-size:.92rem;line-height:1.6;white-space:nowrap;transition:color .15s}
+  .press-run a:hover{color:var(--accent-dark)}
+  .press-run a:focus-visible{outline:2px solid var(--warm)}
+  .press-run b{margin-right:9px;font-weight:700;color:var(--warm-ink)}
+  @media (max-width:860px){
+    .press{padding:18px 0 16px}
+    .press-head{gap:12px}
+    .press h2{flex:1;font-size:1rem;white-space:nowrap}
+    .press h2 strong{font-size:1.55rem}
+    /* 媒體名稱已經寫在每則標題前面 */
+    .press-head p{display:none}
+    .press-run{margin-top:10px}
+    .press-run a{padding:7px 14px;font-size:.88rem}
+  }
+</style>

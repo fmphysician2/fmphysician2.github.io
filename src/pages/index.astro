@@ -8,6 +8,7 @@ import PostCard from '../components/PostCard.astro';
 import ToolCards from '../components/ToolCards.astro';
 import GuideCards from '../components/GuideCards.astro';
 import WhoWeAre from '../components/WhoWeAre.astro';
+import Press from '../components/Press.astro';
 import { SITE } from '../consts';
 
 const posts = (await getCollection('posts', ({ data }) => !data.draft))
@@ -43,6 +44,7 @@ const itemList = {
     </div>
   </section>
   <WhoWeAre />
+  <Press />
   <div class="wrap layout layout-home">
     <div>
       {posts.length === 0

@@ -1,11 +1,6 @@
 ---
-// 首頁「我們是誰」與媒體引用列。醫師資料取自 consts.ts，媒體名稱與篇數取自 data/media.ts，
-// 新增報導時會自動更新。
+// 首頁「我們是誰」。醫師資料取自 consts.ts。媒體引用在 Press.astro。
 import { DOCTORS } from '../consts';
-import { MEDIA } from '../data/media';
-const byOutlet = new Map<string, number>();
-for (const m of MEDIA) byOutlet.set(m.outlet, (byOutlet.get(m.outlet) ?? 0) + 1);
-const outlets = [...byOutlet.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([n]) => n);
 ---
 <section class="who" aria-labelledby="who-title">
   <div class="wrap">
@@ -25,17 +20,12 @@ const outlets = [...byOutlet.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).
         </article>
       ))}
     </div>
-    <div class="press">
-      <p class="press-t">{MEDIA.length} 篇媒體報導引用</p>
-      <ul>{outlets.map((o) => <li>{o}</li>)}</ul>
-      <a class="sec-more" href="/media/">看報導 →</a>
-    </div>
   </div>
 </section>
 
 <style>
   .who{background:var(--card);padding:48px 0 40px}
-  .who-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:22px 0 30px}
+  .who-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:22px 0 0}
   .who-card{position:relative;display:flex;gap:24px;align-items:center;padding:22px 26px;border-radius:22px;background:var(--accent-bg);transition:.2s}
   .who-card:nth-child(2){background:var(--warm-bg)}
   .who-card:hover{box-shadow:var(--shadow-up);transform:translateY(-2px)}
@@ -48,17 +38,13 @@ const outlets = [...byOutlet.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).
   .who-cred{margin:4px 0 0;font-size:.9rem;color:var(--ink-2)}
   .who-card .tag{background:#fff;color:var(--deep)}
   .who-more{display:block;margin-top:14px;font-size:.9rem;font-weight:600;color:var(--deep)}
-  .press{display:flex;align-items:center;gap:26px;padding:22px 0 0;border-top:1px solid var(--line)}
-  .press-t{flex:none;margin:0;font-weight:700;color:var(--deep)}
-  .press ul{flex:1;display:flex;flex-wrap:wrap;gap:6px 22px;margin:0;padding:0;list-style:none;color:var(--ink-2);font-size:.95rem}
   @media (max-width:860px){
     /* 手機版做精簡，避免把最新文章推得太下面 */
     .who{padding:26px 0 24px}
-    .who-grid{grid-template-columns:1fr;gap:10px;margin:14px 0 18px}
+    .who-grid{grid-template-columns:1fr;gap:10px;margin:14px 0 0}
     .who-card{gap:14px;padding:12px 16px}
     .who-card img{width:64px;height:64px;border-width:3px}
     .who-card h3{font-size:1.15rem}
     .who-card .tags,.who-more{display:none}
-    .press{flex-direction:column;align-items:flex-start;gap:6px;padding-top:16px}
-  }
+    }
 </style>
