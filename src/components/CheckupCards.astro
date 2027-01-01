@@ -2,48 +2,55 @@
 // 首頁封面下方、最新文章上方的「健檢報告紅字怎麼辦」區塊。題目與文字來自 src/data/checkup.ts。
 // 手機版只顯示標題（兩欄小格），說明文字用 CSS 隱藏，仍留在 HTML 裡。
 import { CHECKUP } from '../data/checkup';
+import Icon from './Icon.astro';
 const cards = CHECKUP.filter((c) => c.card);
 ---
 <section class="ck" aria-labelledby="ck-title">
   <div class="wrap">
-    <h2 id="ck-title">健檢報告紅字怎麼辦？</h2>
+    <h2 id="ck-title" class="sec-title">健檢報告<span class="hl">紅字怎麼辦？</span></h2>
     <p class="ck-lead">血糖、膽固醇、肝腎指數的判讀與下一步，還有健檢和癌篩的年齡。</p>
     <ul class="ck-grid">
       {cards.map((c) => (
         <li>
-          <h3><a href={`/健檢紅字/#${c.id}`}>{c.card!.title}</a></h3>
-          <p>{c.card!.text}</p>
+          <span class="ck-ico"><Icon name={c.id} /></span>
+          <div>
+            <h3><a href={`/健檢紅字/#${c.id}`}>{c.card!.title}</a></h3>
+            <p>{c.card!.text}</p>
+          </div>
         </li>
       ))}
     </ul>
     <div class="ck-links">
       <a class="chip chip-solid" href="/健檢紅字/">看完整說明</a>
-      <a class="chip ck-extra" href="/膽固醇標準試算/">膽固醇標準試算</a>
-      <a class="chip ck-extra" href="/健檢紅字/#身體質量">BMI 與腰高比計算</a>
-      <a class="chip ck-extra" href="/健檢紅字/#代謝症候群">代謝症候群計算</a>
+      <a class="chip ck-extra" href="/膽固醇標準試算/"><Icon name="calc" size={16} />膽固醇標準試算</a>
+      <a class="chip ck-extra" href="/健檢紅字/#身體質量"><Icon name="ruler" size={16} />BMI 與腰高比計算</a>
+      <a class="chip ck-extra" href="/健檢紅字/#代謝症候群"><Icon name="clipboard" size={16} />代謝症候群計算</a>
     </div>
   </div>
 </section>
 
 <style>
-  .ck{background:var(--accent-bg);border-block:1px solid var(--accent-line);padding:24px 0 26px}
-  .ck h2{margin:0 0 4px;font-size:1.3rem;line-height:1.4}
-  .ck-lead{margin:0 0 14px;font-size:.94rem;color:var(--ink-2)}
-  .ck-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-  .ck-grid li{position:relative;background:var(--card);border:1px solid var(--accent-line);border-radius:var(--radius);padding:13px 16px;transition:border-color .15s}
-  .ck-grid li:hover{border-color:var(--accent)}
-  .ck h3{margin:0 0 2px;font-size:1.02rem;line-height:1.5;color:var(--accent-dark)}
+  .ck{background:linear-gradient(160deg,var(--accent-bg),#f3f6f6 60%,var(--warm-bg));padding:40px 0 42px}
+  .ck h2{margin-bottom:4px}
+  .ck-lead{margin:0 0 20px;font-size:.94rem;color:var(--ink-2)}
+  .ck-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .ck-ico{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--warm-bg);color:var(--warm-ink)}
+  .ck-grid li{position:relative;display:flex;gap:13px;align-items:flex-start;background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);transition:.2s}
+  .ck-grid li:hover{box-shadow:var(--shadow-up);transform:translateY(-2px)}
+  .ck h3{margin:0 0 2px;font-size:1.02rem;line-height:1.5;color:var(--deep)}
   .ck h3 a::after{content:"";position:absolute;inset:0;border-radius:var(--radius)}
   .ck h3 a:focus-visible{outline:none}
   .ck h3 a:focus-visible::after{outline:2px solid var(--accent);outline-offset:2px}
   .ck-grid p{margin:0;font-size:.88rem;line-height:1.65;color:var(--ink-2)}
-  .ck-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .ck-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
   @media (max-width:860px){
-    .ck{padding:18px 0 20px}
-    .ck h2{font-size:1.15rem;margin-bottom:10px}
+    .ck{padding:24px 0 26px}
+    .ck h2{margin-bottom:10px}
+    .ck-ico{width:30px;height:30px;border-radius:9px}
+    .ck-ico :global(svg){width:17px;height:17px}
     .ck-lead,.ck-grid p,.ck-extra{display:none}
     .ck-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-    .ck-grid li{display:flex;align-items:center;min-height:48px;padding:8px 12px}
+    .ck-grid li{align-items:center;gap:8px;min-height:50px;padding:8px 10px}
     .ck h3{margin:0;font-size:.92rem;line-height:1.4}
     .ck-links{margin-top:12px}
   }
