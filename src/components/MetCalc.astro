@@ -1,0 +1,53 @@
+---
+// 代謝症候群計算。只在讀者的瀏覽器計算，不儲存、不上傳。判定邏輯在 src/lib/metabolic.ts。
+---
+<form class="calc" id="met-calc" novalidate>
+  <p class="calc-title">算算看：有沒有代謝症候群</p>
+  <div class="calc-grid">
+    <fieldset><legend>性別</legend>
+      <label><input type="radio" name="m-sex" value="m" /> 男</label>
+      <label><input type="radio" name="m-sex" value="f" /> 女</label>
+    </fieldset>
+    <label>腰圍（公分）<input type="number" inputmode="decimal" name="waist" min="40" max="200" step="0.1" /></label>
+    <label>收縮壓（mmHg）<input type="number" inputmode="numeric" name="sbp" min="60" max="280" /></label>
+    <label>舒張壓（mmHg）<input type="number" inputmode="numeric" name="dbp" min="30" max="180" /></label>
+    <label>空腹血糖（mg/dL）<input type="number" inputmode="numeric" name="glucose" min="30" max="800" /></label>
+    <label>三酸甘油酯（mg/dL）<input type="number" inputmode="numeric" name="tg" min="10" max="10000" /></label>
+    <label>HDL-C（mg/dL）<input type="number" inputmode="numeric" name="hdl" min="5" max="200" /></label>
+  </div>
+  <fieldset class="calc-checks"><legend>正在服用的藥（有吃藥，該項就算符合）</legend>
+    <label><input type="checkbox" name="bpMed" /> 高血壓藥</label>
+    <label><input type="checkbox" name="glucoseMed" /> 糖尿病藥</label>
+    <label><input type="checkbox" name="tgMed" /> 三酸甘油酯的藥</label>
+  </fieldset>
+  <div class="calc-out" aria-live="polite"><p class="calc-hint">選擇性別，再填入健檢報告上的數值，就會顯示結果。</p></div>
+  <p class="calc-note">適用成人，孕婦不適用。抽血數值請用空腹的結果。這是初步估算，不能代替醫師診斷。數字只在你的瀏覽器計算，不儲存、不上傳。</p>
+</form>
+<script>
+  import { metabolic } from '../lib/metabolic';
+  const f = document.getElementById('met-calc') as HTMLFormElement | null;
+  if (f) {
+    const out = f.querySelector('.calc-out')!;
+    const hint = out.innerHTML;
+    const el = (n: string) => f.elements.namedItem(n) as HTMLInputElement;
+    const num = (n: string) => {
+      const v = parseFloat(el(n).value);
+      return v >= +el(n).min && v <= +el(n).max ? v : undefined;
+    };
+    const run = () => {
+      const r = metabolic({
+        sex: ((f.elements.namedItem('m-sex') as RadioNodeList).value || undefined) as 'm' | 'f' | undefined,
+        waist: num('waist'), sbp: num('sbp'), dbp: num('dbp'), glucose: num('glucose'), tg: num('tg'), hdl: num('hdl'),
+        bpMed: el('bpMed').checked, glucoseMed: el('glucoseMed').checked, tgMed: el('tgMed').checked,
+      });
+      if (r.items.every((x) => x.value === '未填')) { out.innerHTML = hint; return; }
+      const head = r.result === 'yes' ? '符合代謝症候群' : r.result === 'no' ? '不符合代謝症候群' : '資料還不夠判斷';
+      const why = r.result === 'yes' ? '建議帶報告和醫師討論。'
+        : r.result === 'no' ? (r.hits ? '但有異常的項目仍要留意。' : '') : '請把沒填的項目補齊。';
+      out.innerHTML = `<p class="calc-level">${head}</p><p class="calc-why">目前符合 ${r.hits} 項，3 項以上就成立。${why}</p>`
+        + r.items.map((x) => `<div class="calc-row"><span>${x.name}</span><strong>${x.value}</strong><em>${x.hit ? '符合' : x.hit === false ? '未達' : '無法判斷'}（標準：${x.limit}）</em></div>`).join('');
+    };
+    f.addEventListener('input', run);
+    f.addEventListener('submit', (e) => e.preventDefault());
+  }
+</script>

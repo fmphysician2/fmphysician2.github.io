@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import BodyCalc from '../components/BodyCalc.astro';
+import MetCalc from '../components/MetCalc.astro';
 import DoctorSignature from '../components/DoctorSignature.astro';
 import { SITE, DOCTORS } from '../consts';
 import { LEVELS, RULE_VERSION } from '../lib/lipid';
@@ -112,6 +113,20 @@ const groups = [{ k: 'red', t: '報告有紅字' }, { k: 'todo', t: '還沒檢�
         <p class="short">{item('身體質量').a}</p>
         <BodyCalc />
         <p>腰圍怎麼量才準，請看<a href={to('腰高比量腰圍肥胖指引')}>在家算腰高比</a>。</p>
+
+        <h2 id="代謝症候群">{item('代謝症候群').q}</h2>
+        <p class="short">{item('代謝症候群').a}</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>項目</th><th>異常標準</th></tr></thead>
+          <tbody>
+            <tr><td>腰圍</td><td>男性 90 公分以上、女性 80 公分以上</td></tr>
+            <tr><td>血壓</td><td>收縮壓 130 mmHg 以上，或舒張壓 85 mmHg 以上</td></tr>
+            <tr><td>空腹血糖</td><td>100 mg/dL 以上</td></tr>
+            <tr><td>空腹三酸甘油酯</td><td>150 mg/dL 以上</td></tr>
+            <tr><td>HDL-C</td><td>男性低於 40 mg/dL、女性低於 50 mg/dL</td></tr>
+          </tbody>
+        </table></div>
+        <MetCalc />
 
         <h2 id="健檢年齡">{item('健檢年齡').q}</h2>
         <p class="short">{item('健檢年齡').a}</p>

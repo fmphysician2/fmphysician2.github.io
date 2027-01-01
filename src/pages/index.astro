@@ -32,7 +32,8 @@ const itemList = {
 ---
 <Base title={SITE.name} description={SITE.description} schema={[itemList]}>
   <Hero slot="hero" />
-  <div class="wrap layout">
+  <CheckupCards />
+  <div class="wrap layout layout-home">
     <div>
       {posts.length === 0
         ? <div class="empty">文章準備中。</div>
@@ -47,5 +48,4 @@ const itemList = {
     </div>
     <Sidebar counts={counts} />
   </div>
-  <CheckupCards />
 </Base>

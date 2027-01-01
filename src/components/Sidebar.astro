@@ -16,6 +16,8 @@ const visiblePillars = PILLARS.filter((p) => (counts[p.id] ?? 0) > 0);
   <div class="panel">
     <h2>內容</h2>
     <nav class="pill-list" aria-label="文章分類">
+      {/* 單一專題頁，不是文章分類，所以不放篇數 */}
+      <a class="pill-feature" href="/健檢紅字/">健檢紅字怎麼辦</a>
       {/* 這裡的數字是全站總篇數，所以連到 /archive/（一頁列完），而不是只有最新 5 篇的首頁 */}
       <a href="/archive/" aria-current={current === 'archive' ? 'page' : undefined}>
         <span>全部文章</span>

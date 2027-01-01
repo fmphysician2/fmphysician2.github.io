@@ -58,6 +58,9 @@ a{color:inherit;text-decoration:none}
 .pill-list a:hover{background:var(--accent-bg);color:var(--accent-dark)}
 .pill-list a[aria-current="page"]{background:var(--accent-bg);color:var(--accent-dark);font-weight:600}
 .pill-list .n{font-size:.75rem;color:var(--ink-3)}
+/* 專題入口：不是文章分類，用底色與間距跟下面的分類區隔 */
+.pill-list .pill-feature{background:var(--accent-bg);color:var(--accent-dark);font-weight:600;margin-bottom:8px}
+.pill-list .pill-feature:hover{text-decoration:underline;text-underline-offset:3px}
 #q{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:.88rem;background:var(--bg)}
 #q:focus{outline:2px solid var(--accent-line);outline-offset:1px;border-color:var(--accent)}
 
@@ -126,6 +129,8 @@ footer a:hover{color:var(--accent-dark)}
 @media (max-width:860px){
   .layout{grid-template-columns:1fr;gap:20px;padding:18px 0 40px}
   .side{order:-1}
+  /* 首頁先看到文章，搜尋與分類排在後面；其他頁面維持側欄在上方，方便搜尋 */
+  .layout-home .side{order:0}
   .article{padding:24px 20px 32px;border-radius:0;border-left:0;border-right:0}
   .article h1{font-size:1.42rem}
   /* 手機用專屬直式封面（cover-mobile.webp，見 Hero.astro 的 <picture>），比例對得上就不用裁切技巧 */
