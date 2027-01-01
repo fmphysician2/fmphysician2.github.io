@@ -95,9 +95,10 @@ const groups: { t: string; note?: string; fold?: boolean; items: string[][] }[] 
       f.querySelectorAll<HTMLInputElement>('input[type=checkbox]').forEach((c) => { input[c.name] = c.checked; });
       const i = input as unknown as LipidInput;
       const r = assess(i);
-      // 只有中風險以下是用風險因子數量判斷，才需要列出因子與提醒未填欄位
+      // 中風險以下用風險因子數量判斷，三項抽血數值都可能改變等級（LDL-C 190 以上直接是高風險）。
+      // 高風險以上由疾病史決定，HDL-C 不影響結果，只提醒 LDL-C、TG，填了才能對照標準。
       const byCount = ['mid', 'low', 'none'].includes(r.level.id);
-      const missing = byCount ? [i.hdl === undefined && 'HDL-C', i.tg === undefined && 'TG'].filter(Boolean) : [];
+      const missing = [i.ldl === undefined && 'LDL-C', byCount && i.hdl === undefined && 'HDL-C', i.tg === undefined && 'TG'].filter(Boolean);
       out.innerHTML =
         `<p class="calc-level">${r.level.name}</p>` +
         (byCount && r.factors.length ? `<p class="calc-why">計入的風險因子：${r.factors.join('、')}</p>` : '') +
@@ -105,7 +106,7 @@ const groups: { t: string; note?: string; fold?: boolean; items: string[][] }[] 
         (r.level.nonHdl ? row('non-HDL-C 標準', `&lt; ${r.level.nonHdl}`, '總膽固醇減去 HDL-C') : '') +
         row('TG 標準', `&lt; ${TG_TARGET}`, cmp(i.tg, TG_TARGET)) +
         (r.tgExtra ? `<p class="calc-why">沒有心血管疾病與糖尿病、TG 達 ${TG_VERY_HIGH} 以上時，規定表另列的標準為 &lt; ${TG_VERY_HIGH}。</p>` : '') +
-        (missing.length ? `<p class="calc-why">還沒填 ${missing.join('、')}，風險因子可能少算。</p>` : '') +
+        (missing.length ? `<p class="calc-need">還沒填：${missing.join('、')}。${byCount ? '風險等級可能低估。' : '不影響風險等級，填了可以對照自己有沒有在標準內。'}</p>` : '') +
         (byCount && r.metItems.length < 3 && !['waist', 'bp', 'glucose', 'tgMed'].some((n) => el(n).checked)
           ? '<p class="calc-why">「代謝症候群項目」還沒勾選，有符合的請展開填寫，風險等級可能更高。</p>' : '');
       bar.querySelector('span')!.innerHTML = `目前：<strong>${r.level.name}</strong>　LDL-C 標準 <strong>&lt; ${r.level.ldl}</strong>`;
