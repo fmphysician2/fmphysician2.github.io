@@ -1,0 +1,62 @@
+---
+// 首頁「我們是誰」與媒體引用列。醫師資料取自 consts.ts，媒體名稱與篇數取自 data/media.ts，
+// 新增報導時會自動更新。
+import { DOCTORS } from '../consts';
+import { MEDIA } from '../data/media';
+const byOutlet = new Map<string, number>();
+for (const m of MEDIA) byOutlet.set(m.outlet, (byOutlet.get(m.outlet) ?? 0) + 1);
+const outlets = [...byOutlet.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([n]) => n);
+---
+<section class="who" aria-labelledby="who-title">
+  <div class="wrap">
+    <div class="who-head">
+      <h2 id="who-title" class="sec-title">兩位家醫科醫師，<span class="hl">也是夫妻</span></h2>
+    </div>
+    <div class="who-grid">
+      {Object.values(DOCTORS).map((d) => (
+        <article class="who-card">
+          <img src={d.avatar} width="512" height="512" alt={`${d.name}醫師`} loading="lazy" />
+          <div>
+            <h3><a href={`/about/#${d.name}`}>{d.name}<small>醫師</small></a></h3>
+            <p class="who-cred">{d.credentials.join('・')}</p>
+            <div class="tags">{d.expertise.map((e) => <span class="tag">{e}</span>)}</div>
+            <span class="who-more" aria-hidden="true">認識{d.name}醫師 →</span>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="press">
+      <p class="press-t">{MEDIA.length} 篇媒體報導引用</p>
+      <ul>{outlets.map((o) => <li>{o}</li>)}</ul>
+      <a class="sec-more" href="/media/">看報導 →</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .who{background:var(--card);padding:64px 0 60px}
+  .who-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:26px 0 40px}
+  .who-card{position:relative;display:flex;gap:24px;align-items:center;padding:28px;border-radius:22px;background:var(--accent-bg);transition:.2s}
+  .who-card:nth-child(2){background:var(--warm-bg)}
+  .who-card:hover{box-shadow:var(--shadow-up);transform:translateY(-2px)}
+  .who-card img{flex:none;width:136px;height:136px;border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:var(--shadow)}
+  .who-card h3{margin:0;font-size:1.5rem;font-weight:800;line-height:1.3;letter-spacing:.06em;color:var(--deep)}
+  .who-card h3 a::after{content:"";position:absolute;inset:0;border-radius:22px}
+  .who-card h3 a:focus-visible{outline:none}
+  .who-card h3 a:focus-visible::after{outline:2px solid var(--accent)}
+  .who-card small{margin-left:6px;font-size:.95rem;font-weight:600;letter-spacing:0}
+  .who-cred{margin:4px 0 0;font-size:.9rem;color:var(--ink-2)}
+  .who-card .tag{background:#fff;color:var(--deep)}
+  .who-more{display:block;margin-top:14px;font-size:.9rem;font-weight:600;color:var(--deep)}
+  .press{display:flex;align-items:center;gap:26px;padding:22px 0 0;border-top:1px solid var(--line)}
+  .press-t{flex:none;margin:0;font-weight:700;color:var(--deep)}
+  .press ul{flex:1;display:flex;flex-wrap:wrap;gap:6px 22px;margin:0;padding:0;list-style:none;color:var(--ink-2);font-size:.95rem}
+  @media (max-width:860px){
+    .who{padding:40px 0 36px}
+    .who-grid{grid-template-columns:1fr;gap:14px;margin:20px 0 28px}
+    .who-card{gap:16px;padding:18px}
+    .who-card img{width:88px;height:88px;border-width:4px}
+    .who-card h3{font-size:1.25rem}
+    .press{flex-direction:column;align-items:flex-start;gap:10px}
+  }
+</style>

@@ -1,12 +1,12 @@
 ---
 import { PILLAR_MAP } from '../consts';
-const { post } = Astro.props;
+const { post, feature = false } = Astro.props; // feature：首頁最新一篇的大版面
 const d = post.data;
 const pillar = PILLAR_MAP[d.pillar];
 const date = d.pubDate.toLocaleDateString('zh-TW', { year: 'numeric', month: '2-digit', day: '2-digit' });
 const href = `/${d.slug ?? post.id}/`;
 ---
-<article class="card">
+<article class:list={["card", { "card-feature": feature }]}>
   <div class="card-main">
     <div class="card-meta">
       <time datetime={d.pubDate.toISOString()}>{date}</time>
@@ -22,8 +22,8 @@ const href = `/${d.slug ?? post.id}/`;
     )}
   </div>
   {d.cover && (
-    <a class="card-thumb" href={href} aria-hidden="true" tabindex="-1">
-      <img src={d.cover} alt="" loading="lazy" width="264" height="264" />
+    <a class="card-thumb" href={href} aria-hidden="true" tabindex="-1" style={feature ? `--img:url("${encodeURI(d.cover)}")` : undefined}>
+      <img src={d.cover} alt="" loading={feature ? "eager" : "lazy"} width="264" height="264" />
     </a>
   )}
 </article>

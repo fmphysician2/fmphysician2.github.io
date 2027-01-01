@@ -1,0 +1,40 @@
+---
+// 固定在上方的全站選單，由 Hero.astro 帶入，所有頁面共用。
+import { SITE } from '../consts';
+const path = decodeURI(Astro.url.pathname);
+const ITEMS = [
+  { href: '/archive/', label: '全部文章' },
+  { href: '/media/', label: '媒體報導' },
+  { href: '/about/', label: '關於我們' },
+];
+---
+<nav class="site-nav" aria-label="主選單">
+  <div class="site-nav-in">
+    <a class="site-logo" href="/"><img src="/images/logo.webp" width="480" height="94" alt={`${SITE.name} 首頁`} /></a>
+    <div class="site-nav-links">
+      {ITEMS.map((i) => <a href={i.href} aria-current={path === i.href ? 'page' : undefined}>{i.label}</a>)}
+      <a class="nav-search" href="/search/" aria-label="搜尋文章" aria-current={path === '/search/' ? 'page' : undefined}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.500 4.500"/></svg>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<style>
+  .site-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .site-nav-in{max-width:var(--maxw);margin:0 auto;padding:0 16px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .site-logo{flex:none}
+  .site-logo img{height:32px;width:auto}
+  .site-nav-links{display:flex;align-items:center;gap:6px}
+  .site-nav-links a{padding:8px 14px;border-radius:999px;font-size:.95rem;font-weight:600;color:var(--deep);white-space:nowrap;transition:background .15s}
+  .site-nav-links a:hover,.site-nav-links a[aria-current="page"]{background:var(--warm-bg);color:var(--warm-ink)}
+  .site-nav-links .nav-search{display:grid;place-items:center;width:40px;height:40px;padding:0}
+  @media (max-width:860px){
+    .site-nav-in{height:54px;gap:6px;padding:0 12px 0 16px}
+    .site-logo img{height:21px}
+    .site-nav-links{gap:0}
+    .site-nav-links a{padding:8px 6px;font-size:13px}
+    .site-nav-links .nav-search{width:34px;height:38px}
+  }
+  @media (max-width:345px){.site-logo img{height:17px}.site-nav-links a{padding:8px 4px;font-size:12px}}
+</style>

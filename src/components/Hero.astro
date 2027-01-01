@@ -1,7 +1,9 @@
 ---
 import { SITE, LINKS } from '../consts';
+import SiteNav from './SiteNav.astro';
 const { compact = false } = Astro.props;
 ---
+<SiteNav />
 <header class="hero">
   <a href="/" aria-label={`${SITE.name} 首頁`}>
     <div class="hero-cover">
@@ -23,14 +25,10 @@ const { compact = false } = Astro.props;
       <p class="hero-pitch">{SITE.pitch}</p>
     </div>
   </div>
-  <nav class="hero-links" aria-label="社群與導覽連結">
-    {/* 全站文章一頁列完的樞紐頁。首頁只有最新 5 篇，所以這裡不連 /。 */}
-    <a class="chip chip-solid" href="/archive/">全部文章</a>
-    <a class="chip" href="/about/">關於我們</a>
+  <nav class="hero-links" aria-label="社群連結">
     <a class="chip" href={LINKS.facebook} rel="me noopener" target="_blank">Facebook</a>
     <a class="chip" href={LINKS.instagram} rel="me noopener" target="_blank">Instagram</a>
     <a class="chip" href={LINKS.threads} rel="me noopener" target="_blank">Threads</a>
     <a class="chip" href={LINKS.linkgoods} rel="noopener" target="_blank">linkgoods</a>
-    <a class="chip" href="/media/">媒體報導</a>
   </nav>
 </header>

@@ -5,6 +5,7 @@ import Hero from '../components/Hero.astro';
 import Sidebar from '../components/Sidebar.astro';
 import CheckupCards from '../components/CheckupCards.astro';
 import PostCard from '../components/PostCard.astro';
+import WhoWeAre from '../components/WhoWeAre.astro';
 import { SITE } from '../consts';
 
 const posts = (await getCollection('posts', ({ data }) => !data.draft))
@@ -39,7 +40,7 @@ const itemList = {
         ? <div class="empty">文章準備中。</div>
         : <>
             <div class="sec-head"><h2 class="sec-title"><span class="hl">最新文章</span></h2><a class="sec-more" href="/archive/">看全部 →</a></div>
-            <div class="cards">{latest.map((p) => <PostCard post={p} />)}</div>
+            <div class="cards">{latest.map((p, i) => <PostCard post={p} feature={i === 0} />)}</div>
             {hasMore && (
               <div class="more-link">
                 <a class="chip" href="/archive/">查看全部文章（{posts.length} 篇）</a>
@@ -49,4 +50,5 @@ const itemList = {
     </div>
     <Sidebar counts={counts} />
   </div>
+  <WhoWeAre />
 </Base>
