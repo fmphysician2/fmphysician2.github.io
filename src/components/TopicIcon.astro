@@ -1,0 +1,11 @@
+---
+// 主題插圖圖示（public/images/icons/），只作裝飾：旁邊都有文字，所以 alt 留空。
+const { name } = Astro.props;
+const FILES: Record<string, string> = {
+  血糖: 'glucose', 膽固醇: 'artery', 肝指數: 'liver', 腎功能: 'kidney', 健檢年齡: 'calendar', 癌篩年齡: 'screening',
+  控糖代謝: 'meter', 血壓血脂: 'heart', 腎臟保健: 'kidney', 肝臟保健: 'liver', 感冒流感: 'flu', 公費補助: 'shield', 飲食迷思: 'diet', 全部文章: 'docs',
+  'BMI 與腰高比': 'bmi', 代謝症候群: 'metabolic', 膽固醇標準: 'gauge',
+};
+if (!FILES[name]) throw new Error(`TopicIcon：沒有「${name}」的圖示`);
+---
+<img class="t-ico" src={`/images/icons/${FILES[name]}.webp`} alt="" width="192" height="192" loading="lazy" decoding="async" />

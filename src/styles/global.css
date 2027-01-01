@@ -1,6 +1,6 @@
 :root{
   --accent:#4a7a9b; --accent-dark:#2f5771; --accent-bg:#eaf1f6; --accent-line:#c9dbe7;
-  --deep:#1f4260; --warm:#f7cdb3; --warm-bg:#fdeee4; --warm-ink:#96451f;
+  --deep:#1f4260; --warm:#f7cdb3; --warm-bg:#fdeee4; --warm-ink:#96451f;--action:#b5532b;--ico-bg:#edf4f8;
   --ink:#1f2328; --ink-2:#4b5563; --ink-3:#68707b;
   --line:#e6e8ea; --bg:#f7f7f6; --card:#fff;
   --maxw:1080px; --radius:16px;
@@ -48,6 +48,15 @@ a{color:inherit;text-decoration:none}
 .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:18px}
 .sec-more{flex:none;font-size:.9rem;font-weight:600;color:var(--accent-dark)}
 .sec-more:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* 首頁：試算工具與文章搜尋 */
+.calc-sec{background:var(--card);padding:38px 0 0}
+.calc-sec .sec-title{margin-bottom:16px}
+.home-search{display:flex;gap:6px;margin:0 0 18px;padding:6px;background:var(--card);border:1px solid var(--accent-line);border-radius:999px;box-shadow:var(--shadow)}
+.home-search:focus-within{border-color:var(--accent)}
+.home-search input{flex:1;min-width:0;border:0;outline:0;background:none;padding:8px 16px;font:inherit;font-size:1rem;color:var(--ink)}
+.home-search button{flex:none;border:0;border-radius:999px;padding:8px 24px;background:var(--deep);color:#fff;font:inherit;font-size:.95rem;font-weight:600;cursor:pointer}
+.home-search button:hover{background:var(--accent-dark)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;display:flex;gap:22px;transition:.2s;box-shadow:var(--shadow);border-color:transparent}
 .card:hover{border-color:transparent;box-shadow:var(--shadow-up);transform:translateY(-2px)}
 .card:hover h3{color:var(--accent-dark)}
@@ -89,6 +98,7 @@ a{color:inherit;text-decoration:none}
 .toc li::marker{color:var(--accent);font-weight:700}
 .toc a{color:var(--accent-dark)}
 .toc a:hover{text-decoration:underline;text-underline-offset:3px}
+.article{overflow-wrap:anywhere}
 .prose{font-size:1.02rem;line-height:1.95}
 .prose h2{font-size:1.36rem;line-height:1.5;margin:2.3em 0 .7em;padding-top:.2em;font-weight:700;color:var(--deep)}
 .prose h3{font-size:1.08rem;margin:1.8em 0 .5em;font-weight:600}
@@ -168,11 +178,13 @@ footer a:hover{color:var(--accent-dark)}
 
 /* ---------- 手機 ---------- */
 @media (max-width:860px){
-  .layout{grid-template-columns:1fr;gap:20px;padding:18px 16px 40px}
-  .side{order:-1}
+  .layout{grid-template-columns:minmax(0,1fr);gap:20px;padding:18px 16px 40px}
+  /* 手機只把搜尋框放在內容上方，分類與其他資訊排在內容後面 */
+  .side{display:contents}
+  .side-search{order:-1}
+  .calc-sec{padding-top:26px}
+  .calc-sec .sec-title{margin-bottom:12px}
   .foot-notes{grid-template-columns:1fr;gap:12px}
-  /* 首頁先看到文章，搜尋與分類排在後面；其他頁面維持側欄在上方，方便搜尋 */
-  .layout-home .side{order:0}
   .article{padding:24px 20px 32px;border-radius:0;border-left:0;border-right:0}
   .wrap:has(>.article)>nav{padding:0 20px}
   .article h1{font-size:1.5rem}
@@ -212,4 +224,4 @@ footer a:hover{color:var(--accent-dark)}
 .sig-more{margin:12px 0 0;font-size:.85rem}
 .sig-more a{color:var(--accent-dark)}
 .sig-more a:hover{text-decoration:underline;text-underline-offset:3px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}.card:hover,.ck-grid li:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.card:hover,.ck-grid li:hover,.tools a:hover{transform:none}}

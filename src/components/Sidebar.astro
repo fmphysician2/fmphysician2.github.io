@@ -1,18 +1,21 @@
 ---
 import { PILLARS, LINKS } from '../consts';
-const { counts = {}, current = null } = Astro.props;
+// search：首頁的搜尋框放在「最新文章」下方，側欄就不重複。
+const { counts = {}, current = null, search = true } = Astro.props;
 
 // 只顯示有文章的分類。沒有文章的分類不會產生頁面（見 pages/pillar/[pillar].astro），
 // 全部列出來會連到 404，而且一排「0」看起來像網站還沒做完。
 const visiblePillars = PILLARS.filter((p) => (counts[p.id] ?? 0) > 0);
 ---
 <aside class="side">
-  <div class="panel">
-    <h2>搜尋文章</h2>
-    <form action="/search/" method="get" role="search">
-      <input id="q" type="search" name="q" placeholder="例如：脂肪肝可以逆轉嗎" aria-label="搜尋文章" />
-    </form>
-  </div>
+  {search && (
+    <div class="panel side-search">
+      <h2>搜尋文章</h2>
+      <form action="/search/" method="get" role="search">
+        <input id="q" type="search" name="q" placeholder="例如：脂肪肝可以逆轉嗎" aria-label="搜尋文章" />
+      </form>
+    </div>
+  )}
   <div class="panel">
     <h2>內容</h2>
     <nav class="pill-list" aria-label="文章分類">

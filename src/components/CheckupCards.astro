@@ -2,7 +2,7 @@
 // 首頁封面下方、最新文章上方的「健檢報告紅字怎麼辦」區塊。題目與文字來自 src/data/checkup.ts。
 // 手機版只顯示標題（兩欄小格），說明文字用 CSS 隱藏，仍留在 HTML 裡。
 import { CHECKUP } from '../data/checkup';
-import Icon from './Icon.astro';
+import TopicIcon from './TopicIcon.astro';
 const cards = CHECKUP.filter((c) => c.card);
 ---
 <section class="ck" aria-labelledby="ck-title">
@@ -12,7 +12,7 @@ const cards = CHECKUP.filter((c) => c.card);
     <ul class="ck-grid">
       {cards.map((c) => (
         <li>
-          <span class="ck-ico"><Icon name={c.id} /></span>
+          <span class="ck-ico"><TopicIcon name={c.id} /></span>
           <div>
             <h3><a href={`/健檢紅字/#${c.id}`}>{c.card!.title}</a></h3>
             <p>{c.card!.text}</p>
@@ -22,9 +22,6 @@ const cards = CHECKUP.filter((c) => c.card);
     </ul>
     <div class="ck-links">
       <a class="chip chip-solid" href="/健檢紅字/">看完整說明</a>
-      <a class="chip ck-extra" href="/膽固醇標準試算/"><Icon name="calc" size={16} />膽固醇標準試算</a>
-      <a class="chip ck-extra" href="/健檢紅字/#身體質量"><Icon name="ruler" size={16} />BMI 與腰高比計算</a>
-      <a class="chip ck-extra" href="/健檢紅字/#代謝症候群"><Icon name="clipboard" size={16} />代謝症候群計算</a>
     </div>
   </div>
 </section>
@@ -34,7 +31,8 @@ const cards = CHECKUP.filter((c) => c.card);
   .ck h2{margin-bottom:4px}
   .ck-lead{margin:0 0 20px;font-size:.94rem;color:var(--ink-2)}
   .ck-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-  .ck-ico{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--warm-bg);color:var(--warm-ink)}
+  .ck-ico{flex:none;display:grid;place-items:center;width:60px;height:60px;border-radius:16px;background:var(--ico-bg)}
+  .ck-ico :global(img){width:44px;height:44px}
   .ck-grid li{position:relative;display:flex;gap:13px;align-items:flex-start;background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);transition:.2s}
   .ck-grid li:hover{box-shadow:var(--shadow-up);transform:translateY(-2px)}
   .ck h3{margin:0 0 2px;font-size:1.02rem;line-height:1.5;color:var(--deep)}
@@ -46,12 +44,12 @@ const cards = CHECKUP.filter((c) => c.card);
   @media (max-width:860px){
     .ck{padding:24px 0 26px}
     .ck h2{margin-bottom:10px}
-    .ck-ico{width:30px;height:30px;border-radius:9px}
-    .ck-ico :global(svg){width:17px;height:17px}
-    .ck-lead,.ck-grid p,.ck-extra{display:none}
+    .ck-ico{width:40px;height:40px;border-radius:11px}
+    .ck-ico :global(img){width:31px;height:31px}
+    .ck-lead,.ck-grid p{display:none}
     .ck-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-    .ck-grid li{align-items:center;gap:8px;min-height:50px;padding:8px 10px}
-    .ck h3{margin:0;font-size:.92rem;line-height:1.4}
+    .ck-grid li{align-items:center;gap:8px;min-height:56px;padding:8px}
+    .ck h3{margin:0;font-size:.92rem;line-height:1.4;text-wrap:balance}
     .ck-links{margin-top:12px}
   }
 </style>

@@ -2,7 +2,7 @@
 // 健康試算：把站內的計算工具集中在一頁。計算邏輯與標準仍在各元件裡，這裡只負責排列。
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
-import Icon from '../components/Icon.astro';
+import ToolCards from '../components/ToolCards.astro';
 import BodyCalc from '../components/BodyCalc.astro';
 import MetCalc from '../components/MetCalc.astro';
 import { SITE } from '../consts';
@@ -11,11 +11,6 @@ import '../styles/calc.css';
 const title = '健康試算：BMI、腰高比、代謝症候群、膽固醇標準';
 const desc = '填入健檢報告上的數字，就能算出 BMI、腰高比、有沒有代謝症候群，以及自己的膽固醇標準。數字只在你的瀏覽器計算，不會上傳。';
 const url = `${SITE.url}/健康試算/`;
-const TOOLS = [
-  { icon: 'ruler', name: 'BMI 與腰高比', text: '需要身高、體重、腰圍', href: '#身體質量' },
-  { icon: 'clipboard', name: '代謝症候群', text: '需要腰圍、血壓和抽血數值', href: '#代謝症候群' },
-  { icon: 'calc', name: '膽固醇標準', text: '依疾病史與風險因子查標準', href: '/膽固醇標準試算/' },
-];
 const schema = [
   { '@type': 'CollectionPage', '@id': `${url}#page`, name: title, description: desc, url, inLanguage: SITE.lang, isPartOf: { '@id': `${SITE.url}/#website` } },
   {
@@ -34,11 +29,7 @@ const schema = [
     <article class="article">
       <h1>健康試算</h1>
       <p class="tools-lead">拿出健檢報告，選一個開始算。數字只在你的瀏覽器計算，不儲存、不上傳。</p>
-      <ul class="tools">
-        {TOOLS.map((t) => (
-          <li><a href={t.href}><span class="tools-ico"><Icon name={t.icon} /></span><span><strong>{t.name}</strong><small>{t.text}</small></span></a></li>
-        ))}
-      </ul>
+      <ToolCards stack />
       <div class="prose">
         <h2 id="身體質量">BMI 與腰高比</h2>
         <BodyCalc />
@@ -56,11 +47,4 @@ const schema = [
 
 <style>
   .tools-lead{margin:0 0 20px;color:var(--ink-2)}
-  .tools{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  .tools a{display:flex;gap:12px;align-items:center;height:100%;padding:16px;border-radius:var(--radius);background:var(--accent-bg);transition:.2s}
-  .tools a:hover{background:var(--warm-bg)}
-  .tools-ico{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#fff;color:var(--warm-ink)}
-  .tools strong{display:block;color:var(--deep)}
-  .tools small{display:block;font-size:.82rem;line-height:1.5;color:var(--ink-2)}
-  @media (max-width:860px){.tools{grid-template-columns:1fr;gap:8px}.tools a{padding:12px 14px}}
 </style>

@@ -5,6 +5,7 @@ import Hero from '../components/Hero.astro';
 import Sidebar from '../components/Sidebar.astro';
 import CheckupCards from '../components/CheckupCards.astro';
 import PostCard from '../components/PostCard.astro';
+import ToolCards from '../components/ToolCards.astro';
 import GuideCards from '../components/GuideCards.astro';
 import WhoWeAre from '../components/WhoWeAre.astro';
 import { SITE } from '../consts';
@@ -35,6 +36,12 @@ const itemList = {
 <Base title={SITE.name} description={SITE.description} schema={[itemList]}>
   <Hero slot="hero" />
   <CheckupCards />
+  <section class="calc-sec" aria-labelledby="calc-title">
+    <div class="wrap">
+      <h2 id="calc-title" class="sec-title">拿出健檢報告，<span class="hl">算算看</span></h2>
+      <ToolCards />
+    </div>
+  </section>
   <WhoWeAre />
   <div class="wrap layout layout-home">
     <div>
@@ -42,6 +49,10 @@ const itemList = {
         ? <div class="empty">文章準備中。</div>
         : <>
             <div class="sec-head"><h2 class="sec-title"><span class="hl">最新文章</span></h2><a class="sec-more" href="/archive/">看全部 →</a></div>
+            <form class="home-search" action="/search/" method="get" role="search">
+              <input type="search" name="q" placeholder="例如：脂肪肝、流感" aria-label="搜尋文章" required />
+              <button type="submit">搜尋</button>
+            </form>
             <div class="cards">{latest.map((p, i) => <PostCard post={p} feature={i === 0} />)}</div>
             {hasMore && (
               <div class="more-link">
@@ -52,6 +63,6 @@ const itemList = {
             <GuideCards />
           </>}
     </div>
-    <Sidebar counts={counts} />
+    <Sidebar counts={counts} search={false} />
   </div>
 </Base>

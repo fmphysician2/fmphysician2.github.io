@@ -1,18 +1,18 @@
 ---
 // 「從主題開始看」：首頁與各主題頁下方共用。current 傳入目前主題，會標示出來。
 import { GUIDES } from '../data/guides';
-import Icon from './Icon.astro';
+import TopicIcon from './TopicIcon.astro';
 const { current = null } = Astro.props;
 ---
 <ul class="guides">
   {GUIDES.map((g) => (
     <li><a href={`/主題/${g.name}/`} aria-current={current === g.name ? 'page' : undefined}>
-      <span class="g-ico"><Icon name={g.name} size={24} /></span>
+      <span class="g-ico"><TopicIcon name={g.name} /></span>
       <strong>{g.name}</strong><small>{g.note}</small>
     </a></li>
   ))}
   <li><a class="g-all" href="/archive/">
-    <span class="g-ico"><Icon name="全部文章" size={24} /></span>
+    <span class="g-ico"><TopicIcon name="全部文章" /></span>
     <strong>全部文章</strong><small>依日期瀏覽全部</small>
   </a></li>
 </ul>
@@ -23,9 +23,9 @@ const { current = null } = Astro.props;
   .guides a:hover{box-shadow:var(--shadow-up);transform:translateY(-2px)}
   .guides a[aria-current]{background:var(--warm-bg);box-shadow:none}
   .guides a[aria-current] .g-ico{background:#fff}
-  .g-ico{display:grid;place-items:center;width:50px;height:50px;border-radius:15px;background:var(--warm-bg);color:var(--warm-ink)}
+  .g-ico{display:grid;place-items:center;width:68px;height:68px;border-radius:18px;background:var(--ico-bg)}
+  .g-ico :global(img){width:50px;height:50px}
   .guides strong{margin-top:10px;font-size:1.08rem;font-weight:800;letter-spacing:.06em;color:var(--deep)}
   .guides small{font-size:.82rem;color:var(--ink-2)}
-  .g-all .g-ico{background:var(--accent-bg);color:var(--deep)}
   @media (max-width:860px){.guides{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.guides a{padding:16px 6px 14px}}
 </style>
