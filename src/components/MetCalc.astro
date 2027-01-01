@@ -52,5 +52,16 @@
         + r.items.map((x) => `<div class="calc-row"><span>${x.name}</span><strong>${x.value}</strong><em>${x.hit ? '符合' : x.hit === false ? '未達' : '無法判斷'}（標準：${x.limit}）</em></div>`).join('');
     };
     f.addEventListener('input', run);
+    // 從 BMI 工具帶過來的性別和腰圍
+    const prefill = (d: { sex?: string; waist?: number }) => {
+      if (d.sex) f.querySelector<HTMLInputElement>(`input[name=m-sex][value=${d.sex === 'm' ? 'm' : 'f'}]`)!.checked = true;
+      if (d.waist) el('waist').value = String(Number(d.waist));
+      run();
+    };
+    f.addEventListener('prefill', (e) => prefill((e as CustomEvent).detail));
+    try {
+      const saved = sessionStorage.getItem('met-prefill');
+      if (saved) { sessionStorage.removeItem('met-prefill'); prefill(JSON.parse(saved)); }
+    } catch { /* 瀏覽器不支援就略過 */ }
   }
 </script>

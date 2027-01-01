@@ -1,6 +1,7 @@
 ---
 // 固定在上方的全站選單，由 Hero.astro 帶入，所有頁面共用。
 import { SITE, LINKS } from '../consts';
+import { TOOLS } from '../data/tools';
 const path = decodeURI(Astro.url.pathname);
 // wide：只在電腦版顯示。手機版寬度放不下，媒體報導改從首頁跑馬燈和頁尾進入。
 const ITEMS: { href: string; label: string; wide?: boolean; ext?: boolean }[] = [
@@ -15,7 +16,7 @@ const ITEMS: { href: string; label: string; wide?: boolean; ext?: boolean }[] = 
   <div class="site-nav-in">
     <a class="site-logo" href="/"><img src="/images/logo.webp" width="480" height="94" alt={`${SITE.name} 首頁`} /></a>
     <div class="site-nav-links">
-      {ITEMS.map((i) => <a class:list={{ 'nav-wide': i.wide }} href={i.href} rel={i.ext ? 'noopener' : undefined} target={i.ext ? '_blank' : undefined} aria-current={path === i.href ? 'page' : undefined}>{i.label}</a>)}
+      {ITEMS.map((i) => <a class:list={{ 'nav-wide': i.wide }} href={i.href} rel={i.ext ? 'noopener' : undefined} target={i.ext ? '_blank' : undefined} aria-current={path === i.href || (i.label === '健康試算' && TOOLS.some((t) => t.href === path)) ? 'page' : undefined}>{i.label}</a>)}
       <a class="nav-search" href="/search/" aria-label="搜尋文章" aria-current={path === '/search/' ? 'page' : undefined}>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.500 4.500"/></svg>
       </a>

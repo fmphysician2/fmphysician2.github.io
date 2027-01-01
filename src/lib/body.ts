@@ -14,9 +14,9 @@ export function showNum(v: number, d: number, lines: number[]) {
 }
 export const waistLimit = (sex?: 'm' | 'f') => (sex ? (sex === 'm' ? 90 : 80) : undefined);
 
-/** 肥胖或腰圍超標時，接到代謝症候群計算（兩個使用這個工具的頁面都有 #代謝症候群） */
+/** 肥胖或腰圍超標時，接到代謝症候群計算。同一頁就有時（健檢紅字），由 BodyCalc 改成捲到那一段 */
 export function metabolicHint({ h, w, c, sex }: BodyInput): string {
-  const link = '手邊有健檢報告，可以接著算<a href="#代謝症候群">有沒有代謝症候群 →</a>';
+  const link = '手邊有健檢報告，可以接著算<a href="/代謝症候群計算/">有沒有代謝症候群 →</a>';
   if (h && w && w / (h / 100) ** 2 >= 27) return `BMI 已達肥胖標準，也要留意血壓、血糖和血脂。${link}`;
   const limit = waistLimit(sex);
   return limit && c && c >= limit ? `腰圍超標是代謝症候群的其中一項。${link}` : '';

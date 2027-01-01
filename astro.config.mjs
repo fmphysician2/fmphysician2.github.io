@@ -90,7 +90,7 @@ function buildLastmodMap() {
 // -------------------------------------------------------------
 function checkInternalLinks() {
   const slugs = new Set(readPosts().map((p) => p.slug));
-  const fixed = /^(about|media|archive|pillar|images|主題|健檢紅字|健康試算|公費健檢查詢|膽固醇標準試算)(\/|$)/;
+  const fixed = /^(about|media|archive|pillar|images|主題|健檢紅字|健康試算|BMI計算|代謝症候群計算|公費健檢查詢|膽固醇標準試算)(\/|$)/;
   const bad = [];
   for (const file of readdirSync(POSTS_DIR).filter((f) => f.endsWith('.md') && !f.startsWith('_'))) {
     const raw = readFileSync(join(POSTS_DIR, file), 'utf8');

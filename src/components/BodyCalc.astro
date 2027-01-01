@@ -44,5 +44,19 @@
       out.innerHTML = rows.join('') + (goal ? `<p class="calc-goal"><strong>下一步</strong>${goal}</p>` : '') + (met ? `<p class="calc-next">${met}</p>` : '') + need([!h && '身高', !w && '體重（算 BMI）', !c && '腰圍（算腰高比）', !!c && !sex && '性別（看腰圍標準）']);
     };
     f.addEventListener('input', run);
+    // 接到代謝症候群時，把性別和腰圍帶過去，不用重填。
+    // 換頁時暫放在 sessionStorage，對方讀完就刪，不放進網址。
+    out.addEventListener('click', (e) => {
+      if (!(e.target as HTMLElement).closest('.calc-next a')) return;
+      const data = { sex: radio('b-sex'), waist: num('c') };
+      const met = document.getElementById('met-calc');
+      if (met) {
+        e.preventDefault();
+        met.dispatchEvent(new CustomEvent('prefill', { detail: data }));
+        (document.getElementById('代謝症候群') ?? met).scrollIntoView();
+      } else {
+        try { sessionStorage.setItem('met-prefill', JSON.stringify(data)); } catch { /* 帶不過去就讓讀者自己填 */ }
+      }
+    });
   }
 </script>

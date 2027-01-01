@@ -20,7 +20,7 @@ export const GUIDES: Guide[] = [
   { name: '控糖代謝', note: '糖尿病與胰島素', title: '控糖與代謝：血糖、糖尿病前期與用藥',
     intro: '給健檢血糖偏高、家裡有人有糖尿病，或正在控糖的人。從血糖怎麼看、生活怎麼調整，一路看到連續血糖監測和用藥。',
     start: ['糖尿病沒有症狀定期驗血糖', '糖尿病前期生活型態多病共存', 'CGM控糖三大關鍵'],
-    slugs: from('metabolic-glucose'), tool: { text: '算算看有沒有代謝症候群', href: '/健康試算/#代謝症候群' } },
+    slugs: from('metabolic-glucose'), tool: { text: '算算看有沒有代謝症候群', href: '/代謝症候群計算/' } },
   { name: '血壓血脂', note: '三高用藥與心臟', title: '血壓、血脂與心臟：用藥、標準與警訊',
     intro: '給有高血壓、膽固醇偏高，或擔心心臟的人。包括吃藥時間、健保給付標準、新藥進展，還有容易被忽略的心臟警訊。',
     start: ['血壓藥早晚吃', '血脂健保給付門檻放寬', '心肌梗塞非典型症狀'],
@@ -48,7 +48,7 @@ export const GUIDES: Guide[] = [
     start: ['早餐營養三個問題', '咖啡色吐司假全麥看成分表', '211餐盤怎麼分'],
     slugs: ['早餐營養三個問題', '咖啡色吐司假全麥看成分表', '211餐盤怎麼分', '咖啡醇膽固醇沖泡方式', '綠拿鐵草酸腎結石', '茶包微粒失智與燙茶',
       '日本腸活料理減重迷思', '黃金果營養與黏液清潔', '中秋柚子藥物交互作用', '蛋黃酥吃多腸胃皮膚負擔', '長年菜芥菜營養抗凝血藥物'],
-    tool: { text: '算 BMI 與腰高比', href: '/健康試算/#身體質量' } },
+    tool: { text: '算 BMI 與腰高比', href: '/BMI計算/' } },
 ];
 
 for (const g of GUIDES) for (const s of g.start) if (!g.slugs.includes(s)) throw new Error(`主題指南「${g.name}」：start 的「${s}」不在 slugs 裡`);

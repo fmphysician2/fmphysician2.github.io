@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import MetCalc from '../components/MetCalc.astro';
+import ShareTool from '../components/ShareTool.astro';
+import DoctorSignature from '../components/DoctorSignature.astro';
+import { SITE, DOCTORS } from '../consts';
+import { CHECKUP } from '../data/checkup';
+import { RULE_VERSION } from '../lib/lipid';
+import '../styles/calc.css';
+
+const UPDATED = '2027-01-01';
+// 題目與答案和健檢紅字頁共用 src/data/checkup.ts
+const item = CHECKUP.find((c) => c.id === '代謝症候群')!;
+const title = '代謝症候群計算：五項數值，有沒有超標？';
+const desc = '填入腰圍、血壓、空腹血糖、三酸甘油酯和高密度膽固醇（HDL-C），立即判定有沒有代謝症候群，並列出哪幾項超標。';
+const url = `${SITE.url}/代謝症候群計算/`;
+const pid = (n: string) => ({ '@id': `${SITE.url}/about/#${encodeURIComponent(n)}` });
+const schema = [
+  {
+    '@type': 'MedicalWebPage', '@id': `${url}#page`, name: title, description: desc, url, inLanguage: SITE.lang,
+    dateModified: UPDATED, lastReviewed: UPDATED, author: pid('余貴華'), reviewedBy: pid('陳爰邑'),
+    publisher: { '@id': `${SITE.url}/#organization` }, isPartOf: { '@id': `${SITE.url}/#website` },
+    mainEntity: { '@type': 'WebApplication', name: '代謝症候群計算', url, applicationCategory: 'HealthApplication', operatingSystem: 'Web', isAccessibleForFree: true, inLanguage: SITE.lang },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首頁', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: '健康試算', item: `${SITE.url}/健康試算/` },
+      { '@type': 'ListItem', position: 3, name: '代謝症候群計算', item: url },
+    ],
+  },
+];
+---
+<Base title={title} description={desc} ogImage="/images/og/met.jpg" schema={schema} author={DOCTORS.余貴華.entityLine} titleSuffix="余貴華醫師">
+  <Hero slot="hero" compact={true} />
+  <div class="wrap" style="padding:24px 0 56px;max-width:820px">
+    <nav aria-label="麵包屑" style="font-size:.82rem;color:var(--ink-3);margin-bottom:14px"><a href="/">首頁</a> ／ <a href="/健康試算/">健康試算</a> ／ 代謝症候群計算</nav>
+    <article class="article">
+      <h1>{title}</h1>
+      <div class="article-meta">
+        <span>撰文：<a class="meta-author" href="/about/#余貴華">余貴華醫師</a>｜審閱：<a class="meta-author" href="/about/#陳爰邑">陳爰邑醫師</a></span>
+        <span>更新於 <time datetime={UPDATED}>{UPDATED.replaceAll('-', '/')}</time></span>
+      </div>
+      <div class="prose">
+        <MetCalc />
+        <ShareTool title="代謝症候群計算" path="/代謝症候群計算/" />
+
+        <h2>{item.q}</h2>
+        <p class="short">{item.a}</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>項目</th><th>異常標準</th></tr></thead>
+          <tbody>
+            <tr><td>腰圍</td><td>男性 90 公分以上、女性 80 公分以上</td></tr>
+            <tr><td>血壓</td><td>收縮壓 130 mmHg 以上，或舒張壓 85 mmHg 以上</td></tr>
+            <tr><td>空腹血糖</td><td>100 mg/dL 以上</td></tr>
+            <tr><td>空腹三酸甘油酯</td><td>150 mg/dL 以上</td></tr>
+            <tr><td>HDL-C</td><td>男性低於 40 mg/dL、女性低於 50 mg/dL</td></tr>
+          </tbody>
+        </table></div>
+        <p>各項目的判讀和下一步，可以看<a href="/健檢紅字/">健檢報告紅字怎麼辦</a>。想知道腰圍還要減多少，可以用<a href="/BMI計算/">BMI 與腰高比計算</a>。</p>
+
+        <p>參考資料：</p>
+        <ul>
+          <li>衛生福利部中央健康保險署。藥品給付規定第 2 節 2.6.1 降血脂藥物給付規定表，{RULE_VERSION}更新版。</li>
+        </ul>
+      </div>
+      <DoctorSignature doctor="余貴華" />
+    </article>
+  </div>
+</Base>
