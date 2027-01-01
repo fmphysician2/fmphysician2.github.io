@@ -17,19 +17,22 @@
 </form>
 <script>
   import { calcForm, need } from '../lib/calc-form';
+  import { bodyGoal } from '../lib/body';
   const f = document.getElementById('body-calc') as HTMLFormElement | null;
   if (f) {
     const out = f.querySelector('.calc-out')!;
     const hint = out.innerHTML;
     const { num, radio, touched } = calcForm(f);
     const row = (k: string, v: string, s: string) => `<div class="calc-row"><span>${k}</span><strong>${v}</strong><em>${s}</em></div>`;
+    // 無條件捨去，顯示的數字才不會和判定矛盾（23.96 四捨五入會變成 24.0，卻寫健康體重）
+    const cut = (v: number, d: number) => (Math.floor(v * 10 ** d + 1e-9) / 10 ** d).toFixed(d);
     const run = () => {
       const h = num('h'), w = num('w'), c = num('c'), sex = radio('b-sex');
       if (!touched()) { out.innerHTML = hint; return; }
       const rows: string[] = [];
       if (h && w) {
         const b = w / (h / 100) ** 2;
-        rows.push(row('BMI', b.toFixed(1), b < 18.5 ? '過輕' : b < 24 ? '健康體重' : b < 27 ? '過重' : '肥胖'));
+        rows.push(row('BMI', cut(b, 1), b < 18.5 ? '過輕' : b < 24 ? '健康體重' : b < 27 ? '過重' : '肥胖'));
       }
       if (c) {
         const limit = sex === 'm' ? 90 : 80;
@@ -37,9 +40,10 @@
       }
       if (h && c) {
         const r = c / h;
-        rows.push(row('腰高比', r.toFixed(2), r >= 0.5 ? '該留意（0.5 以上）' : '小於 0.5'));
+        rows.push(row('腰高比', cut(r, 2), r >= 0.5 ? '該留意（0.5 以上）' : '小於 0.5'));
       }
-      out.innerHTML = rows.join('') + need([!h && '身高', !w && '體重（算 BMI）', !c && '腰圍（算腰高比）', !!c && !sex && '性別（看腰圍標準）']);
+      const goal = bodyGoal({ h, w, c, sex });
+      out.innerHTML = rows.join('') + (goal ? `<p class="calc-goal"><strong>下一步</strong>${goal}</p>` : '') + need([!h && '身高', !w && '體重（算 BMI）', !c && '腰圍（算腰高比）', !!c && !sex && '性別（看腰圍標準）']);
     };
     f.addEventListener('input', run);
   }
