@@ -2,7 +2,8 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
-import { SITE, DOCTORS, PILLAR_MAP, LINKS } from '../consts';
+import FollowUs from '../components/FollowUs.astro';
+import { SITE, DOCTORS, PILLAR_MAP } from '../consts';
 import { MEDIA } from '../data/media';
 
 // 每位醫師段落只列本人最新 5 篇媒體引用，完整清單在 /media/。
@@ -88,15 +89,8 @@ const schema = [{
 
         <h2>媒體報導</h2>
         <p>我們的衛教內容曾獲自由時報健康網、TVBS、三立新聞網、ETtoday 等媒體引用，完整清單請見<a href="/media/">媒體報導</a>。</p>
-
-        <h2>在其他地方找到我們</h2>
-        <ul>
-          <li><a href={LINKS.facebook} rel="me noopener" target="_blank">Facebook 粉絲專頁</a></li>
-          <li><a href={LINKS.instagram} rel="me noopener" target="_blank">Instagram ＠fmphysician2</a></li>
-          <li><a href={LINKS.threads} rel="me noopener" target="_blank">Threads ＠fmphysician2</a></li>
-          <li><a href={LINKS.linkgoods} rel="noopener" target="_blank">linkgoods 連結整理</a></li>
-        </ul>
       </div>
+      <FollowUs stack />
     </article>
   </div>
 </Base>

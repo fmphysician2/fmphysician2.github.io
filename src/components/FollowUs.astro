@@ -1,0 +1,13 @@
+---
+// 手寫字「追蹤我們！」與四顆社群按鈕。首頁封面下方與「關於我們」最下方共用，樣式在 global.css 的 .hero-links。
+// stack：手寫字自己一行，按鈕排在下面。
+import { LINKS } from '../consts';
+const { stack = false } = Astro.props;
+---
+<nav class:list={["hero-links", { stack }]} aria-label="社群連結">
+  <img src="/images/follow.webp" width="536" height="142" alt="追蹤我們！" />
+  <a class="chip s-fb" href={LINKS.facebook} rel="me noopener" target="_blank">Facebook</a>
+  <a class="chip s-ig" href={LINKS.instagram} rel="me noopener" target="_blank">Instagram</a>
+  <a class="chip s-th" href={LINKS.threads} rel="me noopener" target="_blank">Threads</a>
+  <a class="chip s-lg" href={LINKS.linkgoods} rel="noopener" target="_blank">linkgoods</a>
+</nav>

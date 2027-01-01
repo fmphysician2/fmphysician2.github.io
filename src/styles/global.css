@@ -37,6 +37,9 @@ a{color:inherit;text-decoration:none}
 .hero-links .s-ig{background:#b8486a}
 .hero-links .s-th{background:#2b2f33}
 .hero-links .s-lg{background:#4f7563}
+/* 「關於我們」最下方：手寫字一行，按鈕在下一行 */
+.hero-links.stack{margin-top:44px;padding:28px 0 0;border-top:1px solid var(--line)}
+.hero-links.stack img{margin:0 calc(100% - 165px) 8px 0}
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;padding:7px 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2);background:var(--card);transition:.15s}
 .chip:hover{border-color:var(--accent);color:var(--accent-dark)}
 .chip-solid{background:var(--deep);border-color:var(--deep);color:#fff}
