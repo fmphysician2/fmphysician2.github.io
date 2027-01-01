@@ -2,11 +2,11 @@
 // 固定在上方的全站選單，由 Hero.astro 帶入，所有頁面共用。
 import { SITE, LINKS } from '../consts';
 const path = decodeURI(Astro.url.pathname);
-// wide：只在電腦版顯示。手機版寬度放不下，改從頁尾進入。
+// wide：只在電腦版顯示。手機版寬度放不下，媒體報導改從首頁跑馬燈和頁尾進入。
 const ITEMS: { href: string; label: string; wide?: boolean; ext?: boolean }[] = [
   { href: '/archive/', label: '全部文章' },
-  { href: '/健康試算/', label: '健康試算', wide: true },
-  { href: '/media/', label: '媒體報導' },
+  { href: '/健康試算/', label: '健康試算' },
+  { href: '/media/', label: '媒體報導', wide: true },
   { href: '/about/', label: '關於我們' },
   { href: LINKS.linkgoods, label: '聯絡合作', wide: true, ext: true },
 ];
