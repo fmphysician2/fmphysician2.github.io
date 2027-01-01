@@ -32,6 +32,8 @@ const url = `${SITE.url}/${d.slug ?? post.id}/`;
 const slugOf = (p: any) => p.data.slug ?? p.id;
 // 文章所屬的主題指南，延伸閱讀下方連過去
 const guides = GUIDES.filter((g) => g.slugs.includes(slugOf(post)));
+// 談到公費篩檢資格的文章，文末連到查詢工具
+const SCREENING_POSTS = ['C型肝炎傳染與免費篩檢', '幽門桿菌篩檢補助與胃癌風險'];
 const topic = TOPICS.find((t) => t.slugs.includes(slugOf(post)));
 const topicPosts = topic
   ? topic.slugs
@@ -128,6 +130,10 @@ if (faqs.length > 0) {
       )}
 
       <div class="prose"><Content /></div>
+
+      {SCREENING_POSTS.includes(slugOf(post)) && (
+        <p style="margin:24px 0 0"><a class="chip" href="/公費健檢查詢/">查我符合哪些免費健檢和癌篩 →</a></p>
+      )}
 
       <DoctorSignature doctor={d.doctor} />
 

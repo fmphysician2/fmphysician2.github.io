@@ -1,0 +1,87 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import ScreeningCalc from '../components/ScreeningCalc.astro';
+import ShareTool from '../components/ShareTool.astro';
+import DoctorSignature from '../components/DoctorSignature.astro';
+import { SITE, DOCTORS } from '../consts';
+import { TABLE, RULE_TEXT } from '../lib/screening';
+import '../styles/calc.css';
+
+const UPDATED = '2027-01-01';
+// 查詢結果會連到這兩篇，文章改名或下架時讓建置失敗
+const slugs = new Set((await getCollection('posts', ({ data }) => !data.draft)).map((p) => p.data.slug ?? p.id));
+for (const s of ['C型肝炎傳染與免費篩檢', '幽門桿菌篩檢補助與胃癌風險']) {
+  if (!slugs.has(s)) throw new Error(`公費健檢查詢：找不到文章「${s}」，請修改 src/lib/screening.ts 的連結`);
+}
+
+const title = '公費健檢與癌症篩檢查詢：我的年齡可以做哪些？';
+const desc = '輸入出生年和性別，查出符合年齡條件的免費成人健檢、B、C 型肝炎篩檢，以及子宮頸癌、乳癌、大腸癌、胃癌、肺癌、口腔癌篩檢和次數。';
+const url = `${SITE.url}/公費健檢查詢/`;
+const pid = (n: string) => ({ '@id': `${SITE.url}/about/#${encodeURIComponent(n)}` });
+const FAQ = [
+  { q: '公費健檢和癌篩的年齡怎麼算？', a: '用今年減出生年計算，不看生日。例如民國 76 年 8 月出生的人，116 年 6 月雖然還沒滿 40 歲，116 減 76 等於 40，就符合 40 歲的條件。' },
+  { q: '做公費健檢和癌篩要帶什麼？', a: '請帶健保卡，院所會查詢你是否符合資格、上次什麼時候做過。以原住民身分申請的人，請另外帶戶口名簿。' },
+  { q: '哪裡可以做公費健檢和癌篩？', a: '可以詢問附近的健保特約醫院、診所，或當地衛生所。每家提供的項目不同，建議先打電話確認。肺癌的低劑量電腦斷層，只有國民健康署審查通過的醫院可以做。' },
+];
+const schema = [
+  {
+    '@type': 'MedicalWebPage', '@id': `${url}#page`, name: title, description: desc, url, inLanguage: SITE.lang,
+    dateModified: UPDATED, lastReviewed: UPDATED, author: pid('余貴華'), reviewedBy: pid('陳爰邑'),
+    publisher: { '@id': `${SITE.url}/#organization` }, isPartOf: { '@id': `${SITE.url}/#website` },
+    mainEntity: { '@type': 'WebApplication', name: '公費健檢與癌症篩檢查詢', url, applicationCategory: 'HealthApplication', operatingSystem: 'Web', isAccessibleForFree: true, inLanguage: SITE.lang },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首頁', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: '健康試算', item: `${SITE.url}/健康試算/` },
+      { '@type': 'ListItem', position: 3, name: '公費健檢查詢', item: url },
+    ],
+  },
+  { '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: FAQ.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) },
+];
+const HPA = 'https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=838&pid=';
+const ORAL = 'https://dep.mohw.gov.tw/DOOH/cp-7148-80480-124.html';
+---
+<Base title={title} description={desc} schema={schema} author={DOCTORS.余貴華.entityLine} titleSuffix="余貴華醫師">
+  <Hero slot="hero" compact={true} />
+  <div class="wrap" style="padding:24px 0 56px;max-width:820px">
+    <nav aria-label="麵包屑" style="font-size:.82rem;color:var(--ink-3);margin-bottom:14px"><a href="/">首頁</a> ／ <a href="/健康試算/">健康試算</a> ／ 公費健檢查詢</nav>
+    <article class="article">
+      <h1>{title}</h1>
+      <div class="article-meta">
+        <span>撰文：<a class="meta-author" href="/about/#余貴華">余貴華醫師</a>｜審閱：<a class="meta-author" href="/about/#陳爰邑">陳爰邑醫師</a></span>
+        <span>依 {RULE_TEXT}生效的規定</span>
+      </div>
+      <div class="prose">
+        <ScreeningCalc />
+        <ShareTool title="公費健檢與癌症篩檢查詢" path="/公費健檢查詢/" />
+        <p>篩檢是給沒有症狀的人做的。已經有血便、乳房硬塊、不正常出血等症狀，請直接就醫，不要等篩檢。</p>
+
+        {FAQ.map((x) => (
+          <>
+            <h2>{x.q}</h2>
+            <p>{x.a}</p>
+          </>
+        ))}
+
+        <h2>公費健檢和癌篩有哪些項目？</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>項目</th><th>補助對象</th><th>次數</th></tr></thead>
+          <tbody>{TABLE.map(([a, b, c]) => <tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>)}</tbody>
+        </table></div>
+        <p>報告出來有紅字，可以接著看<a href="/健檢紅字/">健檢報告紅字怎麼辦</a>。</p>
+
+        <p>參考資料：</p>
+        <ul>
+          <li>衛生福利部。醫事服務機構辦理預防保健服務注意事項，2026年10月8日修正，2027年1月1日生效。<a href={`${HPA}20378`} rel="noopener" target="_blank">{`${HPA}20378`}</a></li>
+          <li>衛生福利部國民健康署。醫事服務機構辦理預防保健服務注意事項問答集，2026年11月25日修正。<a href={`${HPA}20525`} rel="noopener" target="_blank">{`${HPA}20525`}</a></li>
+          <li>衛生福利部口腔健康司。口腔癌篩檢及院所查詢。<a href={ORAL} rel="noopener" target="_blank">{ORAL}</a></li>
+        </ul>
+      </div>
+      <DoctorSignature doctor="余貴華" />
+    </article>
+  </div>
+</Base>

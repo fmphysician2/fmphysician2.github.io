@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
+import ShareTool from '../components/ShareTool.astro';
 import LipidCalc from '../components/LipidCalc.astro';
 import DoctorSignature from '../components/DoctorSignature.astro';
 import { SITE, DOCTORS } from '../consts';
@@ -9,7 +10,7 @@ import { CHECKUP_UPDATED } from '../data/checkup';
 import '../styles/calc.css';
 
 const title = '膽固醇標準試算：我的 LDL、三酸甘油酯標準是多少？';
-const desc = '勾選疾病史與風險因子，查出自己屬於哪個心血管風險等級，以及對應的 LDL-C、non-HDL-C 與三酸甘油酯標準。';
+const desc = '勾選疾病史與風險因子，查出自己屬於哪個心血管風險等級，以及對應的低密度膽固醇（LDL-C）、non-HDL-C 與三酸甘油酯標準。';
 const url = `${SITE.url}/膽固醇標準試算/`;
 const pid = (n: string) => ({ '@id': `${SITE.url}/about/#${encodeURIComponent(n)}` });
 const schema = [
@@ -41,6 +42,7 @@ const schema = [
       <div class="prose">
         <p style="margin-top:20px">膽固醇標準因人而異，風險越高，標準越嚴格。填好下面的資料，就能看到自己的風險等級和對應標準。</p>
         <LipidCalc />
+        <ShareTool title="膽固醇標準試算" path="/膽固醇標準試算/" />
 
         <h2>各風險等級的膽固醇標準是多少？</h2>
         <div class="table-wrap"><table>

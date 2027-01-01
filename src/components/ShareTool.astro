@@ -1,0 +1,46 @@
+---
+// 轉傳試算工具：只分享網址，不帶任何填寫內容。
+// 「傳到 LINE」用 LINE 官方的分享網址，電腦和手機都能用。
+// 另一顆按鈕：手機開系統分享選單（Messenger 等），電腦則複製連結。
+// 電腦不開系統選單，因為 Windows 的分享視窗裡沒有 LINE 和 Messenger。
+import { SITE } from '../consts';
+const { title, path } = Astro.props;
+const url = encodeURI(SITE.url + path);
+---
+<div class="share">
+  <div class="share-txt"><strong>家人朋友也用得到</strong><small role="status">把這個小工具傳給他們，一起注意健康！</small></div>
+  <div class="share-btns">
+    <a class="share-main" href={`https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(url)}`} rel="noopener" target="_blank">傳到 LINE</a>
+    <button type="button" data-share-title={title} data-share-url={url} aria-live="polite">複製連結</button>
+  </div>
+</div>
+
+<script>
+  const phone = !!navigator.share && matchMedia('(pointer: coarse)').matches;
+  document.querySelectorAll<HTMLButtonElement>('.share button').forEach((b) => {
+    const note = b.closest('.share')!.querySelector('small')!;
+    if (phone) b.textContent = '其他方式';
+    b.addEventListener('click', async () => {
+      const url = b.dataset.shareUrl!, title = b.dataset.shareTitle!;
+      if (phone) {
+        try { await navigator.share({ title, url }); return; }
+        catch (e) { if ((e as Error).name === 'AbortError') return; }
+      }
+      try { await navigator.clipboard.writeText(url); b.textContent = '已複製'; setTimeout(() => { b.textContent = '複製連結'; }, 2500); }
+      catch { note.textContent = `請複製這個網址：${decodeURI(url)}`; }
+    });
+  });
+</script>
+
+<style>
+  .share{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;margin:0 0 2em;padding:18px 22px;border-radius:var(--radius);background:var(--accent-bg)}
+  .share-txt{min-width:0}
+  .share strong{display:block;font-size:1.08rem;line-height:1.5;color:var(--deep)}
+  .share small{display:block;font-size:.86rem;line-height:1.6;color:var(--ink-2);overflow-wrap:anywhere}
+  .share-btns{flex:none;display:flex;gap:10px}
+  .share-btns>*{flex:1 0 auto;min-width:7em;padding:10px 22px;border:1px solid var(--deep);border-radius:999px;background:var(--card);color:var(--deep);font:inherit;font-size:1rem;font-weight:700;line-height:1.5;text-align:center;text-decoration:none;white-space:nowrap;cursor:pointer;transition:.2s}
+  .share-btns .share-main{background:var(--deep);color:#fff}
+  .share-btns>*:hover{background:var(--accent-dark);border-color:var(--accent-dark);color:#fff}
+  .share-btns>*:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  @media (max-width:860px){.share{flex-direction:column;align-items:stretch;padding:16px 18px;text-align:center}.share-btns>*{padding:10px 12px}}
+</style>

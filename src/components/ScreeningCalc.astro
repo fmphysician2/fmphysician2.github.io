@@ -1,0 +1,65 @@
+---
+// 公費健檢與癌篩查詢。規則在 src/lib/screening.ts。只在讀者的瀏覽器判斷，不儲存、不上傳。
+const OPTIONS = [
+  ['smoke', '目前有吸菸'],
+  ['heavy', '吸菸史 20 包-年以上，仍在吸菸或戒菸未滿 15 年（例如每天 1 包、吸 20 年）'],
+  ['betel', '嚼檳榔（含已戒）'],
+  ['crc', '父母、子女或兄弟姊妹得過大腸癌'],
+  ['lung', '父母、子女或兄弟姊妹得過肺癌'],
+  ['indigenous', '原住民身分'],
+  ['polio', '罹患小兒麻痺'],
+];
+---
+<form class="calc" id="scr-calc" novalidate>
+  <p class="calc-title">填出生年和性別</p>
+  <div class="calc-grid">
+    <label>出生年（民國或西元）<input type="number" inputmode="numeric" name="born" min="1" max="2100" placeholder="65 或 1976" data-tip="請輸入民國或西元年，例如 65 或 1976" /></label>
+    <fieldset><legend>性別</legend>
+      <label><input type="radio" name="s-sex" value="m" /> 男</label>
+      <label><input type="radio" name="s-sex" value="f" /> 女</label>
+    </fieldset>
+  </div>
+  <details class="calc-fold"><summary>有吸菸、檳榔、家族史或特殊身分（選填）</summary>
+    <fieldset class="calc-checks" aria-label="選填條件">
+      {OPTIONS.map(([n, t]) => <label><input type="checkbox" name={n} /> <span>{t}</span></label>)}
+    </fieldset>
+  </details>
+  <div class="calc-out" aria-live="polite"><p class="calc-hint">填入出生年並選擇性別，就會列出符合年齡條件的項目。</p></div>
+  <div class="calc-foot">
+    <p class="calc-note">資料只在你的瀏覽器判斷，不儲存、不上傳。</p>
+    <button type="reset" class="chip">清除重填</button>
+  </div>
+</form>
+<script>
+  import { calcForm, need } from '../lib/calc-form';
+  import { screening, toYear, RULE_YEAR } from '../lib/screening';
+  const f = document.getElementById('scr-calc') as HTMLFormElement | null;
+  if (f) {
+    const out = f.querySelector('.calc-out')!;
+    const hint = out.innerHTML;
+    const year = Math.max(new Date().getFullYear(), RULE_YEAR);
+    const okYear = (v: number) => { const y = toYear(v); return Number.isInteger(v) && y >= 1912 && y <= year; };
+    const { el, num, radio, touched } = calcForm(f, { born: okYear });
+    const run = () => {
+      const v = num('born'), sex = radio('s-sex');
+      if (v === undefined || !sex) {
+        out.innerHTML = touched() ? need([v === undefined && '出生年', !sex && '性別']) : hint;
+        return;
+      }
+      const born = toYear(v), on = (n: string) => el(n).checked;
+      const r = screening({ born, sex, smoke: on('smoke'), heavy: on('heavy'), betel: on('betel'), crc: on('crc'), lung: on('lung'), indigenous: on('indigenous'), polio: on('polio') }, year);
+      const items = r.items.map((x) =>
+        `<li><div class="scr-head"><strong>${x.name}<span>${x.test}</span></strong><em>${x.freq}</em></div>`
+        + `<p>補助對象：${x.who}</p>${x.notes.map((n) => `<p>${n}</p>`).join('')}<a href="${x.href}">${x.link}</a></li>`).join('');
+      out.innerHTML =
+        (year > RULE_YEAR ? `<p class="calc-calm">這份規則是民國 ${RULE_YEAR - 1911} 年的版本，今年的規定可能已經更新，請向院所確認。</p>` : '')
+        + `<p class="calc-level">${r.items.length ? `符合年齡條件的有 ${r.items.length} 項` : '目前沒有符合年齡條件的項目'}</p>`
+        + `<p class="calc-why">民國 ${born - 1911} 年（${born}）出生，${sex === 'm' ? '男性' : '女性'}</p>`
+        + (items ? `<ul class="scr-list">${items}</ul>` : `<p class="calc-why">成人健檢從 30 歲開始${sex === 'f' ? '，子宮頸抹片從 25 歲開始' : ''}。</p>`)
+        + (r.maybe.length ? `<div class="scr-maybe"><p>有這些情況，還可能不同：</p><ul>${r.maybe.map((m) => `<li>${m}</li>`).join('')}</ul></div>` : '')
+        + (items ? '<p class="calc-calm scr-end">是否已經做過、現在能不能做，請帶健保卡向院所確認。</p>' : '');
+    };
+    f.addEventListener('input', run);
+    f.addEventListener('reset', () => setTimeout(run));
+  }
+</script>

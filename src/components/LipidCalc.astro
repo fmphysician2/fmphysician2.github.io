@@ -1,6 +1,7 @@
 ---
 // 血脂標準試算。判斷規則在 src/lib/lipid.ts。只在讀者的瀏覽器計算，不儲存、不上傳。
-const groups: { t: string; note?: string; items: string[][] }[] = [
+// fold：預設收合，點標題才展開
+const groups: { t: string; note?: string; fold?: boolean; items: string[][] }[] = [
   { t: '心臟與血管疾病', items: [
     ['mi1y', '一年內發生過心肌梗塞'],
     ['mi2', '心肌梗塞兩次以上'],
@@ -22,7 +23,7 @@ const groups: { t: string; note?: string; items: string[][] }[] = [
     ['smoke', '抽菸'],
     ['family', '早發性冠心病家族史（男性親屬 55 歲以下、女性親屬 65 歲以下發病）'],
   ] },
-  { t: '代謝症候群項目（五項符合三項以上）', note: 'HDL-C 偏低（男性低於 40、女性低於 50）和 TG 150 以上這兩項，會依上面填的數值自動計入，不用勾選。', items: [
+  { t: '代謝症候群項目（五項符合三項以上）', fold: true, note: 'HDL-C 偏低（男性低於 40、女性低於 50）和 TG 150 以上這兩項，會依上面填的數值自動計入，不用勾選。', items: [
     ['waist', '腰圍：男性 90 公分以上、女性 80 公分以上'],
     ['bp', '血壓 130/85 mmHg 以上，或正在服用高血壓藥'],
     ['glucose', '空腹血糖 100 mg/dL 以上，或正在服用糖尿病藥'],
@@ -37,19 +38,28 @@ const groups: { t: string; note?: string; items: string[][] }[] = [
       <label><input type="radio" name="sex" value="m" /> 男</label>
       <label><input type="radio" name="sex" value="f" /> 女</label>
     </fieldset>
-    <label>年齡<input type="number" inputmode="numeric" name="age" min="18" max="110" /></label>
-    <label>LDL-C 壞膽固醇<input type="number" inputmode="decimal" name="ldl" min="5" max="800" /></label>
-    <label>HDL-C 好膽固醇<input type="number" inputmode="decimal" name="hdl" min="5" max="200" /></label>
-    <label>TG 三酸甘油酯<input type="number" inputmode="decimal" name="tg" min="10" max="10000" /></label>
+    <label>年齡<input type="number" inputmode="numeric" name="age" data-tip="請輸入 18 到 110 歲" min="18" max="110" /></label>
+    <label>LDL-C 壞膽固醇<input type="number" inputmode="decimal" name="ldl" data-tip="單位是 mg/dL，例如 120" min="5" max="800" /></label>
+    <label>HDL-C 好膽固醇<input type="number" inputmode="decimal" name="hdl" data-tip="單位是 mg/dL，例如 50" min="5" max="200" /></label>
+    <label>TG 三酸甘油酯<input type="number" inputmode="decimal" name="tg" data-tip="單位是 mg/dL，例如 120" min="10" max="10000" /></label>
   </div>
   <p class="calc-title">2. 有的請打勾，沒有就留白</p>
-  {groups.map((g) => (
+  <p class="calc-calm">不確定的先不要勾，但結果可能低估，請帶報告和醫師確認。</p>
+  {groups.map((g) => g.fold ? (
+    <details class="calc-fold"><summary>{g.t}</summary>
+      <fieldset class="calc-checks" aria-label={g.t}>
+        {g.note && <p class="calc-hint" style="margin:2px 0 4px">{g.note}</p>}
+        {g.items.map(([n, t]) => <label><input type="checkbox" name={n} /> <span>{t}</span></label>)}
+      </fieldset>
+    </details>
+  ) : (
     <fieldset class="calc-checks"><legend>{g.t}</legend>
-      {g.note && <p class="calc-hint" style="margin:2px 0 4px">{g.note}</p>}
       {g.items.map(([n, t]) => <label><input type="checkbox" name={n} /> <span>{t}</span></label>)}
     </fieldset>
   ))}
   <div class="calc-out" aria-live="polite"><p class="calc-hint">選擇性別並填入年齡，就會顯示結果。</p></div>
+  {/* 手機版：結果不在畫面上時，在底部顯示目前等級。結果區本身已會播報，這裡對螢幕閱讀器隱藏 */}
+  <div class="calc-bar" hidden aria-hidden="true"><span></span><button type="button" tabindex="-1">看結果</button></div>
   <div class="calc-foot">
     <p class="calc-note">適用成人，單位為 mg/dL。數字只在你的瀏覽器計算，不儲存、不上傳。</p>
     <button type="reset" class="chip">清除重填</button>
@@ -57,22 +67,30 @@ const groups: { t: string; note?: string; items: string[][] }[] = [
 </form>
 <script>
   import { assess, TG_TARGET, TG_VERY_HIGH, type LipidInput } from '../lib/lipid';
+  import { calcForm, need } from '../lib/calc-form';
   const f = document.getElementById('lipid-calc') as HTMLFormElement | null;
   if (f) {
     const out = f.querySelector('.calc-out')!;
     const hint = out.innerHTML;
-    const num = (n: string) => {
-      const el = f.elements.namedItem(n) as HTMLInputElement;
-      const v = parseFloat(el.value);
-      return v >= +el.min && v <= +el.max ? v : undefined;
-    };
+    const { el, num, radio, touched } = calcForm(f);
+    const bar = f.querySelector<HTMLElement>('.calc-bar')!;
+    let ready = false, outSeen = false, formSeen = false;
+    const showBar = () => { bar.hidden = !(ready && formSeen && !outSeen); };
+    new IntersectionObserver(([e]) => { outSeen = e.isIntersecting; showBar(); }, { rootMargin: '-60px 0px -90px' }).observe(out);
+    new IntersectionObserver(([e]) => { formSeen = e.isIntersecting; showBar(); }).observe(f);
+    bar.querySelector('button')!.addEventListener('click', () => out.scrollIntoView({ block: 'center' }));
     const cmp = (v: number | undefined, t: number) =>
       v === undefined ? '' : v < t ? `你的數值 ${v}，在標準內` : `你的數值 ${v}，未在標準內`;
     const row = (k: string, v: string, s = '') => `<div class="calc-row"><span>${k}</span><strong>${v}</strong><em>${s}</em></div>`;
     const run = () => {
-      const sex = (f.elements.namedItem('sex') as RadioNodeList).value;
+      const sex = radio('sex');
       const age = num('age');
-      if (!sex || age === undefined) { out.innerHTML = hint; return; }
+      ready = !!sex && age !== undefined;
+      if (!sex || age === undefined) {
+        out.innerHTML = touched() ? need([!sex && '性別', age === undefined && '年齡'], '，填了就會顯示結果。') : hint;
+        showBar();
+        return;
+      }
       const input: Record<string, unknown> = { sex, age, ldl: num('ldl'), hdl: num('hdl'), tg: num('tg') };
       f.querySelectorAll<HTMLInputElement>('input[type=checkbox]').forEach((c) => { input[c.name] = c.checked; });
       const i = input as unknown as LipidInput;
@@ -87,10 +105,13 @@ const groups: { t: string; note?: string; items: string[][] }[] = [
         (r.level.nonHdl ? row('non-HDL-C 標準', `&lt; ${r.level.nonHdl}`, '總膽固醇減去 HDL-C') : '') +
         row('TG 標準', `&lt; ${TG_TARGET}`, cmp(i.tg, TG_TARGET)) +
         (r.tgExtra ? `<p class="calc-why">沒有心血管疾病與糖尿病、TG 達 ${TG_VERY_HIGH} 以上時，規定表另列的標準為 &lt; ${TG_VERY_HIGH}。</p>` : '') +
-        (missing.length ? `<p class="calc-why">還沒填 ${missing.join('、')}，風險因子可能少算。</p>` : '');
+        (missing.length ? `<p class="calc-why">還沒填 ${missing.join('、')}，風險因子可能少算。</p>` : '') +
+        (byCount && r.metItems.length < 3 && !['waist', 'bp', 'glucose', 'tgMed'].some((n) => el(n).checked)
+          ? '<p class="calc-why">「代謝症候群項目」還沒勾選，有符合的請展開填寫，風險等級可能更高。</p>' : '');
+      bar.querySelector('span')!.innerHTML = `目前：<strong>${r.level.name}</strong>　LDL-C 標準 <strong>&lt; ${r.level.ldl}</strong>`;
+      showBar();
     };
     f.addEventListener('input', run);
     f.addEventListener('reset', () => setTimeout(run));
-    f.addEventListener('submit', (e) => e.preventDefault());
   }
 </script>
