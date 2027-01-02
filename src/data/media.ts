@@ -73,3 +73,28 @@ export const MEDIA: MediaItem[] = [
   { date: '2026-01-11', outlet: LTN, title: '健康網》毋通！1顆釋迦280大卡卻連嗑4顆 醫授不爆卡吃法', url: 'https://health.ltn.com.tw/article/breakingnews/5301107', doctors: ['陳爰邑'], post: '' },
   { date: '2025-11-20', outlet: LTN, title: '健康網》想打日版流感疫苗？醫：在台打就好！這時間接種才有防護力', url: 'https://health.ltn.com.tw/article/breakingnews/5252262', doctors: ['余貴華', '陳爰邑'], post: '' },
 ];
+
+// 受邀節目（Podcast）。和新聞引用分開算。新增時在 PODCASTS 最上方加一筆，
+// 關於我們、媒體報導頁最下方、首頁跑馬燈（最新 4 集）都會自動更新。
+// title 照節目原標題；date 用台灣時間；兩個平台沒有的那個留空字串。
+export type Podcast = {
+  date: string; show: string; minutes: number; title: string;
+  doctors: ('余貴華' | '陳爰邑')[]; apple: string; spotify: string;
+};
+export const PODCASTS: Podcast[] = [
+  { date: '2025-09-08', show: '美學診聊室', minutes: 22, title: 'EP.302｜睡不著就靠安眠藥？這些生活習慣，讓你一覺到天亮！ ft.家醫科陳爰邑醫師', doctors: ['陳爰邑'], apple: 'https://podcasts.apple.com/tw/podcast/id1618729242?i=1000725496457', spotify: 'https://open.spotify.com/episode/08asadrN78neLG8plOGq9I' },
+  { date: '2025-09-01', show: '美學診聊室', minutes: 22, title: 'EP.301｜減重減過頭，也會導致骨質疏鬆？！ ft.家醫科陳爰邑醫師', doctors: ['陳爰邑'], apple: 'https://podcasts.apple.com/tw/podcast/id1618729242?i=1000724361686', spotify: 'https://open.spotify.com/episode/49ltN6QA1lMeVLLzG29jpb' },
+  { date: '2025-07-19', show: '寶貝萱言', minutes: 40, title: '談兒童肥胖(家醫科醫師-陳爰邑 )', doctors: ['陳爰邑'], apple: 'https://podcasts.apple.com/tw/podcast/id1604183020?i=1000725115785', spotify: 'https://open.spotify.com/episode/32oIfm4deE4gn5hgJJ2exQ' },
+  { date: '2025-04-12', show: '寶貝萱言', minutes: 38, title: '小手病菌大麻煩-腸病毒(家庭醫學科醫師-陳爰邑)', doctors: ['陳爰邑'], apple: 'https://podcasts.apple.com/tw/podcast/id1558025852?i=1000705244191', spotify: 'https://open.spotify.com/episode/2bVEIRKlZ1oEVLWpTrPiXA' },
+];
+export const podcastUrl = (p: Podcast) => p.apple || p.spotify;
+// 短標題：拿掉集數和來賓名，跑馬燈用
+export const podcastShort = (p: Podcast) => p.title.replace(/^EP\.\d+｜/, '').replace(/\s*(ft\.|[（(][^（()）]*醫師).*$/, '');
+// 結構化資料；@id 各頁相同，搜尋引擎才知道是同一集
+export const podcastSchema = (p: Podcast, doctorId: (name: string) => string) => ({
+  '@type': 'PodcastEpisode', '@id': podcastUrl(p), name: p.title, url: podcastUrl(p),
+  ...(p.apple && p.spotify ? { sameAs: p.spotify } : {}),
+  datePublished: p.date, timeRequired: `PT${p.minutes}M`, inLanguage: 'zh-Hant-TW',
+  partOfSeries: { '@type': 'PodcastSeries', name: p.show },
+  contributor: p.doctors.map((d) => ({ '@id': doctorId(d) })),
+});

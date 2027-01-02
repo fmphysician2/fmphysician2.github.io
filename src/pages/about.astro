@@ -3,13 +3,15 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import FollowUs from '../components/FollowUs.astro';
 import { SITE, DOCTORS } from '../consts';
-import { MEDIA, OUTLETS } from '../data/media';
+import PodcastList from '../components/PodcastList.astro';
+import { MEDIA, OUTLETS, PODCASTS } from '../data/media';
 
 // 每位醫師段落只列本人最新 5 篇媒體引用，完整清單在 /media/。
 const latestMedia = (name: string) =>
   MEDIA.filter((m) => (m.doctors as string[]).includes(name))
     .sort((a, b) => b.date.localeCompare(a.date))
     .slice(0, 5);
+const podcastsOf = (name: string) => PODCASTS.filter((p) => (p.doctors as string[]).includes(name));
 // 每位醫師一句「本人名字＋媒體引用篇數」，讓搜尋引擎與 AI 摘要能把報導歸到正確的醫師。
 // 篇數與媒體名稱都從 media.ts 自動算出，新增報導後會自動更新。
 const mediaSummary = (name: string) => {
@@ -65,6 +67,13 @@ const schema = [{
               ))}
             </ul>
             <p><a href="/media/">完整媒體報導清單 →</a></p>
+            {podcastsOf(d.name).length > 0 && (
+              <>
+                <p style="margin-bottom:.2em">受邀節目</p>
+                <p style="margin-bottom:.4em">{d.name}醫師受邀擔任 Podcast 節目來賓，共 {podcastsOf(d.name).length} 集：</p>
+                <PodcastList list={podcastsOf(d.name)} />
+              </>
+            )}
           </section>
         ))}
 

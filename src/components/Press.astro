@@ -2,7 +2,7 @@
 // 首頁「媒體報導引用」。篇數、媒體名稱與標題都取自 data/media.ts，新增報導時會自動更新。
 // 標題列會自己緩慢往左捲，滑鼠移上去、手指碰到或鍵盤選到就停，也可以自己左右滑。
 // 沒有 JavaScript 或系統關閉動畫效果時，就是一排可以左右滑的卡片。
-import { MEDIA } from '../data/media';
+import { MEDIA, PODCASTS, podcastShort } from '../data/media';
 const outlets = [...new Set(MEDIA.map((m) => m.outlet))]
   .map((n) => ({ n, c: MEDIA.filter((m) => m.outlet === n).length })).sort((a, b) => b.c - a.c);
 // 全部報導中最新的 3 篇一定會出現，再把每家媒體補到 2 篇，最後依日期排，才不會整排都是同一家。
@@ -24,20 +24,24 @@ for (const o of [...outlets].reverse()) add(sorted.filter((m) => m.outlet === o.
 latest.sort((a, b) => b.date.localeCompare(a.date));
 // 卡片上已經寫了媒體名稱，標題開頭的「健康網》」就不重複
 const short = (t: string) => t.replace(/^健康網》/, '');
+// 每 2 則報導後面插 1 集節目（最新 4 集），節目日期較舊，不靠日期排；點進去是 Spotify
+const row = latest.map((m) => ({ tag: m.outlet.split(' ')[0], text: short(m.title), url: m.url }));
+[...PODCASTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4)
+  .forEach((p, i) => row.splice(Math.min(i * 3 + 2, row.length), 0, { tag: 'Podcast', text: podcastShort(p), url: p.spotify || p.apple }));
 ---
 <section class="press" aria-labelledby="press-title">
   <div class="wrap press-head">
-    <h2 id="press-title"><strong>{MEDIA.length}</strong> 篇媒體報導引用</h2>
+    <h2 id="press-title"><strong>{MEDIA.length}</strong> 篇媒體報導引用{PODCASTS.length > 0 && <span class="press-pod">・<strong>{PODCASTS.length}</strong> 集節目專訪</span>}</h2>
     <a class="sec-more" href="/media/">看全部 →</a>
     <p>{outlets.map((o) => <span>{o.n}</span>)}</p>
     <button type="button" class="press-stop" aria-label="暫停捲動" hidden>
       <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path class="i-stop" d="M3 2h3v10H3zM8 2h3v10H8z"/><path class="i-go" d="M3.500 1.500v11l8.500-5.500z"/></svg>
     </button>
   </div>
-  <div class="press-run" tabindex="0" role="region" aria-label="最新報導標題，可左右捲動">
+  <div class="press-run" tabindex="0" role="region" aria-label="最新報導與節目標題，可左右捲動">
     <ul>
-      {latest.map((m) => (
-        <li><a href={m.url} rel="noopener" target="_blank"><b>{m.outlet.split(' ')[0]}</b>{short(m.title)}</a></li>
+      {row.map((m) => (
+        <li><a href={m.url} rel="noopener" target="_blank"><b>{m.tag}</b>{m.text}</a></li>
       ))}
     </ul>
   </div>
@@ -110,6 +114,7 @@ const short = (t: string) => t.replace(/^健康網》/, '');
     .press-head{gap:12px}
     .press h2{flex:1;font-size:min(1.3rem,5.6vw);white-space:nowrap}
     .press h2 strong{font-size:min(1.95rem,8.4vw)}
+    .press-pod{display:none}
     /* 媒體名稱已經寫在每則標題前面 */
     .press-head p{display:none}
     .press-run{margin-top:10px}

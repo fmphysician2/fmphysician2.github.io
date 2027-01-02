@@ -1,6 +1,6 @@
 ---
 import { SITE, LINKS, SAME_AS, DOCTORS } from '../consts';
-import { MEDIA } from '../data/media';
+import { MEDIA, PODCASTS, podcastUrl } from '../data/media';
 import '../styles/global.css';
 
 interface Props {
@@ -29,8 +29,10 @@ const newsRef = (m: (typeof MEDIA)[number]) => ({
   datePublished: m.date,
 });
 const orgSubjectOf = withMedia ? { subjectOf: MEDIA.map(newsRef) } : {};
+const podRef = (p: (typeof PODCASTS)[number]) => ({ '@type': 'PodcastEpisode', '@id': podcastUrl(p), name: p.title, url: podcastUrl(p), datePublished: p.date });
+const by = (name: string) => (m: { doctors: string[] }) => m.doctors.includes(name);
 const docSubjectOf = (name: string) =>
-  withMedia ? { subjectOf: MEDIA.filter((m) => (m.doctors as string[]).includes(name)).map(newsRef) } : {};
+  withMedia ? { subjectOf: [...MEDIA.filter(by(name)).map(newsRef), ...PODCASTS.filter(by(name)).map(podRef)] } : {};
 
 // 文章頁傳入該篇作者；其餘頁面（首頁、分類、關於）沒有單一作者，列出兩位。
 const authorMeta = author ?? `${DOCTORS.余貴華.entityLine}、${DOCTORS.陳爰邑.entityLine}`;

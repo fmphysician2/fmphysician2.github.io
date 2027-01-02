@@ -1,0 +1,27 @@
+---
+// 受邀節目清單：關於我們與媒體報導頁共用。資料在 data/media.ts 的 PODCASTS。
+import type { Podcast } from '../data/media';
+const { list } = Astro.props as { list: Podcast[] };
+---
+<ul class="pods">
+  {list.map((p) => (
+    <li>
+      <span class="pod-title">{p.title}</span>
+      <span class="pod-meta">Podcast《{p.show}》，{p.date.replaceAll('-', '/')}，{p.minutes} 分鐘</span>
+      <span class="pod-links">
+        {p.apple && <a href={p.apple} rel="noopener" target="_blank" aria-label={`在 Apple Podcasts 收聽：${p.title}`}>Apple Podcasts</a>}
+        {p.spotify && <a href={p.spotify} rel="noopener" target="_blank" aria-label={`在 Spotify 收聽：${p.title}`}>Spotify</a>}
+      </span>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .pods{margin-top:0}
+  .pods li{margin-bottom:.9em}
+  .pod-title{font-weight:500}
+  .pod-meta{display:block;font-size:.8rem;color:var(--ink-3)}
+  .pod-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .pod-links a{padding:5px 14px;border-radius:999px;background:var(--accent-bg);color:var(--accent-dark);font-size:.85rem;text-decoration:none}
+  .pod-links a:hover{background:var(--accent-line)}
+</style>

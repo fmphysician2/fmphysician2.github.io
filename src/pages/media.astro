@@ -3,7 +3,8 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import { SITE } from '../consts';
-import { MEDIA, OUTLETS } from '../data/media';
+import PodcastList from '../components/PodcastList.astro';
+import { MEDIA, OUTLETS, PODCASTS, podcastSchema } from '../data/media';
 
 const posts = await getCollection('posts', ({ data }) => !data.draft);
 const postBySlug = new Map(posts.map((p) => [p.data.slug ?? p.id, p]));
@@ -25,7 +26,7 @@ for (const m of items) {
 const groups = OUTLETS.map((o) => ({ ...o, list: items.filter((m) => m.outlet === o.key) })).filter((g) => g.list.length);
 const pubOf = (name: string) => OUTLETS.find((o) => o.key === name)!;
 
-const desc = `${SITE.name}余貴華醫師與陳爰邑醫師的衛教內容，獲自由時報、TVBS、三立新聞網、ETtoday 等媒體引用報導的清單，共 ${items.length} 篇。`;
+const desc = `${SITE.name}余貴華醫師與陳爰邑醫師的衛教內容，獲自由時報、TVBS、三立新聞網、ETtoday 等媒體引用報導的清單，共 ${items.length} 篇，另有受邀擔任來賓的 Podcast 節目 ${PODCASTS.length} 集。`;
 const schema = [{
   '@type': 'CollectionPage',
   name: `媒體報導｜${SITE.name}`,
@@ -33,6 +34,7 @@ const schema = [{
   url: `${SITE.url}/media/`,
   isPartOf: { '@id': `${SITE.url}/#website` },
   about: { '@id': `${SITE.url}/#organization` },
+  hasPart: PODCASTS.map((p) => podcastSchema(p, physicianId)),
   mainEntity: {
     '@type': 'ItemList',
     numberOfItems: items.length,
@@ -58,7 +60,7 @@ const schema = [{
     <article class="article">
       <h1>媒體報導</h1>
       <div class="prose">
-        <p>以下是媒體引用余貴華醫師、陳爰邑醫師衛教內容的報導，依 TVBS、三立新聞、自由健康網、ETtoday 等媒體分類，各類依日期由新到舊排列。標題為媒體原標題。</p>
+        <p>以下是媒體引用余貴華醫師、陳爰邑醫師衛教內容的報導，依 TVBS、三立新聞、自由健康網、ETtoday 等媒體分類，各類依日期由新到舊排列。標題為媒體原標題。受邀擔任來賓的 <a href="#受邀節目">Podcast 節目</a>列在最後。</p>
       </div>
       {groups.map((g) => (
         <section>
@@ -82,6 +84,10 @@ const schema = [{
           </ol>
         </section>
       ))}
+      <section id="受邀節目">
+        <h2>受邀節目<span class="media-count">（{PODCASTS.length} 集）</span></h2>
+        <div class="prose"><PodcastList list={PODCASTS} /></div>
+      </section>
     </article>
   </div>
 </Base>

@@ -20,7 +20,7 @@
 ## 兩位醫師
 
 - **[余貴華醫師](https://fmphysician2.github.io/about/#余貴華)**：家庭醫學專科醫師、肥胖症專科醫師，專長慢性病與代謝管理、心血管風險評估。獲健保署糖尿病品質卓越獎 4 次、自 111 年度起連續 4 年獲健保署糖尿病合併初期慢性腎臟病品質獎勵，衛教內容獲媒體引用 10 篇以上。
-- **[陳爰邑醫師](https://fmphysician2.github.io/about/#陳爰邑)**：家庭醫學專科醫師，專長家庭感染防護、兒童常見疾病、婦女健康，衛教內容獲媒體引用 30 篇以上。
+- **[陳爰邑醫師](https://fmphysician2.github.io/about/#陳爰邑)**：家庭醫學專科醫師，專長家庭感染防護、兒童常見疾病、婦女健康，衛教內容獲媒體引用 30 篇以上，並受邀擔任 Podcast 節目《美學診聊室》《寶貝萱言》來賓。
 
 文章由一位醫師撰文、另一位醫師審閱。衛教內容曾獲自由時報健康網、TVBS、三立新聞網、ETtoday 等[媒體引用 40 篇以上](https://fmphysician2.github.io/media/)。
 
@@ -64,7 +64,7 @@ npm run dev     # 瀏覽器開 http://localhost:4321
 src/
 ├── consts.ts              ← 網站設定、醫師資料
 ├── data/guides.ts         ← 文章分類（主題）
-├── data/media.ts          ← 媒體報導清單
+├── data/media.ts          ← 媒體報導與受邀節目清單
 ├── content.config.ts      ← 文章欄位規則
 ├── content/posts/         ← 文章，一篇一個 .md
 │   └── _範本.md           ← 複製這個開始寫
