@@ -1,0 +1,36 @@
+---
+// 「關於我們」開頭的經歷地圖。文字是網頁文字，不畫在圖裡：電腦版疊在左上方海面，手機版列在圖下方。
+---
+<figure class="jr">
+  <div class="jr-map">
+    <img src="/images/journey.webp" width="1872" height="1248" alt="台灣北部地圖：余貴華醫師與陳爰邑醫師從台北到桃園執業的路線" />
+    <span class="jr-tp" aria-hidden="true">台北</span>
+    <span class="jr-ty" aria-hidden="true">桃園</span>
+  </div>
+  <dl>
+    <div><dt>台北</dt>
+      <dd><b>2007–2014</b><span>國立陽明大學醫學系<small>（今國立陽明交通大學）</small></span></dd>
+      <dd><b>2014–2019</b><span>台北榮民總醫院</span></dd></div>
+    <div><dt>桃園</dt><dd><b>2019–</b><span>執業至今</span></dd></div>
+  </dl>
+</figure>
+
+<style>
+  .jr{position:relative;margin:22px 0 0}
+  .jr-map{position:relative;overflow:hidden;border-radius:var(--radius);container-type:inline-size}
+  .jr img{display:block;width:100%;height:auto}
+  .jr-map span{position:absolute;font-size:max(15px,3.1cqw);font-weight:800;line-height:1;letter-spacing:.08em;color:var(--deep);white-space:nowrap}
+  .jr-tp{left:68%;top:46.5%}
+  .jr-ty{left:27.4%;top:76.5%;transform:translateX(-50%);font-size:max(18px,4cqw)!important}
+  .jr dl{position:absolute;left:4%;top:6%;margin:0;font-size:.88rem;line-height:1.55;color:var(--deep)}
+  .jr dl div+div{margin-top:8px}
+  .jr dt{font-size:1rem;font-weight:800;letter-spacing:.08em}
+  .jr dd{display:flex;gap:12px;margin:0}
+  .jr dd b{flex:none;width:6.2em;white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
+  .jr dd small{display:block;font-size:.8rem;color:var(--ink-2)}
+  @media (max-width:760px){
+    .jr dl{position:static;margin-top:14px;font-size:.95rem}
+    .jr dl div+div{margin-top:10px}
+    .jr dd small{font-size:.85rem}
+  }
+</style>
