@@ -3,7 +3,7 @@ title: CGM連續血糖監測是什麼？不用扎針就能驗血糖嗎？
 slug: CGM連續血糖監測原理與應用
 answer: CGM是一種貼在皮膚上的感測器，能不扎針持續追蹤血糖趨勢與三大核心指標。
 doctor: 余貴華
-pillar: P1
+topics: [控糖代謝]
 pubDate: 2026-02-12
 tags:
   - CGM

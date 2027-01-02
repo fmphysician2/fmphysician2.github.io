@@ -3,7 +3,7 @@ title: 週纖達猛健樂瘦不下來？GLP1R基因變異可能是原因
 slug: GLP1基因變異減重效果
 answer: Nature研究發現，帶有GLP1R基因變異rs10305420的人，使用GLP-1類藥物減重效果較好。
 doctor: 余貴華
-pillar: P5
+topics: [控糖代謝]
 pubDate: 2026-05-29
 tags:
   - GLP1R

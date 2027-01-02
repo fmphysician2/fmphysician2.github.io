@@ -3,7 +3,7 @@ title: 治頻尿的藥也能治手汗？Oxybutynin老藥新用一次看懂
 slug: 手汗症Oxybutynin老藥新用
 answer: 治療頻尿的老藥Oxybutynin做成外用藥水，能攔截交感神經訊號，用來治療手汗症。
 doctor: 陳爰邑
-pillar: P4
+topics: [皮膚保養]
 pubDate: 2026-06-22
 tags:
   - 手汗症

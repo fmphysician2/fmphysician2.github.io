@@ -3,7 +3,7 @@ title: 糖尿病患者心臟衰竭風險怎麼評估？NT-proBNP新切點77.3
 slug: DM-Heart糖尿病心臟衰竭預測模型
 answer: 馬偕跨院團隊的DM-Heart研究發現，NT-proBNP以77.3 pg/mL為切點就能預測糖尿病患者的心衰竭風險。
 doctor: 余貴華
-pillar: P1
+topics: [血壓血脂]
 pubDate: 2026-06-26
 tags:
   - DM-Heart

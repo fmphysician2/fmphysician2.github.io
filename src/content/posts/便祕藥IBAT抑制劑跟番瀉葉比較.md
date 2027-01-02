@@ -3,7 +3,7 @@ title: 便祕藥怎麼選？Elobixibat（IBAT抑制劑）跟番瀉葉差在哪�
 slug: 便祕藥IBAT抑制劑跟番瀉葉比較
 answer: Elobixibat是IBAT抑制劑，抑制膽酸回收改善慢性便祕，日本52週試驗顯示效果不會隨時間減弱。
 doctor: 余貴華
-pillar: P5
+topics: [日常保健]
 pubDate: 2026-07-10
 tags:
   - 便祕

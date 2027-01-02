@@ -3,7 +3,7 @@ title: 心血管風險評估，載脂蛋白ApoB是什麼？跟LDL-C差在哪？
 slug: ApoB載脂蛋白心血管風險評估
 answer: ApoB反映致動脈粥狀硬化脂蛋白的顆粒數量，可補足LDL-C無法呈現的殘餘心血管風險。
 doctor: 余貴華
-pillar: P5
+topics: [血壓血脂]
 pubDate: 2026-03-27
 tags:
   - ApoB

@@ -3,7 +3,7 @@ title: 抽血也能評估脂肪肝？FIB-4指數怎麼算，哪些人該篩檢�
 slug: FIB4指數評估肝纖維化
 answer: FIB-4指數是一種抽血就能初步評估肝纖維化風險的工具，凡有代謝風險因子的人都建議篩檢，超過1.3代表風險偏高。
 doctor: 余貴華
-pillar: P1
+topics: [肝臟保健]
 pubDate: 2026-01-22
 updatedDate: 2026-09-18
 tags:

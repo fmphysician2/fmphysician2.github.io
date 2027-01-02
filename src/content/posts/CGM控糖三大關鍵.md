@@ -3,7 +3,7 @@ title: 2026 CGM衛教指南：控糖三大關鍵是什麼？
 slug: CGM控糖三大關鍵
 answer: 中華民國糖尿病衛教學會2026年CGM手冊指出，進餐頻率、進食順序與速度是控糖三大關鍵。
 doctor: 余貴華
-pillar: P1
+topics: [控糖代謝]
 pubDate: 2026-07-24
 tags:
   - CGM

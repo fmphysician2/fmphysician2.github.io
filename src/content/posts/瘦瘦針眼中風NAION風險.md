@@ -3,7 +3,7 @@ title: 台灣首例打瘦瘦針眼中風，發生機會有多少？三個安全�
 slug: 瘦瘦針眼中風NAION風險
 answer: FDA認為GLP-1類藥物可能增加眼中風的罕見風險，並非確定造成失明，使用者應循正規管道並留意單眼視力變化。
 doctor: 陳爰邑
-pillar: P4
+topics: [控糖代謝]
 pubDate: 2026-11-16
 tags:
   - 瘦瘦針

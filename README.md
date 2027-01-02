@@ -8,7 +8,7 @@
 
 | 內容 | 可以做什麼 |
 |---|---|
-| [衛教文章](https://fmphysician2.github.io/archive/) | 100 篇以上，涵蓋慢性病與代謝管理、預防篩檢、全家防疫、用藥與保健，每篇開頭先給一句話結論 |
+| [衛教文章](https://fmphysician2.github.io/archive/) | 100 篇以上，涵蓋控糖代謝、血壓血脂、感冒流感、公費補助、飲食迷思、皮膚保養、婦女健康等 11 類，每篇開頭先給一句話結論 |
 | [健檢報告紅字判讀](https://fmphysician2.github.io/健檢紅字/) | 血糖、膽固醇、肝指數、腎功能、尿酸、BMI 與代謝症候群的判讀標準和下一步 |
 | [公費健檢與癌症篩檢資格查詢](https://fmphysician2.github.io/公費健檢查詢/) | 輸入出生年和性別，列出符合年齡條件的成人健檢、B、C 型肝炎與六種癌症篩檢，依 2027 年 1 月 1 日生效的規定 |
 | [個人膽固醇標準試算](https://fmphysician2.github.io/膽固醇標準試算/) | 依疾病史與風險因子，查出自己的心血管風險等級和低密度膽固醇（LDL-C）標準 |
@@ -45,7 +45,7 @@
 1. 複製 `src/content/posts/_範本.md`
 2. 檔名改成你要的網址，用中文、不含問號
    例：`兒童塗氟補助幾歲免費.md` → 網址 `/兒童塗氟補助幾歲免費/`
-3. 填上方欄位，寫內文
+3. 填上方欄位，寫內文。`topics` 是分類，第一個為主要分類；沒填或填錯，發布會停下來提醒
 4. `draft: true` 改成 `draft: false`
 5. 雙擊 `發布網站.bat`
 
@@ -62,13 +62,15 @@ npm run dev     # 瀏覽器開 http://localhost:4321
 
 ```
 src/
-├── consts.ts              ← 網站設定、醫師資料、文章分類
+├── consts.ts              ← 網站設定、醫師資料
+├── data/guides.ts         ← 文章分類（主題）
+├── data/media.ts          ← 媒體報導清單
 ├── content.config.ts      ← 文章欄位規則
 ├── content/posts/         ← 文章，一篇一個 .md
 │   └── _範本.md           ← 複製這個開始寫
 ├── components/            ← 頁首、文章卡、醫師署名、側欄
 ├── layouts/Base.astro     ← 每頁共用的 head 與頁尾
-└── pages/                 ← 首頁、文章頁、分類頁、關於、搜尋
+└── pages/                 ← 首頁、文章頁、主題頁、關於、搜尋
 
 public/images/             ← 圖片
 ```

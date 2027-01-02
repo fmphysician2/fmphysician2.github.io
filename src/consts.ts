@@ -18,7 +18,7 @@ export const SITE = {
 
 // 網站的主要內容。llms.txt、llms-full.txt 與首頁結構化資料共用，README.md 的「網站有什麼」要一起改。
 export const FEATURES = [
-  { name: '衛教文章', path: '/archive/', text: '慢性病與代謝管理、預防篩檢、全家防疫、用藥與保健等主題，每篇開頭先給一句話結論。' },
+  { name: '衛教文章', path: '/archive/', text: '控糖代謝、血壓血脂、感冒流感、公費補助、飲食迷思、皮膚保養、婦女健康等 11 類，每篇開頭先給一句話結論。' },
   { name: '健檢報告紅字判讀', path: '/健檢紅字/', text: '血糖、膽固醇、肝指數、腎功能、尿酸、BMI 與代謝症候群的判讀標準和下一步。' },
   { name: '公費健檢與癌症篩檢資格查詢', path: '/公費健檢查詢/', text: '輸入出生年和性別，列出符合年齡條件的成人健檢、B、C 型肝炎與六種癌症篩檢，依 2027 年 1 月 1 日生效的規定。' },
   { name: '個人膽固醇標準試算', path: '/膽固醇標準試算/', text: '依疾病史與風險因子，查出自己的心血管風險等級和低密度膽固醇（LDL-C）標準。' },
@@ -64,8 +64,8 @@ export interface Doctor {
   school: { name: string; alternateName: string[] }; // schema.org alumniOf：name 放現名，alternateName 放畢業時校名
   award: string[];         // 專業獎項，schema.org award
   avatar: string;          // 個人頭像路徑，署名區與 schema.org image 共用
-  mainPillars: string[];   // 主要撰寫分類
-  subPillars: string[];    // 次要撰寫分類
+  mainTopics: string[];    // 主要撰寫分類，名稱同 data/guides.ts
+  subTopics: string[];     // 也會寫到的分類
 }
 
 export const DOCTORS: Record<DoctorKey, Doctor> = {
@@ -89,8 +89,8 @@ export const DOCTORS: Record<DoctorKey, Doctor> = {
       '自 111 年度起連續 4 年獲健保署糖尿病合併初期慢性腎臟病品質獎勵',
     ],
     avatar: '/images/doctors/余貴華.webp',
-    mainPillars: ['P1', 'P5'],
-    subPillars: ['P2'],
+    mainTopics: ['控糖代謝', '血壓血脂', '腎臟保健'],
+    subTopics: ['肝臟保健', '日常保健'],
   },
   陳爰邑: {
     key: '陳爰邑',
@@ -109,8 +109,8 @@ export const DOCTORS: Record<DoctorKey, Doctor> = {
     school: { name: '國立陽明交通大學', alternateName: ['國立陽明大學'] },
     award: ['糖尿病品質卓越獎醫師', '糖尿病合併初期慢性腎臟病品質獎勵'],
     avatar: '/images/doctors/陳爰邑.webp',
-    mainPillars: ['P3', 'P6'],
-    subPillars: ['P2', 'P4', 'P7'],
+    mainTopics: ['感冒流感', '感染防疫', '婦女健康', '皮膚保養'],
+    subTopics: ['飲食迷思', '公費補助', '日常保健', '肝臟保健'],
   },
 };
 
@@ -122,38 +122,9 @@ export function otherDoctor(writer: DoctorKey): Doctor {
 }
 
 // -------------------------------------------------------------
-// 文章分類。每篇文章歸在一個分類下，同分類的文章會自動互相連結。
-// -------------------------------------------------------------
-export interface Pillar {
-  id: string;
-  name: string;
-  slug: string;
-  description: string;
-}
-
-export const PILLARS: Pillar[] = [
-  { id: 'P1', slug: '慢性病與代謝管理', name: '慢性病與代謝管理',
-    description: '糖尿病、高血壓、高血脂、體重與代謝指標的長期管理，以及門診最常被問的用藥與數值判讀。' },
-  { id: 'P2', slug: '預防與篩檢', name: '預防與篩檢',
-    description: '成人健檢、癌症篩檢、疫苗與各項政府補助資源，什麼年紀該做什麼、哪些是免費的。' },
-  { id: 'P3', slug: '全家防疫日常', name: '全家防疫日常',
-    description: '流感、腸病毒、新冠與各種家庭常見傳染病的判斷、照護與隔離原則。' },
-  { id: 'P4', slug: '藥物與保健常識', name: '藥物與保健常識',
-    description: '常用藥、指示用藥與保健食品的正確使用方式，以及常見的交互作用與迷思。' },
-  { id: 'P5', slug: '新知解碼', name: '新知解碼',
-    description: '把新的研究、指引與治療進展翻成病人聽得懂的話，說明它到底改變了什麼。' },
-  { id: 'P6', slug: '婦女健康', name: '婦女健康',
-    description: '婦科常見問題、孕期與更年期照護，以及女性特有的篩檢與風險評估。' },
-  { id: 'P7', slug: '皮膚與外觀保養', name: '皮膚與外觀保養',
-    description: '痘痘、環境接觸性皮膚炎等常見膚況的成因與居家保養原則，以及其他與外觀保養相關的衛教資訊。' },
-];
-
-export const PILLAR_MAP = Object.fromEntries(PILLARS.map((p) => [p.id, p]));
-
-// -------------------------------------------------------------
 // 主題清單：顯示在文章下方，取代「同分類最新 3 篇」。
 // slugs 依閱讀順序排列（填文章 frontmatter 的 slug，沒有 slug 就填檔名）。
-// 每篇只放進一組；不屬於任何一組的文章，下方仍顯示原本的同分類清單。
+// 每篇只放進一組；不屬於任何一組的文章，下方顯示同分類最新 3 篇。
 // 〈糖尿病品質獎勵雙獲肯定〉刻意不放進任何一組。
 // -------------------------------------------------------------
 export interface Topic {

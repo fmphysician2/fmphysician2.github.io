@@ -3,7 +3,7 @@ title: 高血壓新藥Baxdrostat是什麼？難治型高血壓多了新選擇
 slug: Baxdrostat高血壓新藥
 answer: Baxdrostat是首款醛固酮合成酶抑制劑，臨床試驗顯示能有效降低難治型高血壓患者的收縮壓。
 doctor: 余貴華
-pillar: P5
+topics: [血壓血脂]
 pubDate: 2026-06-12
 tags:
   - Baxdrostat

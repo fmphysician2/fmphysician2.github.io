@@ -1,4 +1,5 @@
-// 媒體報導清單。新增報導時，在陣列最上方加一筆即可，頁面會依日期自動排序。
+// 媒體報導清單。新增報導時，在 MEDIA 最上方加一筆即可；媒體報導頁、首頁跑馬燈、篇數與醫師介紹頁都會自動更新。
+// 第一次出現的媒體，要先在 OUTLETS 加一行，否則建置會失敗並提醒。
 // post：對應的網站文章 slug（檔名，不含 .md）；沒有對應文章就留空字串。
 // 只收錄確實引用余貴華或陳爰邑醫師的報導；客座醫師的文章、身分標示有誤的報導不收錄。
 // 每次更新這份清單，都要一併檢查 README.md 的引用篇數（開頭總數「媒體引用 40 篇以上」、余貴華醫師那一行「媒體引用 10 篇以上」、陳爰邑醫師那一行「媒體引用 30 篇以上」這類寫法）與媒體名稱是否需要更新。
@@ -16,6 +17,14 @@ const LTN = '自由時報 自由健康網';
 const TVBS = 'TVBS';
 const SETN = '三立新聞網';
 const ETT = 'ETtoday 健康雲';
+
+// 媒體名稱與網址；順序就是媒體報導頁的顯示順序，short 用在醫師介紹頁。
+export const OUTLETS = [
+  { key: LTN, short: '自由時報健康網', heading: '自由時報 自由健康網', pub: '自由時報', url: 'https://www.ltn.com.tw/' },
+  { key: TVBS, short: 'TVBS', heading: 'TVBS', pub: 'TVBS', url: 'https://www.tvbs.com.tw/' },
+  { key: SETN, short: '三立新聞網', heading: '三立新聞網 SETN', pub: '三立新聞網', url: 'https://www.setn.com/' },
+  { key: ETT, short: 'ETtoday', heading: 'ETtoday 健康雲', pub: 'ETtoday 新聞雲', url: 'https://www.ettoday.net/' },
+];
 
 export const MEDIA: MediaItem[] = [
   { date: '2026-12-08', outlet: TVBS, title: '吃補鐵軟糖能治經痛？有效靠這2招！補鐵隨餐喝「2飲料」最雷', url: 'https://health.tvbs.com.tw/regimen/368002', doctors: ['陳爰邑'], post: '補鐵軟糖經痛缺鐵' },

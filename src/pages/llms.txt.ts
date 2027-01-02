@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { GUIDES } from '../data/guides';
-import { SITE, DOCTORS, PILLARS, PILLAR_MAP, FEATURES } from '../consts';
+import { SITE, DOCTORS, FEATURES } from '../consts';
 
 // llms.txt：給大型語言模型看的網站索引。
 export const GET: APIRoute = async () => {
@@ -25,11 +25,11 @@ export const GET: APIRoute = async () => {
   lines.push('- 所有數字均標註來源機構與年份。');
   lines.push('- 內容為衛教與日常保養資訊，非個別診斷建議。', '');
 
-  for (const p of PILLARS) {
-    const inPillar = posts.filter((x) => x.data.pillar === p.id);
-    if (!inPillar.length) continue;
-    lines.push(`## ${p.name}`, '', `${p.description}`, '');
-    for (const x of inPillar) {
+  for (const g of GUIDES) {
+    const list = posts.filter((x) => x.data.topics[0] === g.name);
+    if (!list.length) continue;
+    lines.push(`## ${g.name}`, '', g.intro, '');
+    for (const x of list) {
       lines.push(`- [${x.data.title}](${SITE.url}/${x.data.slug ?? x.id}/)：${x.data.answer}（${DOCTORS[x.data.doctor].entityLine}，${x.data.pubDate.toISOString().slice(0, 10)}）`);
     }
     lines.push('');

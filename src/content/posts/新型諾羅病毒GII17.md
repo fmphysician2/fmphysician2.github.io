@@ -3,7 +3,7 @@ title: 腸胃炎激增！新型諾羅病毒GII.17是什麼，傳染力變強了�
 slug: 新型諾羅病毒GII17
 answer: GII.17已成國內諾羅病毒主要流行型別，傳染力比GII.4更強，嘔吐與發燒比例略高，但嚴重度沒有增加。
 doctor: 陳爰邑
-pillar: P3
+topics: [感冒流感]
 pubDate: 2026-10-01
 tags:
   - 諾羅病毒

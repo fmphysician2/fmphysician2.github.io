@@ -3,7 +3,7 @@ title: 亞洲人的脂蛋白Lp(a)標準需要更嚴格嗎？長庚5萬人數據�
 slug: 亞洲人Lpa脂蛋白標準
 answer: 長庚醫院團隊分析逾5萬人發現，台灣人Lp(a)超過30 mg/dL，心血管風險就明顯上升，門檻比美國AHA指引的50 mg/dL更低。
 doctor: 余貴華
-pillar: P5
+topics: [血壓血脂]
 pubDate: 2026-10-16
 tags:
   - 脂蛋白Lp(a)

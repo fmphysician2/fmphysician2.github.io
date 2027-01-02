@@ -1,11 +1,12 @@
 ---
 // 「從主題開始看」：首頁與各主題頁下方共用。current 傳入目前主題，會標示出來。
 import { GUIDES } from '../data/guides';
+const cards = GUIDES.filter((g) => g.card);
 import TopicIcon from './TopicIcon.astro';
 const { current = null } = Astro.props;
 ---
 <ul class="guides">
-  {GUIDES.map((g) => (
+  {cards.map((g) => (
     <li><a href={`/主題/${g.name}/`} aria-current={current === g.name ? 'page' : undefined}>
       <span class="g-ico"><TopicIcon name={g.name} /></span>
       <strong>{g.name}</strong><small>{g.note}</small>

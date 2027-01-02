@@ -3,7 +3,7 @@ title: 家裡人輪流感冒？當心是RSV，大人沒事卻可能把病毒帶�
 slug: 家人輪流感冒RSV
 answer: RSV靠飛沫與手接觸傳播，大人症狀輕微卻可能把病毒帶回家，一歲以下嬰兒、長者與心肺慢性病患者是重症高風險族群。
 doctor: 陳爰邑
-pillar: P3
+topics: [感冒流感]
 pubDate: 2026-11-12
 tags:
   - RSV

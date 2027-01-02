@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve, basename } from 'node:path';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import { SITE, PILLARS } from './src/consts.ts';
+import { SITE } from './src/consts.ts';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const POSTS_DIR = resolve(HERE, 'src/content/posts');
@@ -50,7 +50,7 @@ function readPosts() {
 
     out.push({
       slug: field(fm, 'slug') ?? basename(file, '.md'),
-      pillar: field(fm, 'pillar'),
+      topics: (field(fm, 'topics') ?? '').replace(/[[\]]/g, '').split(',').map((t) => t.trim()).filter(Boolean),
       date,
     });
   }
@@ -73,12 +73,9 @@ function buildLastmodMap() {
   // 首頁：最新一篇文章的日期（新增文章確實會改變首頁內容）
   map.set(`${SITE.url}/`, newest(posts));
 
-  // 分類頁：該分類最新一篇的日期。沒有文章的分類不設。
-  for (const pillar of PILLARS) {
-    const inPillar = posts.filter((p) => p.pillar === pillar.id);
-    if (inPillar.length > 0) {
-      map.set(`${SITE.url}/pillar/${pillar.slug}/`, newest(inPillar));
-    }
+  // 主題頁：該主題最新一篇的日期
+  for (const t of new Set(posts.flatMap((p) => p.topics))) {
+    map.set(`${SITE.url}/主題/${t}/`, newest(posts.filter((p) => p.topics.includes(t))));
   }
 
   // /about/ 這類靜態頁不設 lastmod —— 寧可留空，也不要給假日期。
@@ -90,7 +87,7 @@ function buildLastmodMap() {
 // -------------------------------------------------------------
 function checkInternalLinks() {
   const slugs = new Set(readPosts().map((p) => p.slug));
-  const fixed = /^(about|media|archive|pillar|images|主題|健檢紅字|健康試算|BMI計算|代謝症候群計算|公費健檢查詢|膽固醇標準試算)(\/|$)/;
+  const fixed = /^(about|media|archive|images|主題|健檢紅字|健康試算|BMI計算|代謝症候群計算|公費健檢查詢|膽固醇標準試算)(\/|$)/;
   const bad = [];
   for (const file of readdirSync(POSTS_DIR).filter((f) => f.endsWith('.md') && !f.startsWith('_'))) {
     const raw = readFileSync(join(POSTS_DIR, file), 'utf8');
@@ -109,6 +106,16 @@ export default defineConfig({
   site: SITE.url,
   trailingSlash: 'always',
   build: { format: 'directory' },
+  // 2027-01 分類改成和主題同一套，舊的分類網址轉到最接近的新頁面
+  redirects: {
+    '/pillar/慢性病與代謝管理': '/主題/控糖代謝/',
+    '/pillar/預防與篩檢': '/主題/公費補助/',
+    '/pillar/全家防疫日常': '/主題/感冒流感/',
+    '/pillar/藥物與保健常識': '/主題/日常保健/',
+    '/pillar/新知解碼': '/archive/',
+    '/pillar/婦女健康': '/主題/婦女健康/',
+    '/pillar/皮膚與外觀保養': '/主題/皮膚保養/',
+  },
   integrations: [
     sitemap({
       // robots.txt 已 Disallow /search/，sitemap 就不該再列，否則兩邊訊號矛盾。

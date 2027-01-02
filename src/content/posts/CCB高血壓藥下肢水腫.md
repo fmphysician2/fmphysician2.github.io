@@ -3,7 +3,7 @@ title: 高血壓藥CCB下肢水腫怎麼辦？認識原因與四個月觀察期
 slug: CCB高血壓藥下肢水腫
 answer: 服用CCB類降血壓藥出現下肢水腫，與劑量、用藥時間有關，好發於用藥後前四個月。
 doctor: 余貴華
-pillar: P1
+topics: [血壓血脂]
 pubDate: 2026-04-17
 tags:
   - 鈣離子通道阻斷劑

@@ -3,7 +3,7 @@ title: 吃膽固醇藥全身痠痛？新機轉藥物Bempedoic acid不影響肌�
 slug: Bempedoic酸新機轉膽固醇藥
 answer: Bempedoic acid是新一代口服降膽固醇藥物，因活化機制避開肌肉，較不易引起痠痛。
 doctor: 陳爰邑
-pillar: P5
+topics: [血壓血脂]
 pubDate: 2026-03-10
 tags:
   - Bempedoic acid

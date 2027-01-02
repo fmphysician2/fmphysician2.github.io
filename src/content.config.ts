@@ -1,5 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { GUIDES } from './data/guides';
 
 // 文章欄位規則。底線開頭的檔案（例如範本）不會被讀取。
 const posts = defineCollection({
@@ -13,7 +14,14 @@ const posts = defineCollection({
       .max(75, '摘要太長，請控制在 40–60 字'),
 
     doctor: z.enum(['余貴華', '陳爰邑']),
-    pillar: z.enum(['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7']),
+
+    // 分類，名稱見 src/data/guides.ts。第一個是主要分類，可再加其他適合的主題。
+    topics: z.array(z.string()).default([]).superRefine((v, ctx) => {
+      const names = GUIDES.map((g) => g.name);
+      const bad = v.find((t) => !names.includes(t));
+      if (!v.length) ctx.addIssue({ code: 'custom', message: `還沒寫分類，請加上 topics，可以填：${names.join('、')}` });
+      else if (bad) ctx.addIssue({ code: 'custom', message: `沒有「${bad}」這個分類，可以填：${names.join('、')}` });
+    }),
 
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),

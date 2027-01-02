@@ -3,7 +3,7 @@ title: 胰島素阻抗也可以驗？認識HOMA-IR指數
 slug: 胰島素阻抗HOMA-IR
 answer: 血糖看的是結果，胰島素阻抗看的是過程，臨床可用HOMA-IR公式估算細胞對胰島素的敏感度。
 doctor: 余貴華
-pillar: P1
+topics: [控糖代謝]
 pubDate: 2026-08-28
 tags:
   - 胰島素阻抗

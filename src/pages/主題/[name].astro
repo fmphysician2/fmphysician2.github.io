@@ -4,13 +4,13 @@ import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
 import GuideCards from '../../components/GuideCards.astro';
 import { SITE, DOCTORS } from '../../consts';
-import { GUIDES } from '../../data/guides';
+import { GUIDES, guideSlugs } from '../../data/guides';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts', ({ data }) => !data.draft);
   return GUIDES.map((g) => ({
     params: { name: g.name },
-    props: { g, list: [...new Set(g.slugs)].map((s) => {
+    props: { g, list: guideSlugs(g, posts).map((s) => {
       const p = posts.find((x) => (x.data.slug ?? x.id) === s);
       if (!p) throw new Error(`主題指南「${g.name}」：找不到文章「${s}」`);
       return { slug: s, ...p.data };
@@ -54,7 +54,7 @@ const schema = [
       ))}
     </ol>
 
-    <h2 class="sec-title"><span class="hl">接著看</span></h2>
+    {rest.length > 0 && <h2 class="sec-title"><span class="hl">接著看</span></h2>}
     <ul class="g-rest">
       {rest.map((p: any) => (
         <li><h3><a href={`/${p.slug}/`}>{p.title}</a></h3><p>{p.answer}</p></li>

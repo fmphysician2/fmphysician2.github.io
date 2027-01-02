@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Sidebar from '../components/Sidebar.astro';
+import { topicCounts } from '../data/guides';
 import CheckupCards from '../components/CheckupCards.astro';
 import PostCard from '../components/PostCard.astro';
 import ToolCards from '../components/ToolCards.astro';
@@ -20,8 +21,7 @@ const LATEST = 5;
 const latest = posts.slice(0, LATEST);
 const hasMore = posts.length > LATEST;
 
-const counts: Record<string, number> = {};
-for (const p of posts) counts[p.data.pillar] = (counts[p.data.pillar] ?? 0) + 1;
+const counts = topicCounts(posts);
 
 // 告訴搜尋引擎與 AI：這個網站除了文章，還有判讀與查詢工具
 const features = {

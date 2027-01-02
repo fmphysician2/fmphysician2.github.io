@@ -3,7 +3,7 @@ title: EVE止痛藥的成分是什麼？認識布洛芬NSAID的健康風險
 slug: EVE止痛藥成分風險
 answer: EVE止痛藥含布洛芬等NSAID成分，長期或過量服用可能增加腎臟與心血管負擔。
 doctor: 陳爰邑
-pillar: P4
+topics: [感冒流感]
 pubDate: 2026-03-30
 tags:
   - EVE止痛藥

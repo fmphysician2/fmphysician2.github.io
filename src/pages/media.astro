@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import { SITE } from '../consts';
-import { MEDIA } from '../data/media';
+import { MEDIA, OUTLETS } from '../data/media';
 
 const posts = await getCollection('posts', ({ data }) => !data.draft);
 const postBySlug = new Map(posts.map((p) => [p.data.slug ?? p.id, p]));
@@ -19,15 +19,8 @@ const items = [...MEDIA].sort((a, b) => b.date.localeCompare(a.date));
 const fmt = (d: string) => d.replaceAll('-', '/');
 const physicianId = (name: string) => `${SITE.url}/about/#${encodeURIComponent(name)}`;
 
-// 依媒體分組；順序即頁面顯示順序。
-const OUTLETS = [
-  { key: '自由時報 自由健康網', heading: '自由時報 自由健康網', pub: '自由時報', url: 'https://www.ltn.com.tw/' },
-  { key: 'TVBS', heading: 'TVBS', pub: 'TVBS', url: 'https://www.tvbs.com.tw/' },
-  { key: '三立新聞網', heading: '三立新聞網 SETN', pub: '三立新聞網', url: 'https://www.setn.com/' },
-  { key: 'ETtoday 健康雲', heading: 'ETtoday 健康雲', pub: 'ETtoday 新聞雲', url: 'https://www.ettoday.net/' },
-];
 for (const m of items) {
-  if (!OUTLETS.some((o) => o.key === m.outlet)) throw new Error(`media.ts：未知媒體「${m.outlet}」`);
+  if (!OUTLETS.some((o) => o.key === m.outlet)) throw new Error(`media.ts：未知媒體「${m.outlet}」，請先在 OUTLETS 加一行`);
 }
 const groups = OUTLETS.map((o) => ({ ...o, list: items.filter((m) => m.outlet === o.key) })).filter((g) => g.list.length);
 const pubOf = (name: string) => OUTLETS.find((o) => o.key === name)!;

@@ -1,6 +1,5 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { PILLAR_MAP } from '../consts';
 
 export const GET: APIRoute = async () => {
   const posts = await getCollection('posts', ({ data }) => !data.draft);
@@ -11,7 +10,7 @@ export const GET: APIRoute = async () => {
       a: p.data.answer,
       u: `/${p.data.slug ?? p.id}/`,
       d: p.data.doctor,
-      p: PILLAR_MAP[p.data.pillar].name,
+      p: p.data.topics[0],
       g: p.data.tags,
       c: p.data.cover ?? null,
       y: p.data.pubDate.toISOString().slice(0, 10),

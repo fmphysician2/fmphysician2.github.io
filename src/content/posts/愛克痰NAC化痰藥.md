@@ -3,7 +3,7 @@ title: 愛克痰是什麼藥？NAC化痰藥一定要泡水喝嗎？
 slug: 愛克痰NAC化痰藥
 answer: 愛克痰是一種常見的NAC化痰藥，能讓濃痰變稀，更容易咳出，並非止咳藥。
 doctor: 陳爰邑
-pillar: P4
+topics: [感冒流感]
 pubDate: 2026-02-09
 tags:
   - 愛克痰

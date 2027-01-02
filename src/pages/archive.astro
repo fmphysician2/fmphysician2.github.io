@@ -3,7 +3,8 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Sidebar from '../components/Sidebar.astro';
-import { SITE, PILLAR_MAP } from '../consts';
+import { topicCounts } from '../data/guides';
+import { SITE } from '../consts';
 
 // 全站文章一頁列完。首頁只放最新 20 篇（見 pages/index.astro），
 // 這頁是所有文章的樞紐：讀者回顧舊文、爬蟲一次取得全部連結都靠它。
@@ -11,8 +12,7 @@ import { SITE, PILLAR_MAP } from '../consts';
 const posts = (await getCollection('posts', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
-const counts: Record<string, number> = {};
-for (const p of posts) counts[p.data.pillar] = (counts[p.data.pillar] ?? 0) + 1;
+const counts = topicCounts(posts);
 
 // 依年份分組，超過一年份時才顯示年份標題
 const groups = new Map<number, typeof posts>();
@@ -76,14 +76,13 @@ const schema = [
               {showYear && <p class="arc-year">{year} 年</p>}
               <ul class="arc">
                 {list.map((p) => {
-                  const pillar = PILLAR_MAP[p.data.pillar];
                   return (
                     <li>
                       <a class="arc-row" href={`/${p.data.slug ?? p.id}/`}>
                         <time class="arc-date" datetime={p.data.pubDate.toISOString()}>
                           {p.data.pubDate.toLocaleDateString('zh-TW', { month: '2-digit', day: '2-digit' })}
                         </time>
-                        <span class="arc-pillar">{pillar.name}</span>
+                        <span class="arc-pillar">{p.data.topics[0]}</span>
                         <span class="arc-title">{p.data.title}</span>
                       </a>
                     </li>

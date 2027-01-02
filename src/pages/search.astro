@@ -2,10 +2,10 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Sidebar from '../components/Sidebar.astro';
+import { topicCounts } from '../data/guides';
 import { getCollection } from 'astro:content';
 const posts = await getCollection('posts', ({ data }) => !data.draft);
-const counts: Record<string, number> = {};
-for (const p of posts) counts[p.data.pillar] = (counts[p.data.pillar] ?? 0) + 1;
+const counts = topicCounts(posts);
 ---
 <Base title="搜尋" description="搜尋站內衛教文章。" noindex={true}>
   <Hero slot="hero" compact={true} />

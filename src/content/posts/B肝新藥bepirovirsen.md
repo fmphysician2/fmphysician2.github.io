@@ -3,7 +3,7 @@ title: B型肝炎新藥 bepirovirsen 是什麼？有機會功能性治癒嗎？
 slug: B肝新藥bepirovirsen
 answer: B肝新藥賀舒肝（bepirovirsen）是皮下注射劑，併用口服藥最長24週，試驗中約每5人有1人可達功能性治癒。
 doctor: 余貴華
-pillar: P5
+topics: [肝臟保健]
 pubDate: 2026-12-28
 tags:
   - B型肝炎

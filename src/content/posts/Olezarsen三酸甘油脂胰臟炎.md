@@ -3,7 +3,7 @@ title: 三酸甘油脂太高也會胰臟炎？新藥Olezarsen核准治療
 slug: Olezarsen三酸甘油脂胰臟炎
 answer: FDA於2026年6月核准Olezarsen，是全球第一個經臨床試驗證實能同時降低三酸甘油脂並降低急性胰臟炎風險的療法。
 doctor: 余貴華
-pillar: P5
+topics: [血壓血脂]
 pubDate: 2026-08-21
 tags:
   - 三酸甘油脂

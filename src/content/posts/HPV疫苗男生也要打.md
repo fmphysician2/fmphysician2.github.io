@@ -3,7 +3,7 @@ title: HPV疫苗只有女生要打嗎？男生也該接種的原因與公費資�
 slug: HPV疫苗男生也要打
 answer: HPV病毒不分性別都會感染，男生接種疫苗同樣能有效預防多種癌症與生殖器疣。
 doctor: 陳爰邑
-pillar: P2
+topics: [公費補助]
 pubDate: 2026-03-05
 updatedDate: 2026-09-10
 tags:

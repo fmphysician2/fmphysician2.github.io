@@ -5,15 +5,23 @@
 import { MEDIA } from '../data/media';
 const outlets = [...new Set(MEDIA.map((m) => m.outlet))]
   .map((n) => ({ n, c: MEDIA.filter((m) => m.outlet === n).length })).sort((a, b) => b.c - a.c);
-// 每家媒體取最新 2 篇，再依日期排，才不會整排都是同一家。
+// 全部報導中最新的 3 篇一定會出現，再把每家媒體補到 2 篇，最後依日期排，才不會整排都是同一家。
 // 同一件事常有兩三家報導，對應同一篇文章的只取一則，避免標題重複。篇數少的媒體先選，才不會被擠掉。
 const seen = new Set<string>();
 const sorted = [...MEDIA].sort((a, b) => b.date.localeCompare(a.date));
-const latest = [...outlets].reverse().flatMap((o) => {
-  const pick = sorted.filter((m) => m.outlet === o.n && (!m.post || !seen.has(m.post))).slice(0, 2);
-  pick.forEach((m) => m.post && seen.add(m.post));
-  return pick;
-}).sort((a, b) => b.date.localeCompare(a.date));
+const latest: typeof MEDIA = [];
+const add = (list: typeof MEDIA, max: number) => {
+  let n = 0;
+  for (const m of list) {
+    if (n >= max) break;
+    if (latest.includes(m) || (m.post && seen.has(m.post))) continue;
+    latest.push(m); n++;
+    if (m.post) seen.add(m.post);
+  }
+};
+add(sorted, 3);
+for (const o of [...outlets].reverse()) add(sorted.filter((m) => m.outlet === o.n), 2 - latest.filter((m) => m.outlet === o.n).length);
+latest.sort((a, b) => b.date.localeCompare(a.date));
 // 卡片上已經寫了媒體名稱，標題開頭的「健康網》」就不重複
 const short = (t: string) => t.replace(/^健康網》/, '');
 ---

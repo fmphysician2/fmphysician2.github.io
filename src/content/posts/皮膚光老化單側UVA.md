@@ -3,7 +3,7 @@ title: 皮膚光老化是什麼？一張臉為何能看出兩個世界的UVA傷�
 slug: 皮膚光老化單側UVA
 answer: 單側皮膚光老化是長期單側曝曬UVA造成的皮膚老化差異，UVA能穿透玻璃直達真皮層。
 doctor: 陳爰邑
-pillar: P7
+topics: [皮膚保養]
 pubDate: 2026-07-27
 tags:
   - 皮膚光老化

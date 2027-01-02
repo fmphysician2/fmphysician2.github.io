@@ -1,11 +1,11 @@
 ---
-import { PILLARS, LINKS } from '../consts';
+import { LINKS } from '../consts';
+import { GUIDES } from '../data/guides';
 // search：首頁的搜尋框放在「最新文章」下方，側欄就不重複。
 const { counts = {}, current = null, search = true } = Astro.props;
 
-// 只顯示有文章的分類。沒有文章的分類不會產生頁面（見 pages/pillar/[pillar].astro），
-// 全部列出來會連到 404，而且一排「0」看起來像網站還沒做完。
-const visiblePillars = PILLARS.filter((p) => (counts[p.id] ?? 0) > 0);
+// 沒有文章的分類不列出來，一排「0」看起來像網站還沒做完。
+const topics = GUIDES.filter((g) => (counts[g.name] ?? 0) > 0);
 ---
 <aside class="side">
   {search && (
@@ -26,10 +26,10 @@ const visiblePillars = PILLARS.filter((p) => (counts[p.id] ?? 0) > 0);
         <span>全部文章</span>
         <span class="n">{Object.values(counts).reduce((a: number, b: any) => a + b, 0)}</span>
       </a>
-      {visiblePillars.map((p) => (
-        <a href={`/pillar/${p.slug}/`} aria-current={current === p.id ? 'page' : undefined}>
-          <span>{p.name}</span>
-          <span class="n">{counts[p.id]}</span>
+      {topics.map((g) => (
+        <a href={`/主題/${g.name}/`} aria-current={current === g.name ? 'page' : undefined}>
+          <span>{g.name}</span>
+          <span class="n">{counts[g.name]}</span>
         </a>
       ))}
     </nav>

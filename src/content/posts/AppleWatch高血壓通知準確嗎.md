@@ -3,7 +3,7 @@ title: Apple Watch高血壓通知準確嗎？沒收到通知不代表血壓正�
 slug: AppleWatch高血壓通知準確嗎
 answer: JAMA研究指出，Apple Watch高血壓通知擅長抓出高血壓，但沒收到通知不代表血壓正常。
 doctor: 余貴華
-pillar: P2
+topics: [血壓血脂]
 pubDate: 2026-05-15
 tags:
   - AppleWatch

@@ -1,10 +1,9 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import FollowUs from '../components/FollowUs.astro';
-import { SITE, DOCTORS, PILLAR_MAP } from '../consts';
-import { MEDIA } from '../data/media';
+import { SITE, DOCTORS } from '../consts';
+import { MEDIA, OUTLETS } from '../data/media';
 
 // 每位醫師段落只列本人最新 5 篇媒體引用，完整清單在 /media/。
 const latestMedia = (name: string) =>
@@ -13,27 +12,14 @@ const latestMedia = (name: string) =>
     .slice(0, 5);
 // 每位醫師一句「本人名字＋媒體引用篇數」，讓搜尋引擎與 AI 摘要能把報導歸到正確的醫師。
 // 篇數與媒體名稱都從 media.ts 自動算出，新增報導後會自動更新。
-const OUTLET_LABEL: Record<string, string> = {
-  '自由時報 自由健康網': '自由時報健康網',
-  'TVBS': 'TVBS',
-  '三立新聞網': '三立新聞網',
-  'ETtoday 健康雲': 'ETtoday',
-};
 const mediaSummary = (name: string) => {
   const list = MEDIA.filter((m) => (m.doctors as string[]).includes(name));
-  const outlets = Object.keys(OUTLET_LABEL)
-    .filter((o) => list.some((m) => m.outlet === o))
-    .map((o) => OUTLET_LABEL[o]);
+  const outlets = OUTLETS.filter((o) => list.some((m) => m.outlet === o.key)).map((o) => o.short);
   const joined = outlets.join('、');
   const gap = /[A-Za-z]$/.test(joined) ? ' ' : ''; // 英文媒體名結尾時空一格，例如「ETtoday 引用」
   return `${name}醫師的衛教內容曾獲${joined}${gap}引用 ${list.length} 篇，以下為最新 5 篇：`;
 };
 const pageTitle = `關於${Object.values(DOCTORS).map((d) => `${d.name}醫師`).join('、')}`;
-
-// 沒有文章的分類不會產生頁面，所以撰寫領域只在該分類真的有文章時才連結，
-// 否則顯示為純文字。這樣既不會產生 404，也保留「編輯範圍」的宣示。
-const posts = await getCollection('posts', ({ data }) => !data.draft);
-const hasPosts = new Set(posts.map((p) => p.data.pillar));
 
 const desc = `${SITE.name}是一對家醫科醫師夫妻檔，目前在桃園執業。`;
 const schema = [{
@@ -65,16 +51,8 @@ const schema = [{
             <div class="tags" style="margin:0 0 1.15em">{d.expertise.map((e: string) => <span class="tag">{e}</span>)}</div>
             <p>
               主要撰寫領域：
-              {d.mainPillars.map((id, i) => (
-                <>{i > 0 && '、'}{hasPosts.has(id)
-                  ? <a href={`/pillar/${PILLAR_MAP[id].slug}/`}>{PILLAR_MAP[id].name}</a>
-                  : PILLAR_MAP[id].name}</>
-              ))}
-              {d.subPillars.length > 0 && <>，並涵蓋 {d.subPillars.map((id, i) => (
-                <>{i > 0 && '、'}{hasPosts.has(id)
-                  ? <a href={`/pillar/${PILLAR_MAP[id].slug}/`}>{PILLAR_MAP[id].name}</a>
-                  : PILLAR_MAP[id].name}</>
-              ))}。</>}
+              {d.mainTopics.map((t, i) => <>{i > 0 && '、'}<a href={`/主題/${t}/`}>{t}</a></>)}，並涵蓋
+              {d.subTopics.map((t, i) => <>{i > 0 && '、'}<a href={`/主題/${t}/`}>{t}</a></>)}。
             </p>
             <p style="margin-bottom:.2em">媒體引用</p>
             <p style="margin-bottom:.4em">{mediaSummary(d.name)}</p>

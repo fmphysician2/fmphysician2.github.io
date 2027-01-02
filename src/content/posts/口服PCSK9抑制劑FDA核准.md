@@ -3,7 +3,7 @@ title: FDA核准首款口服PCSK9抑制劑，跟針劑相比效果如何？
 slug: 口服PCSK9抑制劑FDA核准
 answer: FDA已核准首款口服PCSK9抑制劑，臨床試驗顯示能降低56%至59%的壞膽固醇LDL。
 doctor: 余貴華
-pillar: P5
+topics: [血壓血脂]
 pubDate: 2026-07-31
 tags:
   - PCSK9
