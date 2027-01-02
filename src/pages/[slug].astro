@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Icon from '../components/Icon.astro';
 import DoctorSignature from '../components/DoctorSignature.astro';
-import { SITE, DOCTORS, DISCLAIMER, TOPICS, otherDoctor } from '../consts';
+import { SITE, DOCTORS, doctorHref, DISCLAIMER, TOPICS, otherDoctor } from '../consts';
 import { extractFaqs, questionFaqs } from '../lib/faq';
 
 export async function getStaticPaths() {
@@ -109,7 +109,7 @@ if (faqs.length > 0) {
       <h1>{d.title}</h1>
       <div class="article-meta">
         <time datetime={d.pubDate.toISOString()}>{dateStr}</time>
-        <span>撰文：<a class="meta-author" href={`/about/#${doc.name}`}>{doc.name}醫師</a>｜審閱：<a class="meta-author" href={`/about/#${reviewer.name}`}>{reviewer.name}醫師</a></span>
+        <span>撰文：<a class="meta-author" href={doctorHref(doc.key)}>{doc.name}醫師</a>｜審閱：<a class="meta-author" href={doctorHref(reviewer.key)}>{reviewer.name}醫師</a></span>
         <a href={`/主題/${main}/`}>{main}</a>
         {d.updatedDate && <span>更新於 {d.updatedDate.toLocaleDateString('zh-TW')}</span>}
       </div>

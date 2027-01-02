@@ -1,27 +1,12 @@
 ---
+// 「關於我們」總覽。學經歷、媒體引用與節目在醫師個人頁（pages/about/[doctor].astro）。
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Journey from '../components/Journey.astro';
+import DoctorCards from '../components/DoctorCards.astro';
 import FollowUs from '../components/FollowUs.astro';
 import { SITE, DOCTORS } from '../consts';
-import PodcastList from '../components/PodcastList.astro';
-import { MEDIA, OUTLETS, PODCASTS } from '../data/media';
 
-// 每位醫師段落只列本人最新 3 篇媒體引用，完整清單在 /media/。
-const latestMedia = (name: string) =>
-  MEDIA.filter((m) => (m.doctors as string[]).includes(name))
-    .sort((a, b) => b.date.localeCompare(a.date))
-    .slice(0, 3);
-const podcastsOf = (name: string) => PODCASTS.filter((p) => (p.doctors as string[]).includes(name));
-// 每位醫師一句「本人名字＋媒體引用篇數」，讓搜尋引擎與 AI 摘要能把報導歸到正確的醫師。
-// 篇數與媒體名稱都從 media.ts 自動算出，新增報導後會自動更新。
-const mediaSummary = (name: string) => {
-  const list = MEDIA.filter((m) => (m.doctors as string[]).includes(name));
-  const outlets = OUTLETS.filter((o) => list.some((m) => m.outlet === o.key)).map((o) => o.short);
-  const joined = outlets.join('、');
-  const gap = /[A-Za-z]$/.test(joined) ? ' ' : ''; // 英文媒體名結尾時空一格，例如「ETtoday 引用」
-  return `${name}醫師的衛教內容曾獲${joined}${gap}引用 ${list.length} 篇，以下為最新 3 篇：`;
-};
 const pageTitle = `關於${Object.values(DOCTORS).map((d) => `${d.name}醫師`).join('、')}`;
 
 const desc = `${SITE.name}是一對家醫科醫師夫妻檔，目前在桃園執業。`;
@@ -34,7 +19,7 @@ const schema = [{
   mainEntity: { '@id': `${SITE.url}/#organization` },
 }];
 ---
-<Base title={pageTitle} description={desc} schema={schema} withMedia={true}>
+<Base title={pageTitle} description={desc} schema={schema}>
   <Hero slot="hero" compact={true} />
   <div class="wrap" style="padding:24px 0 56px;max-width:820px">
     <article class="article">
@@ -43,72 +28,8 @@ const schema = [{
         <p>{SITE.name}是一對家醫科醫師夫妻檔，目前在桃園執業。</p>
       </div>
       <Journey />
+      <DoctorCards full />
       <FollowUs stack />
-      <div class="prose">
-
-        {Object.values(DOCTORS).map((d) => (
-          <section id={d.name} class="doc">
-            <div class="doc-head">
-              <img src={d.avatar} width="112" height="112" alt={`${d.entityLine}大頭照`} loading="lazy" />
-              <div>
-                <h2>{d.name} 醫師</h2>
-                <p><strong>{d.entityLine}</strong><span class="bar">｜</span><span class="job">{d.jobTitle}</span></p>
-              </div>
-            </div>
-            <dl class="doc-cv">
-              <div><dt>專科</dt><dd>{d.training.map((t: string) => <span>{t}</span>)}</dd></div>
-              <div><dt>學歷</dt><dd><span>{d.alumniOf}醫學系</span></dd></div>
-              <div><dt>獲獎</dt><dd>{d.award.map((a: string) => <span>{a}</span>)}</dd></div>
-              <div><dt>專長</dt><dd class="tags">{d.expertise.map((e: string) => <span class="tag">{e}</span>)}</dd></div>
-              <div><dt>撰寫領域</dt><dd><span>
-              {d.mainTopics.map((t, i) => <>{i > 0 && '、'}<a href={`/主題/${t}/`}>{t}</a></>)}，並涵蓋
-              {d.subTopics.map((t, i) => <>{i > 0 && '、'}<a href={`/主題/${t}/`}>{t}</a></>)}。
-              </span></dd></div>
-            </dl>
-            <h3>媒體引用</h3>
-            <p style="margin-bottom:.4em">{mediaSummary(d.name)}</p>
-            <ul class="doc-media">
-              {latestMedia(d.name).map((m) => (
-                <li><a href={m.url} rel="noopener" target="_blank">{m.title}</a><span class="doc-media-meta">{m.outlet}，{m.date.replaceAll('-', '/')}</span></li>
-              ))}
-            </ul>
-            <p><a href="/media/">完整媒體報導清單 →</a></p>
-            {podcastsOf(d.name).length > 0 && (
-              <>
-                <h3>受邀節目</h3>
-                <p style="margin-bottom:.4em">{d.name}醫師受邀擔任 Podcast 節目來賓，共 {podcastsOf(d.name).length} 集：</p>
-                <PodcastList list={podcastsOf(d.name)} />
-              </>
-            )}
-          </section>
-        ))}
-      </div>
     </article>
   </div>
 </Base>
-
-<style>
-  .doc{margin-top:2.4em}
-  .doc + .doc{margin-top:4em}
-  .doc-head{display:flex;align-items:center;gap:18px;margin-bottom:18px}
-  .doc-head img{flex:none;width:96px;height:96px;margin:0;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--accent-line)}
-  .doc-head h2{margin:0 0 4px;padding:0}
-  .doc-head p{margin:0;line-height:1.6}
-  .doc-cv{margin:0;border-top:1px solid var(--line)}
-  .doc-cv>div{display:flex;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
-  .doc-cv dt{flex:none;width:4.6em;font-weight:700;color:var(--deep)}
-  .doc-cv dd{flex:1;margin:0}
-  .doc-cv dd:not(.tags)>span{display:block}
-  .doc-cv .tags{margin:0;align-items:center}
-  .prose h3{margin:1.7em 0 .3em;font-size:1.12rem;font-weight:700;color:var(--deep)}
-  @media (max-width:560px){
-    .doc-head{gap:16px}
-    .doc-head .bar{display:none}
-    .doc-head .job{display:block}
-    .doc-head img{width:76px;height:76px}
-    .doc-cv>div{gap:10px}
-  }
-  .doc-media{margin-top:0}
-  .doc-media li{margin-bottom:.5em}
-  .doc-media-meta{display:block;font-size:.8rem;color:var(--ink-3)}
-</style>

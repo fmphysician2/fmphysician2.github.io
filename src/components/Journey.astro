@@ -1,12 +1,14 @@
 ---
 // 「關於我們」開頭的經歷地圖。文字是網頁文字，不畫在圖裡：電腦版疊在左上方海面，手機版列在圖下方。
+// map={false}：只要文字時間軸（醫師個人頁）。
+const { map = true } = Astro.props;
 ---
-<figure class="jr">
-  <div class="jr-map">
+<figure class:list={['jr', { 'jr-text': !map }]}>
+  {map && <div class="jr-map">
     <img src="/images/journey.webp" width="1872" height="1248" alt="台灣北部地圖：余貴華醫師與陳爰邑醫師從台北到桃園執業的路線" />
     <span class="jr-tp" aria-hidden="true">台北</span>
     <span class="jr-ty" aria-hidden="true">桃園</span>
-  </div>
+  </div>}
   <dl>
     <div><dt>台北</dt>
       <dd><b>2007–2014</b><span>國立陽明大學醫學系<small>（今國立陽明交通大學）</small></span></dd>
@@ -28,7 +30,10 @@
   .jr dd{display:flex;gap:12px;margin:0}
   .jr dd b{flex:none;width:6.2em;white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
   .jr dd small{display:block;font-size:.8rem;color:var(--ink-2)}
+  .jr-text{margin:4px 0 26px}
+  .jr-text dl{position:static;font-size:.95rem}
   @media (max-width:760px){
+    .jr-text dl{margin-top:0}
     .jr dl{position:static;margin-top:14px;font-size:.95rem}
     .jr dl div+div{margin-top:10px}
     .jr dd small{font-size:.85rem}

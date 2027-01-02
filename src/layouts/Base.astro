@@ -1,5 +1,5 @@
 ---
-import { SITE, LINKS, SAME_AS, DOCTORS } from '../consts';
+import { SITE, LINKS, SAME_AS, DOCTORS, doctorHref, type DoctorKey } from '../consts';
 import { MEDIA, PODCASTS, podcastUrl } from '../data/media';
 import '../styles/global.css';
 
@@ -11,7 +11,7 @@ interface Props {
   schema?: object[];
   noindex?: boolean;
   author?: string;
-  withMedia?: boolean;
+  withMedia?: boolean | DoctorKey;
   titleSuffix?: string;   // 標題「｜」後面的字，文章頁傳入作者名；不傳則用網站名
 }
 const {
@@ -19,7 +19,7 @@ const {
   ogType = 'website', schema = [], noindex = false, author, withMedia = false, titleSuffix,
 } = Astro.props;
 
-// 只有「關於我們」與「媒體報導」兩頁傳 withMedia，讓醫師與診所用 subjectOf 指向報導；
+// 「媒體報導」頁傳 true，帶出全部報導；醫師個人頁傳醫師姓名，只帶本人的報導與節目。用 subjectOf 指過去；
 // 其他頁不帶，避免每頁都多出整份新聞清單。@id 用報導網址，與 /media/ 頁的 NewsArticle 對應。
 const newsRef = (m: (typeof MEDIA)[number]) => ({
   '@type': 'NewsArticle',
@@ -28,11 +28,11 @@ const newsRef = (m: (typeof MEDIA)[number]) => ({
   url: m.url,
   datePublished: m.date,
 });
-const orgSubjectOf = withMedia ? { subjectOf: MEDIA.map(newsRef) } : {};
+const orgSubjectOf = withMedia === true ? { subjectOf: MEDIA.map(newsRef) } : {};
 const podRef = (p: (typeof PODCASTS)[number]) => ({ '@type': 'PodcastEpisode', '@id': podcastUrl(p), name: p.title, url: podcastUrl(p), datePublished: p.date });
 const by = (name: string) => (m: { doctors: string[] }) => m.doctors.includes(name);
 const docSubjectOf = (name: string) =>
-  withMedia ? { subjectOf: [...MEDIA.filter(by(name)).map(newsRef), ...PODCASTS.filter(by(name)).map(podRef)] } : {};
+  withMedia === true || withMedia === name ? { subjectOf: [...MEDIA.filter(by(name)).map(newsRef), ...PODCASTS.filter(by(name)).map(podRef)] } : {};
 
 // 文章頁傳入該篇作者；其餘頁面（首頁、分類、關於）沒有單一作者，列出兩位。
 const authorMeta = author ?? `${DOCTORS.余貴華.entityLine}、${DOCTORS.陳爰邑.entityLine}`;
@@ -82,7 +82,7 @@ const baseSchema = [
     knowsAbout: d.expertise,
     award: d.award,
     knowsLanguage: ['zh-Hant', 'en'],
-    url: `${SITE.url}/about/`,
+    url: `${SITE.url}${doctorHref(d.key)}`,
     sameAs: d.sameAs,
     memberOf: { '@id': orgId },
     ...docSubjectOf(d.name),

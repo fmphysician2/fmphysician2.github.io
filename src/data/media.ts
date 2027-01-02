@@ -98,3 +98,13 @@ export const podcastSchema = (p: Podcast, doctorId: (name: string) => string) =>
   partOfSeries: { '@type': 'PodcastSeries', name: p.show },
   contributor: p.doctors.map((d) => ({ '@id': doctorId(d) })),
 });
+
+// 某位醫師的報導與節目（新到舊）、「獲哪些媒體引用幾篇」的文字。個人頁與 llms.txt 共用。
+const byDate = (a: { date: string }, b: { date: string }) => b.date.localeCompare(a.date);
+export const mediaOf = (name: string) => MEDIA.filter((m) => (m.doctors as string[]).includes(name)).sort(byDate);
+export const podcastsOf = (name: string) => PODCASTS.filter((p) => (p.doctors as string[]).includes(name)).sort(byDate);
+export const citedText = (name: string) => {
+  const list = mediaOf(name);
+  const joined = OUTLETS.filter((o) => list.some((m) => m.outlet === o.key)).map((o) => o.short).join('、');
+  return `衛教內容曾獲${joined}${/[A-Za-z]$/.test(joined) ? ' ' : ''}引用 ${list.length} 篇`; // 英文媒體名結尾時空一格
+};

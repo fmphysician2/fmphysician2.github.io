@@ -1,50 +1,20 @@
 ---
-// 首頁「我們是誰」。醫師資料取自 consts.ts。媒體引用在 Press.astro。
-import { DOCTORS } from '../consts';
+// 首頁「我們是誰」。媒體引用在 Press.astro。
+import DoctorCards from './DoctorCards.astro';
 ---
 <section class="who" aria-labelledby="who-title">
   <div class="wrap">
     <div class="who-head">
       <h2 id="who-title" class="sec-title">兩位家醫科醫師，<span class="hl">也是夫妻</span></h2>
     </div>
-    <div class="who-grid">
-      {Object.values(DOCTORS).map((d) => (
-        <article class="who-card">
-          <img src={d.avatar} width="512" height="512" alt={`${d.name}醫師`} loading="lazy" />
-          <div>
-            <h3><a href={`/about/#${d.name}`}>{d.name}<small>醫師</small></a></h3>
-            <p class="who-cred">{d.credentials.join('・')}</p>
-            <div class="tags">{d.expertise.map((e) => <span class="tag">{e}</span>)}</div>
-            <span class="who-more" aria-hidden="true">認識{d.name}醫師 →</span>
-          </div>
-        </article>
-      ))}
-    </div>
+    <DoctorCards />
   </div>
 </section>
 
 <style>
   .who{background:var(--card);padding:48px 0 40px}
-  .who-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:22px 0 0}
-  .who-card{position:relative;display:flex;gap:24px;align-items:center;padding:22px 26px;border-radius:22px;background:var(--accent-bg);transition:.2s}
-  .who-card:nth-child(2){background:var(--warm-bg)}
-  .who-card:hover{box-shadow:var(--shadow-up);transform:translateY(-2px)}
-  .who-card img{flex:none;width:120px;height:120px;border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:var(--shadow)}
-  .who-card h3{margin:0;font-size:1.5rem;font-weight:800;line-height:1.3;letter-spacing:.06em;color:var(--deep)}
-  .who-card h3 a::after{content:"";position:absolute;inset:0;border-radius:22px}
-  .who-card h3 a:focus-visible{outline:none}
-  .who-card h3 a:focus-visible::after{outline:2px solid var(--accent)}
-  .who-card small{margin-left:6px;font-size:.95rem;font-weight:600;letter-spacing:0}
-  .who-cred{margin:4px 0 0;font-size:.9rem;color:var(--ink-2)}
-  .who-card .tag{background:#fff;color:var(--deep)}
-  .who-more{display:block;margin-top:14px;font-size:.9rem;font-weight:600;color:var(--deep)}
   @media (max-width:860px){
     /* 手機版做精簡，避免把最新文章推得太下面 */
     .who{padding:26px 0 24px}
-    .who-grid{grid-template-columns:1fr;gap:10px;margin:14px 0 0}
-    .who-card{gap:14px;padding:12px 16px}
-    .who-card img{width:64px;height:64px;border-width:3px}
-    .who-card h3{font-size:1.15rem}
-    .who-card .tags,.who-more{display:none}
-    }
+  }
 </style>

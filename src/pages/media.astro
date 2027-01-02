@@ -2,9 +2,9 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
-import { SITE } from '../consts';
+import { SITE, DOCTORS } from '../consts';
 import PodcastList from '../components/PodcastList.astro';
-import { MEDIA, OUTLETS, PODCASTS, podcastSchema } from '../data/media';
+import { MEDIA, OUTLETS, PODCASTS, podcastSchema, mediaOf } from '../data/media';
 
 const posts = await getCollection('posts', ({ data }) => !data.draft);
 const postBySlug = new Map(posts.map((p) => [p.data.slug ?? p.id, p]));
@@ -24,6 +24,9 @@ for (const m of items) {
   if (!OUTLETS.some((o) => o.key === m.outlet)) throw new Error(`media.ts：未知媒體「${m.outlet}」，請先在 OUTLETS 加一行`);
 }
 const groups = OUTLETS.map((o) => ({ ...o, list: items.filter((m) => m.outlet === o.key) })).filter((g) => g.list.length);
+// 「余貴華醫師 12 篇、陳爰邑醫師 36 篇，其中 3 篇同時引用兩位」，數字都自動算
+const both = items.filter((m) => m.doctors.length > 1).length;
+const countLine = `${Object.keys(DOCTORS).map((n) => `${n}醫師 ${mediaOf(n).length} 篇`).join('、')}，${both ? `其中 ${both} 篇同時引用兩位，` : ''}全站共 ${items.length} 篇。`;
 const pubOf = (name: string) => OUTLETS.find((o) => o.key === name)!;
 
 const desc = `${SITE.name}余貴華醫師與陳爰邑醫師的衛教內容，獲自由時報、TVBS、三立新聞網、ETtoday 等媒體引用報導的清單，共 ${items.length} 篇，另有受邀擔任來賓的 Podcast 節目 ${PODCASTS.length} 集。`;
@@ -61,6 +64,7 @@ const schema = [{
       <h1>媒體報導</h1>
       <div class="prose">
         <p>以下是媒體引用余貴華醫師、陳爰邑醫師衛教內容的報導，依 TVBS、三立新聞、自由健康網、ETtoday 等媒體分類，各類依日期由新到舊排列。標題為媒體原標題。受邀擔任來賓的 <a href="#受邀節目">Podcast 節目</a>列在最後。</p>
+        <p>{countLine}</p>
       </div>
       {groups.map((g) => (
         <section>

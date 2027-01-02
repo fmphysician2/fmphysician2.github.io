@@ -53,14 +53,15 @@ export type DoctorKey = '余貴華' | '陳爰邑';
 export interface Doctor {
   key: DoctorKey;
   name: string;
+  path: string;            // 個人頁網址（/about/<path>/），上線後不要改
   entityLine: string;      // 署名用的完整稱謂
   specialty: string;       // schema.org medicalSpecialty
   jobTitle: string;
   expertise: string[];     // 專長
-  training: string[];      // 專科訓練醫院／專科資格，只用於「關於我們」頁顯示
+  training: string[];      // 專科訓練醫院／專科資格，只用於醫師個人頁顯示
   credentials: string[];   // 專科資格，schema.org hasCredential（只進結構化資料，頁面不顯示）
   sameAs: string[];        // 醫師個人的實體連結（診所醫師頁、Google 地圖個人商家），schema.org sameAs
-  alumniOf: string;        // 畢業學校，只用於「關於我們」頁顯示
+  alumniOf: string;        // 畢業學校，只用於醫師個人頁顯示
   school: { name: string; alternateName: string[] }; // schema.org alumniOf：name 放現名，alternateName 放畢業時校名
   award: string[];         // 專業獎項，schema.org award
   avatar: string;          // 個人頭像路徑，署名區與 schema.org image 共用
@@ -72,6 +73,7 @@ export const DOCTORS: Record<DoctorKey, Doctor> = {
   余貴華: {
     key: '余貴華',
     name: '余貴華',
+    path: 'yu-kuei-hua',
     entityLine: '家醫科余貴華醫師',
     specialty: '家庭醫學科',
     jobTitle: '家庭醫學專科醫師',
@@ -95,6 +97,7 @@ export const DOCTORS: Record<DoctorKey, Doctor> = {
   陳爰邑: {
     key: '陳爰邑',
     name: '陳爰邑',
+    path: 'chen-yuan-yi',
     entityLine: '家醫科陳爰邑醫師',
     specialty: '家庭醫學科',
     jobTitle: '家庭醫學專科醫師',
@@ -113,6 +116,9 @@ export const DOCTORS: Record<DoctorKey, Doctor> = {
     subTopics: ['飲食迷思', '公費補助', '日常保健', '肝臟保健'],
   },
 };
+
+// 給讀者點的個人頁連結。結構化資料的 @id 仍是 /about/#姓名，那是識別碼，不要改。
+export const doctorHref = (name: DoctorKey) => `/about/${DOCTORS[name].path}/`;
 
 // 每篇文章發布前都由另一位醫師審閱過，所以 reviewedBy 交叉指向撰寫者以外的那位醫師。
 // 目前固定兩位醫師互審，若未來人數變動，這裡要跟著改成明確指定審閱人。

@@ -1,0 +1,61 @@
+---
+// 兩位醫師的小卡，整張可點，連到個人頁。首頁與「關於我們」共用，資料取自 consts.ts。
+// full：「關於我們」用。手機也顯示專長，並保留 id，舊連結 /about/#姓名 才會跳到對應的卡片。
+import { DOCTORS, doctorHref } from '../consts';
+const { full = false } = Astro.props;
+const Tag = full ? 'h2' : 'h3';
+---
+<div class:list={['who-grid', { full }]}>
+  {Object.values(DOCTORS).map((d) => (
+    <article class="who-card" id={full ? d.name : undefined}>
+      <img src={d.avatar} width="512" height="512" alt={`${d.name}醫師`} loading="lazy" />
+      <div>
+        <Tag class="who-name"><a href={doctorHref(d.key)}>{d.name}<small>醫師</small></a></Tag>
+        <p class="who-cred">{d.credentials.map((c, i) => <span>{i > 0 && <i>・</i>}{c}</span>)}</p>
+        <div class="tags">{d.expertise.map((e) => <span class="tag">{e}</span>)}</div>
+        <span class="who-more" aria-hidden="true">{full ? '完整介紹' : `認識${d.name}醫師`} →</span>
+      </div>
+    </article>
+  ))}
+</div>
+
+<style>
+  .who-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:22px 0 0}
+  .who-card{position:relative;display:flex;gap:24px;align-items:center;padding:22px 26px;border-radius:22px;background:var(--accent-bg);transition:.2s}
+  .who-card:nth-child(2){background:var(--warm-bg)}
+  .who-card:hover{box-shadow:var(--shadow-up);transform:translateY(-2px)}
+  .who-card img{flex:none;width:120px;height:120px;border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:var(--shadow)}
+  .who-name{margin:0;font-size:1.5rem;font-weight:800;line-height:1.3;letter-spacing:.06em;color:var(--deep)}
+  .who-name a::after{content:"";position:absolute;inset:0;border-radius:22px}
+  .who-name a:focus-visible{outline:none}
+  .who-name a:focus-visible::after{outline:2px solid var(--accent)}
+  .who-card small{margin-left:6px;font-size:.95rem;font-weight:600;letter-spacing:0}
+  .who-cred{margin:4px 0 0;font-size:.9rem;color:var(--ink-2)}
+  .who-cred span{display:inline-block}
+  .who-cred i{font-style:normal}
+  .full .who-cred span{display:block}
+  .full .who-cred i{display:none}
+  /* 專長一項一列、等寬；電腦版兩張卡並排，專科固定留兩行，姓名、專長、連結才會對齊 */
+  .full .tags{display:grid;grid-template-columns:10.5em;gap:7px;margin-top:10px;font-size:.84rem}
+  .full .tag{font-size:inherit;text-align:center}
+  @media (min-width:861px){
+    .full .who-cred{min-height:3.5em;line-height:1.75}
+    .full .who-card{align-items:flex-start}
+    .full .who-card img{align-self:center}
+  }
+  .who-card .tag{background:#fff;color:var(--deep)}
+  .who-more{display:block;margin-top:14px;font-size:.9rem;font-weight:600;color:var(--deep)}
+  .full .who-card{scroll-margin-top:12px}
+  .full .who-card{gap:18px;padding:20px}
+  .full .who-card img{width:92px;height:92px}
+  @media (max-width:860px){
+    .who-grid{grid-template-columns:1fr;gap:10px;margin:14px 0 0}
+    .who-card{gap:14px;padding:12px 16px}
+    .who-card img{width:64px;height:64px;border-width:3px}
+    .who-name{font-size:1.15rem}
+    .who-grid:not(.full) .tags,.who-grid:not(.full) .who-more{display:none}
+    .full .who-card{align-items:flex-start;padding:18px 16px}
+    .full .who-card img{width:72px;height:72px}
+    .full .who-name{font-size:1.25rem}
+  }
+</style>
